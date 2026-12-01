@@ -69,5 +69,11 @@ class NppEdit(ScintillaBase.Scintilla):
 
 class AppModule(appModuleHandler.AppModule):
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
-		if obj.windowClassName == "Scintilla" and obj.windowControlID == 0:
+		# Only overlay NppEdit on actual Scintilla controls, not on virtual IME objects
+		# (InputComposition, CandidateList, CandidateItem) that share the editor's windowHandle.
+		if (
+			any(issubclass(c, ScintillaBase.Scintilla) for c in clsList)
+			and obj.windowClassName == "Scintilla"
+			and obj.windowControlID == 0
+		):
 			clsList.insert(0, NppEdit)
