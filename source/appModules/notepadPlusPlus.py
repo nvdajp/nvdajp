@@ -69,6 +69,7 @@ class NppEdit(ScintillaBase.Scintilla):
 
 class AppModule(appModuleHandler.AppModule):
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
+		# BEGIN JP PATCH
 		# Only overlay NppEdit on actual Scintilla controls, not on virtual IME objects
 		# (InputComposition, CandidateList, CandidateItem) that share the editor's windowHandle.
 		if (
@@ -77,3 +78,4 @@ class AppModule(appModuleHandler.AppModule):
 			and obj.windowControlID == 0
 		):
 			clsList.insert(0, NppEdit)
+		# END JP PATCH

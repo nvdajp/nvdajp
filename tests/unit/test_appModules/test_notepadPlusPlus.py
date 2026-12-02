@@ -28,6 +28,18 @@ class TestNotepadPlusPlusOverlayClasses(unittest.TestCase):
 
 		self.assertEqual(clsList[0], NppEdit)
 
+	def test_scintillaControl_nonFirstInClsList_getsNppEditOverlay(self):
+		"""ScintillaBase.Scintilla appearing after IAccessible classes should still receive NppEdit at index 0."""
+		fakeIAccessibleScintilla = type("FakeIAccessibleScintilla", (), {})
+		obj = MagicMock()
+		obj.windowClassName = "Scintilla"
+		obj.windowControlID = 0
+		clsList = [fakeIAccessibleScintilla, ScintillaBase.Scintilla]
+
+		self.appModule.chooseNVDAObjectOverlayClasses(obj, clsList)
+
+		self.assertEqual(clsList[0], NppEdit)
+
 	def test_imeVirtualObjects_doNotGetNppEditOverlay(self):
 		"""IME virtual objects sharing the editor windowHandle must not receive NppEdit."""
 		for imeCls in (InputComposition, CandidateList, CandidateItem):

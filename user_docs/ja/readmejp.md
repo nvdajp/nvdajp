@@ -847,6 +847,7 @@ NVDA 日本語チームに対するアプリ開発者様からのご相談は、
 * JTalk 音声エンジンで未知語の直後に長音「ー」が続く場合に直前の形態素が壊れる問題を修正しました（[nvdajp#782](https://github.com/nvdajp/nvdajp/pull/782)）。
 * KGS 点字ディスプレイドライバー（`kgs`）の自動検出において、USB 接続を Bluetooth 接続より優先するよう修正しました（[nvdajp#784](https://github.com/nvdajp/nvdajp/issues/784) / [nvdajp#785](https://github.com/nvdajp/nvdajp/pull/785)）。
 * KGS 点字ディスプレイドライバー固有の設定文言（「接続音の音量」「Bluetooth 機器を自動検出の対象に含める」）を日本語化し、アドオン版（`kgsbraille`）にも翻訳と日本語マニフェストを同梱するようにしました（[nvdajp#783](https://github.com/nvdajp/nvdajp/issues/783) / [nvdajp#786](https://github.com/nvdajp/nvdajp/pull/786)）。
+* Notepad++ で日本語 IME 変換候補が読み上げられずエラーになる問題を修正しました（[nvdajp#792](https://github.com/nvdajp/nvdajp/issues/792) / [nvdajp#793](https://github.com/nvdajp/nvdajp/pull/793)）。
 * [2026.3.2jp の変更点](https://github.com/nvdajp/nvdajp/milestone/86?closed=1)
 
 ### 2026.3.1jp の変更点
