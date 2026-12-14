@@ -63,7 +63,7 @@ JTalk 辞書や日本語点字関連の CI 不安定化を調べるときは、G
 
 * 本家版との差分は最小化する。
 * `SCons` と純 Python を優先し、外部依存は段階的に縮小する。
-* 対象プラットフォームは Windows x64 + Python 3.13（`projectDocs/jp/build-architecture-environment-variables.md` 参照）。
+* 対象プラットフォームは Windows x64 + Python 3.15（`projectDocs/jp/build-architecture-environment-variables.md` 参照）。
 * CI は検証用途。署名・配布はローカル実施を原則とし、CI では Secrets を使わない（`AGENTS.md` 参照）。
 
 ## 開発方針（本家版準拠）

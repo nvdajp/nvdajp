@@ -29,8 +29,8 @@
 * Visual Studio 2022（C++ によるデスクトップ開発）
   * コンポーネント詳細は `projectDocs/dev/createDevEnvironment.md` の「Microsoft Visual Studio」節と `.vsconfig` の import を正本とする。
 * Git for Windows
-* [uv](https://docs.astral.sh/uv/)（`ensureuv.ps1` がリポジトリの Python 3.13 環境を用意する）
-* synthDriverHost32Runtime 用に 32bit（x86）Python 3.13 も必要
+* [uv](https://docs.astral.sh/uv/)（`ensureuv.ps1` がリポジトリの Python 3.15 環境を用意する）
+* synthDriverHost32Runtime 用に 32bit（x86）Python 3.15 も必要
   * `python-preference = "only-system"` のため、uv は managed 版 32bit Python を取得しない。**システム側に 32bit Python を用意する必要がある**（後述「32bit Python の準備」）
 
 改行コードは LF 統一を推奨。clone 後に以下を実行する。
@@ -46,7 +46,7 @@
 > .\scons.bat --version
 ```
 
-`py` ランチャー（`py -3.13` など）は使わない。Python 実行は `ensureuv.ps1` / `scons.bat` / リポジトリ付属の `.bat` 経由とする。
+`py` コマンド（`py -3.15` など）は直接使わない。Python 実行は `ensureuv.ps1` / `scons.bat` / リポジトリ付属の `.bat` 経由とする。
 
 ### (3) NVDA日本語版のソースコード取得とビルド
 
@@ -69,35 +69,45 @@ synthDriverHost32Runtime は 32ビット SAPI に対応するための拡張モ�
 
 #### 32bit Python の準備（synthDriverHost32Runtime 実行前に必要）
 
-`runtime-builders/synthDriverHost32` は `.python-version` で `cpython-3.13.15-windows-x86-none` を要求する。
-`python-preference = "only-system"` のため uv は managed 版の 32bit Python を取得できず、システム側に 32bit Python が無いと次のエラーで失敗する。
+`runtime-builders/synthDriverHost32` は `.python-version` で `cpython-3.15.2-windows-x86-none`（32bit Python 3.15）を要求する。
+`python-preference = "only-system"` のため uv は managed 版の 32bit Python を取得できず、システム側に該当バージョンの 32bit Python が無いと次のエラーで失敗する。
 
 ```text
-error: No interpreter found for cpython-3.13.15-windows-x86-none in search path or registry
-hint: A managed Python download is available for cpython-3.13.15-windows-x86-none,
+error: No interpreter found for cpython-3.15.2-windows-x86-none in search path or registry
+hint: A managed Python download is available for cpython-3.15.2-windows-x86-none,
       but the Python preference is set to 'only system'
 ```
 
-対処は python.org の 32bit インストーラ（ファイル名にサフィックスの無い `python-3.13.15.exe`）で per-user インストールする。
-`PrependPath=0` として既存の PATH を変更しない（既に 64bit Python や別の 32bit が PATH 上にある環境で競合を避けるため）。
+対処は、Python Install Manager（`pymanager`）または python.org の 32bit インストーラで `.python-version` が要求するバージョンの 32bit Python をシステムに導入することである。
+
+**方法 A: Python Install Manager (`pymanager`) を使う場合**
 
 ```powershell
-> Invoke-WebRequest -Uri https://www.python.org/ftp/python/3.13.15/python-3.13.15.exe -OutFile "$env:TEMP\python-3.13.15-x86.exe"
-> Start-Process "$env:TEMP\python-3.13.15-x86.exe" -Wait -ArgumentList '/quiet InstallAllUsers=0 PrependPath=0 Include_launcher=1 Include_test=0 Include_pip=1 Include_tcltk=1'
+> pymanager install -y 3.15.2-32
 ```
 
-インストール後、`py -0p` に `-V:3.13-32` として現れ、uv が「system interpreter」として認識する。
+インストール後、`py list` で `3.15-32`（`3.15.2 (32-bit)`）が表示され、uv が「system interpreter」として認識する。
 
 ```text
-> py -0p
- -V:3.13     C:\...\Programs\Python\Python313\python.exe
- -V:3.13-32  C:\...\Programs\Python\Python313-32\python.exe
+> py list
+Tag        Name                    Managed By  Version
+3.15[-64]  Python 3.15.2           PythonCore  3.15.2
+3.15-32    Python 3.15.2 (32-bit)  PythonCore  3.15.2
+```
+
+**方法 B: python.org の従来インストーラを使う場合**
+
+python.org の 32bit インストーラ（ファイル名にサフィックスの無い `python-3.15.2.exe`）で per-user インストールする（`PrependPath=0` として既存の PATH を変更しない）。
+
+```powershell
+> Invoke-WebRequest -Uri https://www.python.org/ftp/python/3.15.2/python-3.15.2.exe -OutFile "$env:TEMP\python-3.15.2-x86.exe"
+> Start-Process "$env:TEMP\python-3.15.2-x86.exe" -Wait -ArgumentList '/quiet InstallAllUsers=0 PrependPath=0 Include_launcher=0 Include_test=0 Include_pip=1 Include_tcltk=1'
 ```
 
 補足:
 
 * インストーラの Authenticode 署名は有効期限切れでも、タイムスタンプ署名により `Valid` と判定される。python.org 公式 FTP からの取得であれば問題ない。
-* 正規の per-user インストール先（`%LOCALAPPDATA%\Programs\Python\Python313-32`）に置くことで uv の system 判定に乗る。`~/.local/bin` 等の非標準パスに置いた 32bit は system 判定されない点に注意。
+* 正規の per-user インストール先（`%LOCALAPPDATA%\Python` 配下または `%LOCALAPPDATA%\Programs\Python\Python315-32`）に置くことで uv の system 判定に乗る。`~/.local/bin` 等の非標準パスに置いた 32bit は system 判定されない点に注意。
 
 #### `synthDriverHost32/.venv` が壊れた場合
 
@@ -354,7 +364,7 @@ jpcharディレクトリには、文字説明と記号の一貫性をチェッ�
 
 現在、GitHub Actionsを使用したCI/CDパイプラインが実装されている（`.github/workflows/testAndPublish.yml`）：
 
-* **ビルド環境**: Windowsランナー、Python 3.13 (64bit)
+* **ビルド環境**: Windowsランナー、Python 3.15 (64bit)
 * **ビルドプロセス**: `jptools/nonCertBuild.py` を使用（Python版に移行済み）
 * **テスト**: ユニットテスト、システムテスト、日本語版固有のテストを実行
 * **自動化**: betajp、releasejpブランチへのpush時に自動ビルド
@@ -363,10 +373,10 @@ jpcharディレクトリには、文字説明と記号の一貫性をチェッ�
 
 ### Python バージョンの対応状況
 
-#### 現在の状況（2026年2月）
+#### 現在の状況（2026年12月）
 
-* Python 3.13 (64bit) を使用
-* synthDriverHost32Runtime では Python 3.13 (32bit) を使用
-* CI/CDでも Python 3.13 を使用（`.github/workflows/testAndPublish.yml`）
-* 日本語版固有のモジュール（jtalk等）も Python 3.13 に対応済み
-* `pyproject.toml` で `requires-python = ">=3.13,<3.14"` を指定
+* Python 3.15 (64bit) を使用
+* synthDriverHost32Runtime では Python 3.15 (32bit) を使用
+* CI/CDでも Python 3.15 を使用（`.github/workflows/testAndPublish.yml`）
+* 日本語版固有のモジュール（jtalk等）も Python 3.15 に対応済み
+* `pyproject.toml` で `requires-python = ">=3.15,<3.16"` を指定
