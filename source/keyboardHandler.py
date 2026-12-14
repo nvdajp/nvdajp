@@ -244,7 +244,7 @@ def _clearDisabledStickyNVDAModifier(stickyKeysFlags: int) -> None:
 
 
 def _handleNVDAModifierKey(
-	gesture: "KeyboardInputGesture",
+	gesture: KeyboardInputGesture,
 	keyCode: tuple[int, bool],
 	stickyKeysFlags: int,
 ) -> bool | None:
@@ -284,7 +284,7 @@ def _handleNVDAModifierKey(
 
 
 def _updateCurrentModifiers(
-	gesture: "KeyboardInputGesture",
+	gesture: KeyboardInputGesture,
 	keyCode: tuple[int, bool],
 ) -> bool:
 	"""Update modifier state and return whether a repeated pause key should pass through."""
@@ -305,7 +305,7 @@ def _updateCurrentModifiers(
 
 
 def _executeKeyDownGesture(
-	gesture: "KeyboardInputGesture",
+	gesture: KeyboardInputGesture,
 	keyCode: tuple[int, bool],
 ) -> tuple[bool, bool]:
 	"""Execute a key-down gesture and return whether to pass it through and whether it executed."""
