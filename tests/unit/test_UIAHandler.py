@@ -9,7 +9,7 @@
 from unittest import TestCase  # noqa: I001
 from unittest.mock import Mock, patch
 
-from comtypes import COMError
+from comtypes import COMError  # pyright: ignore[reportPrivateImportUsage]
 
 import textInfos
 from UIAHandler import NVDAUnitsToUIAUnits, getUIAUnitFromNVDAUnit, utils
