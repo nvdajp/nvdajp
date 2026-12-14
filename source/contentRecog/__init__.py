@@ -22,7 +22,6 @@ from collections.abc import Callable
 from unicodedata import east_asian_width
 
 # END JP PATCH
-
 import cursorManager
 import garbageHandler
 import textInfos.offsets
