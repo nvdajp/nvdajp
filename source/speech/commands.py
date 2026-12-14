@@ -290,7 +290,7 @@ class BaseProsodyCommand(SynthParamCommand):
 			speech = config.conf["speech"]
 			synthConf = speech[synth.name]
 			return synthConf[self.settingName]
-		except (KeyError, AttributeError):
+		except KeyError, AttributeError:
 			# KeyError: config key or setting missing. AttributeError: rpyc blocks
 			# attribute access (e.g. __contains__, get) when config is a proxy (32-bit synth host).
 			return self._defaultPercent
