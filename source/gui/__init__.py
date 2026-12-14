@@ -108,7 +108,7 @@ ICON_PATH = os.path.join(NVDA_PATH, "images", "nvdajp3.ico")
 DONATE_URL = "https://www.nvda.jp/donate.html"
 
 ### Globals
-mainFrame: "MainFrame | None" = None
+mainFrame: MainFrame | None = None
 """Set by initialize. Should be used as the parent for "top level" dialogs.
 """
 
