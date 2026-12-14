@@ -21,13 +21,12 @@ from collections.abc import Callable
 # nvdajp: import for East Asian width checking
 from unicodedata import east_asian_width
 
+# END JP PATCH
 import cursorManager
 import garbageHandler
 import textInfos.offsets
 from baseObject import AutoPropertyObject
 from locationHelper import RectLTWH
-
-# END JP PATCH
 from NVDAObjects import NVDAObject
 
 onRecognizeResultCallbackT = Callable[["RecognitionResult | Exception"], None]

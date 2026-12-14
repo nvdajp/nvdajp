@@ -4,7 +4,7 @@ This document summarizes the rules automation agents/scripts must obey when work
 
 ## Scope
 
-- Target platform: Windows x64 with Python 3.13
+- Target platform: Windows x64 with Python 3.15
 - Out of scope: arm64
 - Related issues: #539 (workflow alignment)
 
@@ -22,7 +22,7 @@ This document summarizes the rules automation agents/scripts must obey when work
     - Files under `jptools/` (JP-specific tools directory)
   - **Note**: JP PATCH markers are only needed when modifying upstream files. JP-specific new files do not need these markers.
 - Prefer SCons/pure Python tooling; auxiliary `.cmd` or `nmake` usage should be limited to JP-specific overlays
-- Use `scons.bat` / `ensureuv.ps1` for builds and Python tooling; do not use the Windows `py` launcher
+- Use `scons.bat` / `ensureuv.ps1` for builds and Python tooling; do not invoke `py` directly for project builds
 - Do not use SCons `--all-cores` by default (parallel builds can fail with JP targets such as `jtalkPrep`)
 - Code-signing and release builds are performed in CI via Azure Key Vault (`AZURE_KV_SIGNING=1`). See `projectDocs/jp/code-signing-dependencies.md` for authoritative procedures.
 - Do not add machine-specific absolute paths (drive letters such as `f:\`, user-profile paths) to tracked documentation. Keep local environment notes outside the repository.
