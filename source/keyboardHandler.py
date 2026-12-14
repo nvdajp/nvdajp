@@ -464,7 +464,6 @@ def internal_keyDownEvent(vkCode: int, scanCode: int, extended: bool, injected: 
 
 	shouldPassThrough = True
 	gestureExecuted = False
-	gesture = None
 	try:
 		shouldPassThrough, gestureExecuted = _processKeyDownEvent(
 			vkCode,
