@@ -16,7 +16,7 @@ import screenCurtain
 import ui
 import winUser
 import wx
-from comtypes import COMError
+from comtypes import COMError  # pyright: ignore[reportPrivateImportUsage]
 from logHandler import log
 from NVDAState import _TrackNVDAInitialization
 from winAPI import _displayTracking

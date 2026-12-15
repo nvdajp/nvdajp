@@ -3,44 +3,51 @@
 # This file may be used under the terms of the GNU General Public License, version 2 or later, as modified by the NVDA license.
 # For full terms and any additional permissions, see the NVDA license file: https://github.com/nvaccess/nvda/blob/master/copying.txt
 
-from collections.abc import Callable, Generator  # noqa: I001
 import enum
-import typing
-import unittest
-from unittest.mock import MagicMock, mock_open, patch
 import io
 import logging
 import os
 import tempfile
-import yaml
+import typing
+import unittest
+from collections.abc import Callable, Generator
+from unittest.mock import MagicMock, mock_open, patch
 
 import configobj
 import configobj.validate
-from pycaw.constants import DEVICE_STATE
-
 import globalVars
 import logHandler
+import yaml
 from config import (
 	AggregatedSection,
 	ConfigManager,
 	featureFlag,
 )
+from config.configFlags import (
+	NVDAKey,
+	OutputMode,
+	ReportCellBorders,
+	ReportLineIndentation,
+	ReportSpellingErrors,
+	ShowMessages,
+	TetherTo,
+)
 from config.configSections import (
-	_loadCustomSections,
 	_customSections,
+	_loadCustomSections,
 )
 from config.configSpec import confspec
 from config.featureFlag import (
 	FeatureFlag,
 )
 from config.featureFlagEnums import (
-	getAvailableEnums,
 	BoolFlag,
+	getAvailableEnums,
 )
 from config.profileUpgradeSteps import (
 	_friendlyNameToEndpointId,
-	_upgradeConfigFrom_8_to_9_lineIndent,
 	_upgradeConfigFrom_8_to_9_cellBorders,
+	_upgradeConfigFrom_8_to_9_lineIndent,
 	_upgradeConfigFrom_8_to_9_showMessages,
 	_upgradeConfigFrom_8_to_9_tetherTo,
 	upgradeConfigFrom_9_to_10,
@@ -51,15 +58,7 @@ from config.profileUpgradeSteps import (
 	upgradeConfigFrom_18_to_19,
 	upgradeConfigFrom_21_to_22,
 )
-from config.configFlags import (
-	NVDAKey,
-	ShowMessages,
-	ReportLineIndentation,
-	ReportCellBorders,
-	TetherTo,
-	OutputMode,
-	ReportSpellingErrors,
-)
+from pycaw.constants import DEVICE_STATE
 from utils.displayString import (
 	DisplayStringEnum,
 )

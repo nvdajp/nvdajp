@@ -1949,6 +1949,8 @@ class VoiceSettingsPanel(AutoSettingsMixin, SettingsPanel):
 
 		self._appendSymbolDictionariesList(settingsSizerHelper)
 
+		self._appendRepeatedSymbolsThreshold(settingsSizerHelper)
+
 		self._appendDelayedCharacterDescriptions(settingsSizerHelper)
 
 		self._appendSpeechDictionariesList(settingsSizerHelper)
@@ -2094,6 +2096,21 @@ class VoiceSettingsPanel(AutoSettingsMixin, SettingsPanel):
 			delayedDescVal = delayedDescVal.lower() in ("true", "1", "yes")
 		self.delayedCharacterDescriptionsCheckBox.SetValue(bool(delayedDescVal))
 
+	def _appendRepeatedSymbolsThreshold(self, settingsSizerHelper: guiHelper.BoxSizerHelper) -> None:
+		validation = config.conf.getConfigValidation(("speech", "symbolRepeatAnnounceThreshold"))
+		# Translators: This is the label for a spin box in the speech settings panel.
+		# Runs of the same symbol at least this long are spoken as a count, such as "4 star".
+		# 0 turns counting off.
+		repeatedSymbolsLabelText = _("Count repeated symbols from (0 = off)")
+		self.repeatedSymbolsThresholdEdit = settingsSizerHelper.addLabeledControl(
+			repeatedSymbolsLabelText,
+			nvdaControls.SelectOnFocusSpinCtrl,
+			min=int(validation.kwargs["min"]),
+			max=int(validation.kwargs["max"]),
+			initial=config.conf["speech"]["symbolRepeatAnnounceThreshold"],
+		)
+		self.bindHelpEvent("RepeatedSymbolCount", self.repeatedSymbolsThresholdEdit)
+
 	def onAutoLanguageSwitchingChange(self, evt: wx.CommandEvent):
 		"""Take action when the autoLanguageSwitching checkbox is pressed."""
 		self.reportNotSupportedLanguageCombo.Enable(self.autoLanguageSwitchingCheckbox.IsChecked())
@@ -2113,6 +2130,7 @@ class VoiceSettingsPanel(AutoSettingsMixin, SettingsPanel):
 		config.conf["speech"]["trustVoiceLanguage"] = self.trustVoiceLanguageCheckbox.IsChecked()
 		self.unicodeNormalizationCombo.saveCurrentValueToConf()
 		self.sayAllReadingUnitCombo.saveCurrentValueToConf()
+		config.conf["speech"]["symbolRepeatAnnounceThreshold"] = self.repeatedSymbolsThresholdEdit.Value
 		config.conf["speech"]["reportNormalizedForCharacterNavigation"] = (
 			self.reportNormalizedForCharacterNavigationCheckBox.IsChecked()
 		)
@@ -2179,6 +2197,15 @@ class VoiceSettingsPanel(AutoSettingsMixin, SettingsPanel):
 		)
 
 	def isValid(self) -> bool:
+		if self.repeatedSymbolsThresholdEdit.Value == 1:
+			self._validationErrorMessageBox(
+				# Translators: Message shown when the repeated symbols count is set to 1.
+				message=_("Count repeated symbols from must be 0 (off), or 2 or more."),
+				# Translators: Same as the label for the repeated symbols spin box, without the final colon.
+				option=_("Count repeated symbols from (0 = off)"),
+				category=self.Parent.title,
+			)
+			return False
 		enabledSpeechModes = self.speechModesList.CheckedItems
 		if len(enabledSpeechModes) < 2:
 			log.debugWarning("Too few speech modes enabled.")
