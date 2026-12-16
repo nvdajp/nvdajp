@@ -72,7 +72,7 @@ class JpBrailleTests(unittest.TestCase):
 			("• item", "⠐ ⠰⠊⠞⠑⠍"),
 			("• 1番目", "⠐ ⠼⠁⠐⠥⠴⠿"),
 		]:
-			braille, inpos, outpos, cursor = translator2.translate(text, unicodeIO=True)
+			braille, _inpos, _outpos, _cursor = translator2.translate(text, unicodeIO=True)
 			self.assertEqual(
 				braille,
 				expected,
@@ -107,7 +107,7 @@ class JpBrailleTests(unittest.TestCase):
 			("二・三日", "⠼⠃⠼⠉⠇⠗"),
 			("二・三人", "⠼⠃⠼⠉⠇⠴"),
 		]:
-			braille, inpos, outpos, cursor = translator2.translate(text, unicodeIO=True)
+			braille, _inpos, _outpos, _cursor = translator2.translate(text, unicodeIO=True)
 			self.assertEqual(
 				braille,
 				expected,
@@ -140,6 +140,28 @@ class JpBrailleTests(unittest.TestCase):
 					expected_inpos,
 					f"Cursor map failed for {text!r} (nabcc={nabcc}): expected {expected_inpos!r}, got {list(inpos)!r}",
 				)
+
+	def test_kiki_and_youda_word_separation(self):
+		"""Keep particles/suffixes attached to 危機-family words and attach ようだ/そうだ stems (libkuraji#18)."""
+		import translator2
+
+		for text, expected in [
+			("危機を乗り越えた。", "⠣⠣⠔ ⠎⠓⠪⠋⠕⠲"),
+			("危機的な状況", "⠣⠣⠟⠣⠅ ⠘⠺⠒⠈⠪⠒"),
+			("機器間の通信", "⠣⠣⠡⠴⠎ ⠝⠒⠳⠴"),
+			("義務化が進む", "⠐⠣⠽⠡⠐⠡ ⠹⠹⠽"),
+			("当記事に", "⠞⠒ ⠣⠐⠳⠇"),
+			("できるように", "⠐⠟⠣⠙⠜⠒⠇"),
+			("静かなようだ", "⠳⠐⠹⠡⠅⠜⠒⠐⠕"),
+			("美しいようだ", "⠉⠝⠩⠳⠃⠜⠒⠐⠕"),
+			("雨が降るそうだ", "⠁⠿⠐⠡ ⠭⠙⠺⠒⠐⠕"),
+		]:
+			braille, _inpos, _outpos, _cursor = translator2.translate(text, unicodeIO=True)
+			self.assertEqual(
+				braille,
+				expected,
+				f"Word separation failed for {text!r}: expected {expected!r}, got {braille!r}",
+			)
 
 
 class MecabTests(unittest.TestCase):
