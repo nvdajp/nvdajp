@@ -935,10 +935,15 @@ def should_separate(prev2_mo, prev_mo, mo, next_mo, nabcc=False, logwrite=_logwr
 		return True
 	if prev_mo.hyouki == "火事" and mo.hyouki == "見舞い":
 		return True
+	# 危機/意識 石油/危機 記紀/歌謡 守秘/義務
+	# 複合名詞の中では区切るが、助詞・助動詞・接尾語・記号は前に続ける
+	# 危機を キキヲ、危機的 キキテキ、機器間 キキカン、義務化 ギムカ、「記事」 「キジ」
 	if prev_mo.hyouki in ("危機", "機器", "記紀", "記事", "義務"):
-		return True
+		if mo.hinshi1 == "名詞" and mo.hinshi2 != "接尾":
+			return True
 	if mo.hyouki in ("危機", "機器", "記紀", "記事", "義務"):
-		return True
+		if prev_mo.hinshi1 != "記号":
+			return True
 
 	# 人名に造語要素が続く場合で、2拍以下の場合は続ける
 	# 自立性が強く、意味の理解を助ける場合は、前を区切って書く
@@ -1062,6 +1067,14 @@ def should_separate(prev2_mo, prev_mo, mo, next_mo, nabcc=False, logwrite=_logwr
 	# その,その,連体詞,*,*,*,ソノ,ソノ,0/2,ソノ,1
 	# よう,よう,名詞,非自立,助動詞語幹,*,ヨウ,ヨー,1/2,ヨー,0
 	if prev_mo.hinshi1 == "連体詞" and mo.hinshi3 == "助動詞語幹":
+		return False
+
+	# 助動詞「ようだ」「そうだ（伝聞）」の語幹は用言・助動詞に続ける
+	# できる,できる,動詞,自立,*,*,一段,基本形,できる,デキル,デキル,2/3,デキル,0
+	# よう,よう,名詞,非自立,助動詞語幹,*,*,*,よう,ヨウ,ヨー,1/2,ヨー,0
+	# 例: できるように デキルヨーニ、遅れないように オクレナイヨーニ、
+	#     降るそうだ フルソーダ
+	if prev_mo.hinshi1 in ("動詞", "助動詞", "形容詞") and mo.hinshi3 == "助動詞語幹":
 		return False
 
 	# 数%
