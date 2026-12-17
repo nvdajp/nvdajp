@@ -3171,6 +3171,12 @@
         "lineCount": 1
       },
       {
+        "rule": "not-subscriptable",
+        "startColumn": 15,
+        "endColumn": 25,
+        "lineCount": 1
+      },
+      {
         "rule": "invalid-explicit-return",
         "startColumn": 9,
         "endColumn": 30,
@@ -3446,6 +3452,18 @@
         "rule": "missing-union-attribute",
         "startColumn": 9,
         "endColumn": 41,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 10,
+        "endColumn": 21,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 10,
+        "endColumn": 23,
         "lineCount": 1
       }
     ],
@@ -36012,12 +36030,6 @@
         "rule": "invalid-assignment",
         "startColumn": 1,
         "endColumn": 24,
-        "lineCount": 1
-      },
-      {
-        "rule": "import-not-found",
-        "startColumn": 8,
-        "endColumn": 20,
         "lineCount": 1
       }
     ],
