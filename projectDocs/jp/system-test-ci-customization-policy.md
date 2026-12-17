@@ -135,10 +135,3 @@ EXCLUDE_SYSTEM_TEST_TAGS: restarts_on_crash skip_in_ci
 したがって、これらの `skip_in_ci` は**暫定措置**であり、根本原因を修正して CI で通すのが目標である。
 
 ## 6. 既知の問題と対応状況
-*
-
-* **影響**: Chrome テストが 0 件実行（`fakeTagToEnforceUsageOfInclude` のみ有効）
-* **対応**: upstream の 8 分割を復元。JP 独自テストは `chrome_waic` として追加
-*ステムテスト・CI 関連ファイルを変更する場合、以下を確認する:
-*# 8. 参照文書
-* `.github/instructions/review.instructions.md` — コードレビュー指示
