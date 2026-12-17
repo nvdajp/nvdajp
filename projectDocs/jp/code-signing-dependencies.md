@@ -137,66 +137,14 @@ workflow_dispatch on releasejp + releaseTag 入力
 
 1. `releasejp` 作業ツリーで最新コミットを取得する:
 
+2
+3. 検証完了後、リモートの `releasejp` に反映する（Pull Request の作成・マージ、または直接 push）:
 
+ の場合
 
+3h variable set MILESTONE_ID --body "82" --repo nvdajp/nvdajp
 
-
-   ```bash
-   git merge --no-ff origin/betajp -m "Merge remote-tracking branch 'origin/betajp' into releasejp"
-   git submodule update --init --recursive
-   uv sync
-
-   ```
-
-   ※競合が発生した場合は適切に解消してコミットする。
-3. ローカルビルドおよびテストを検証する:
-
-   ```powershell
-   .\scons.bat synthDriverHost32Runtime source
-
-4. 検証完了後、リモートの `releasejp` に反映する（Pull Request の作成・マージ、または直接 push）:
-
-
-
-
-
-
-
-   # 直接 push の場合
-
-
-RC で不備が見つかった場合は修正コミットを `releasejp` ブランチに追加し、次の `releaseTag`（例: `release-2026.3jp-rc2`）で再度発火する。問題なければ `releaseTag: release-2026.3jp` で正式リリースを作成する。
-正式リリースの公開完了後、以下の運用作業を実施する。
-
-```bash
-# タグ名から release ID を取得してディスカッションを生成・紐づけ
-tag_name="release-2026.3jp"
-release_id=$(gh api "repos/nvdajp/nvdajp/releases/tags/$tag_name" --jq .id)
-gh api -X PATCH "repos/nvdajp/nvdajp/releases/$release_id" \
-  -f discussion_category_name="お知らせ"
-
-
-#### 2. 次期マイルストーンへの自動割り当て切り替え
-
-新バージョンの正式リリース完了後、PRマージ時のマイルストーン自動付与先（`.github/workflows/assign-milestone-on-close.yml`）を次期マイルストーンに切り替える。
-
-```bash
-# 1. 事前に GitHub Web UI 上で次期マイルストーン（例: 2026.4jp）を作成しておく
-
-# 2. 次期マイルストーンの数値 ID を確認（オープンなマイルストーン一覧を表示）
-gh api repos/nvdajp/nvdajp/milestones --jq '.[] | select(.state=="open") | {id: .id, title: .title}'
-
-# 3. リポジトリ変数 MILESTONE_ID を更新（例: 次期 ID が 82 の場合）
-*h variable set MILESTONE_ID --body "82" --repo nvdajp/nvdajp
 *
-* 4. 設定確認
-*h variable list --repo nvdajp/nvdajp
-*``
-
-## 関連
-
-* `jptools/scons_jp.py`
 * `sconstruct`
-* `jptools/certBuild2023.cmd`
 * `projectDocs/jp/README.md`
 * 詳細アーカイブ: `projectDocs/jp/archive/code-signing-dependencies-details.md`

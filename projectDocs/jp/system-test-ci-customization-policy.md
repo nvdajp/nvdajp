@@ -62,29 +62,17 @@ NVDA 日本語版をインストールすれば動くか？
 
 * `EXCLUDE_SYSTEM_TEST_TAGS` 環境変数の読み取りと `--exclude` への展開
 
-
-
-
-### 2.3 `tests/system/robotArgs.robot`
-
-**変更許可範囲**:
-
-* `[Tags]` への `skip_in_ci` 追加
-* upstream テストケースの削除
-* upstream のサブグループタグ（`chrome_list`, `chrome_annotations` 等）の削除
-**タグ付けルール**:
-
-
 test_waic_as_0029_01
+
 ```
 
 
 * 複数候補を許容するアサーションの追加
-
 **変更禁止**:
-* upstream の期待値を JP 環境向けに無条件で変更
 
+* upstream の期待値を JP 環境向けに無条件で変更
 ```python
+
 # パターン1: 複数候補の許容
 _asserts.strings_match_any(
     actualSpeech,
@@ -112,63 +100,24 @@ actualSpeech, actualBraille = _NvdaLib.getSpeechAndBrailleAfterKey(READ_DETAILS_
 ```
 
 ### 2.6 `tests/system/libraries/ChromeLib.py`
+
 *
 
-**変更許可範囲**:
-
-* 多言語対応（英語 UI / 日本語 UI 両方のマーカー文字列を検出）
-*
-
-**変更禁止**:
-
-* 既存メソッドのシグネチャ変更
-
-* 既存の待機ロジックの無条件変更
-
-## 3. タグ戦略
-
-
-| タグ | 意味 | 設定者 |
 | ------ | ------ | -------- |
-| `skip_in_ci` | CI では実行しない | JP |
+
 | `restarts_on_crash` | クラッシュ再起動テスト（CI 不安定） | upstream |
 | `excluded_from_build` | ビルドから完全除外 | upstream |
 
 ### 3.2 CI でのタグ適用
 
-```yaml
-
 EXCLUDE_SYSTEM_TEST_TAGS: restarts_on_crash skip_in_ci
-*``
-*
-* `restarts_on_crash`: upstream も CI では除外（クラッシュ再起動は CI 環境で不安定）
-* `skip_in_ci`: JP 独自タグ。**日本語 OS ロケールが必須**なテスト、または CI インフラ制約で通過できないテストに付与
 
-### 3.3 タグ付け判断フロー
 
-```
 
-NVDA 日本語版をインストールすれば（OS ロケール問わず）動くか？
-  ├── YES → CI で通すのが目標。skip_in_ci は付けない
-  └── NO（日本語 OS ロケール・IME が必須）→ skip_in_ci を付与
-
-```
 
 **`skip_in_ci` を付けるべきケース**（網羅的）:
 
-| ケース | 例 |
-| 日本語 OS ロケール必須 | 日本語 IME の入力・変換テスト |
-| CI に物理デバイス不在 | 点字ディスプレイ実機テスト |
-| CI インフラ制約（音声デバイス不在等） | 記号発音テストのタイムアウト |
-
-
 | ケース | 理由 |
-| -------- | ------ |
-| 日本語音声出力の検証（JTalk） | JTalk は英語 Windows でも動作する |
-| NVDA 日本語版 UI 文字列の検証 | UI 文字列は OS ロケール非依存 |
-| 日本語点字テーブルの検証 | 点字テーブルは OS ロケール非依存 |
-| WAIC aria-describedby テスト | JTalk が日本語を読めればパスする |
-
 ## 4. テストスイート構成
 
 ### 4.1 現在の betajp 構成
@@ -177,18 +126,21 @@ NVDA 日本語版をインストールすれば（OS ロケール問わず）動
   - installer
   - startupShutdown
   - chrome_annotations
+
   - chrome_list
   - chrome_table
   - chrome_language
   - chrome_roleDescription
   - chrome_misc
   - chrome_waic  # nvdajp: WAIC aria-describedby tests
+
 *``
 *
 * `chrome_waic` を JP 独自ジョブとして追加
 * `symbols` と `vscode` は除外（CI インフラ制約）
 
 ## 5. 日本語環境テストの扱い
+
 
 *## 5.1 WAIC テスト
 *

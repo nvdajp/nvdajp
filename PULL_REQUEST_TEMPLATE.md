@@ -41,26 +41,6 @@
 
 * 2 週間のモニタリング期間を設ける
 
-
-* UIAHandler クラッシュ処理の安定性向上
-* テスト環境の最適化
-**対象**: `installer`, `symbols` タグ
-
-* `symbols`: 除外/包含設定の差異を調査
-
-
-**理由**:
-* 特殊環境が必要
-
-
-### `.github/workflows/testAndPublish.yml`
-```diff
-  systemTests:
-    steps:
-          .\jptools\runSystemTests.ps1 `
--           --exclude chrome `
-            --exclude symbols `
-            --exclude vscode `
 ```
 
 * [ ] `chrome` テストが CI で安定実行（成功率 90% 維持）
@@ -72,17 +52,15 @@
 1. **最初の 2 週間**: 毎日 CI 結果を確認
    * 平均実行時間
    * 偽陽性率
-3. **必要に応じて**: 除外設定を見直し
-
-## 参考資料
+2. **必要に応じて**: 除外設定を見直し
+2
+2# 参考資料
+2
 
 * 詳細結果: `testOutput/test_survey_detailed.csv`
 * 個別テストログ: `testOutput/survey_<tag>/`
 
 ## 関連 Issue
-
-* #539 (ワークフロー整合性)
-* 本調査で判明した問題のトラッキング用 Issue（必要に応じて作成）
 
 ## 結論
 

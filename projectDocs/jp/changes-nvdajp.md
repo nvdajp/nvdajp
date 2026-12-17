@@ -857,14 +857,6 @@ PR #730（nvaccess/beta マージ）のレビューで判明した残課題を `
 
 ### 文字説明モードの caret 動作
 
-
-`source/keyboardHandler.py` `isNVDAModifierKey` の JP 拡張 3 選言を「vkCode 比較が先、設定参照が後」に変更。押してもいない NonConvert/Convert/Escape 判定のための 6 回の設定辞書参照が英字キー 1 打毎に走るのを回避。
-
-### システムテストの characterDescriptionMode フリップ漏えい
-
-* `tests/system/libraries/SystemTestSpy/speechSpyGlobalPlugin.py`: 設定値を取得する `get_configValue` を追加（`set_configValue` は自動復元しないため）。
-* `tests/system/robot/symbolPronunciationTests.py`: `characterDescriptionMode` を `False` に一時変更する 3 テスト（`test_delayedDescriptions` / `test_symbolInSpeechUI` / `test_tableHeaders`）で、テスト終了時に元の値へ復元するようにした。将来の upstream マージで後続テストが JP CI のみ失敗する構造的な問題を緩和する。
-
 ### MeCab feature バッファの境界チェック（セキュリティ修正）
 
 JTalk の MeCab 解析では各 feature を msvcrt `malloc` で確保した固定長 2,000 バイト（`mecab.py` の `FELEN`）のヒープバッファに格納する。解析パス（`Mecab_analysis`）には `assert len(s) < FELEN` があるが、解析後の補正処理（`Mecab_correctFeatures`）の書き戻しパスは無防備で、生成物の長さを確認せずに `memmove` で同じバッファへ書き戻していた。

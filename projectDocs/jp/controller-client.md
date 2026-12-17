@@ -107,18 +107,6 @@ MIDL コンパイラは、IDL ファイル内で宣言されたメソッドの�
 
 #### なぜ日本語版 Opnum 5 に `isSpeakingJp()` を配置することが不可欠だったのか？
 
-
-
-
-過去の日本語版（2025.3.xjp 以前）では、`NvdaController` インターフェースの末尾に直接独自メソッドを追加していました。
-その結果、古い DLL（2025.3.xjp 等）を同梱・再配布している既存アプリケーションが `getPitch()`（旧 Opnum 6）を呼んだ際、新 NVDA 側では Opnum 6 が `setPitch()` として解釈され、重大な引数不整合や誤動作を招きます。
-
----
-
-### 2. クライアント DLL と NVDA 本体の相互互換性マトリクス
-
-外部アプリケーションを配布するサードパーティ開発者が DLL を同梱する場合の動作マトリクスを以下に示します。
-
 #### ケース A: サードパーティが新しい日本語版 DLL（2026.3jp 以降）を同梱する場合
 
 | アプリケーションが呼び出す API | 接続先: NVDA 2026.3jp | 接続先: NVDA 2026.2jp 以前 | 接続先: 本家版 NVDA 2026.3+ | 接続先: 本家版 NVDA 2026.2 以前 |
@@ -144,18 +132,26 @@ MIDL コンパイラは、IDL ファイル内で宣言されたメソッドの�
 ---
 
 ### 3. サードパーティ開発者への推奨実装パターン
+
         res = client.nvdaController_isSpeaking(ctypes.byref(speaking))
         if res == 0:
+
             return speaking.value
+
 
     # 2. 日本語版 0引数互換 API を試行（日本語版 2026.3jp+ および 2026.2jp 以前）
     if hasattr(client, "nvdaController_isSpeakingJp"):
+
         return bool(client.nvdaController_isSpeakingJp())
 
     return False
+
 ```
 
+
+
 ## ビルド方法
+
 
 ```powershell
 .\scons.bat source

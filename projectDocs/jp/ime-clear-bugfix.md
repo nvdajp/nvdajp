@@ -180,7 +180,7 @@ IME 未確定中はフォーカスが `InputComposition`（`EditableTextWithAuto
 
 ### 「クリア」が出ない原因（残課題）
 
-#  **Backspace で未確定文字をすべて削除したときに「クリア」が読まれない** 件は、本ドキュメント前半で述べた **2026.1jp の「クリア」誤読対策** とトレードオフの関係にある。
+# ackspace で未確定文字をすべて削除したときに「クリア」が読まれない** 件は、本ドキュメント前半で述べた **2026.1jp の「クリア」誤読対策** とトレードオフの関係にある。
 
 1. **2025.3.2jp** では `handleInputCompositionEnd` 内で `getAsyncKeyState(VK_BACK)` 等により、composition 終了時に Backspace 由来の「クリア」を付与しうる設計だった（Enter 確定後の誤「クリア」の原因にもなっていた）。
 2. **2026.1jp** では `cancelled` フラグと compAttr IME 向けの分岐（上記「Google IME / Chrome」および「トレードオフ」）により、**Enter 確定と Backspace 全削除の両方**が `(compositionString='', selectionStart=-1, selectionEnd=-1)` で来る IME では、`lastKeyGesture` が `VK_BACK` のときだけ `cancelled=True` とする。
