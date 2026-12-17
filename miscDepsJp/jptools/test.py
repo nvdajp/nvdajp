@@ -175,6 +175,20 @@ class JpBrailleTests(unittest.TestCase):
 				self.assertEqual(b_b7, b_fb, f"U+00B7 mismatch for {sample!r} (nabcc={nabcc})")
 				self.assertEqual(list(in_b7), list(in_fb), f"U+00B7 inpos mismatch for {sample!r} (nabcc={nabcc})")
 
+	def test_morphs_to_string_empty_output_advances_inpos(self):
+		"""Empty-output morphemes must advance the input position offset in morphs_to_string() (libkuraji#24)."""
+		import translator2
+
+		def _m(hyouki, output):
+			mo = translator2.MecabMorph()
+			mo.hyouki = hyouki
+			mo.output = output
+			return mo
+
+		out, inpos2 = translator2.morphs_to_string([_m("😀", ""), _m("あいう", "アイウ")], "😀あいう", lambda s: None)
+		self.assertEqual(out, "アイウ")
+		self.assertEqual(inpos2, [1, 2, 3])
+
 
 class MecabTests(unittest.TestCase):
 	def test_all(self):
