@@ -1,7 +1,7 @@
 import argparse
 import os
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
 
 
 def add_path(zipf: ZipFile, base_dir: Path, path: Path) -> None:

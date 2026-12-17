@@ -1,8 +1,8 @@
 # NVDA日本語版拡張 nvdaController_getPitch / setPitch のデモ
 # Usage: python test_pitchCtl.py  (NVDA 起動後、examples/ から実行)
 
-import time
 import ctypes
+import time
 
 from _dll_path import get_nvda_controller_client_dll_path
 

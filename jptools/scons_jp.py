@@ -23,15 +23,14 @@ targets can be done in later phases when stable.
 
 from __future__ import annotations
 
-import os
-import sys
-from pathlib import Path
-import shutil
-from typing import Any
-
 # Import shared VS utilities
 # Note: We import directly since jptools is not a package
 import importlib.util
+import os
+import shutil
+import sys
+from pathlib import Path
+from typing import Any
 
 _vs_utils_path = Path(__file__).parent / "vs_utils.py"
 _vs_utils_spec = importlib.util.spec_from_file_location("vs_utils", _vs_utils_path)
@@ -455,8 +454,8 @@ def register_jp_builders(env: Any, dist_target: Any | None = None, source_dir: A
 		if not src_prebuilt.exists():
 			print("jtalkPrep: DLL not found, attempting to build via nmake...")
 			try:
-				from subprocess import run
 				import shutil
+				from subprocess import run
 
 				build_dir = vendor_base
 				if not build_dir.exists():
@@ -520,7 +519,7 @@ def register_jp_builders(env: Any, dist_target: Any | None = None, source_dir: A
 					)
 					print("jtalkPrep: nmake found in PATH")
 					use_vcvarsall = False
-				except (FileNotFoundError, subprocess.CalledProcessError):
+				except FileNotFoundError, subprocess.CalledProcessError:
 					print("jtalkPrep: nmake not in PATH, will use vcvarsall.bat")
 					vcvarsall = _find_vcvarsall()
 					if not vcvarsall:
@@ -843,7 +842,7 @@ def register_jp_builders(env: Any, dist_target: Any | None = None, source_dir: A
 				cmd = ["nmake", "/f", "all.mak", f"MACHINE={machine}"]
 				result = run(cmd, cwd=str(vendor_base))
 				return result.returncode
-			except (FileNotFoundError, subprocess.CalledProcessError):
+			except FileNotFoundError, subprocess.CalledProcessError:
 				vcvarsall = _find_vcvarsall()
 				if not vcvarsall:
 					print("jtalkSync: nmake not found and vcvarsall.bat not detected")
@@ -890,7 +889,7 @@ def register_jp_builders(env: Any, dist_target: Any | None = None, source_dir: A
 				cmd = ["nmake", "/f", "Makefile.mak", f"MACHINE={machine}"]
 				result = run(cmd, cwd=str(base))
 				return result.returncode
-			except (FileNotFoundError, subprocess.CalledProcessError):
+			except FileNotFoundError, subprocess.CalledProcessError:
 				vcvarsall = _find_vcvarsall()
 				if not vcvarsall:
 					print("jtalkSync: nmake not found and vcvarsall.bat not detected for mecab bin build")
@@ -1022,7 +1021,7 @@ def register_jp_builders(env: Any, dist_target: Any | None = None, source_dir: A
 					print("jtalkSync: building dictionary (dicrc config-charset=sjis, chcp 932 as fallback)")
 					result = run(cmd_script, cwd=str(base), shell=True)
 					return result.returncode
-				except (FileNotFoundError, subprocess.CalledProcessError):
+				except FileNotFoundError, subprocess.CalledProcessError:
 					vcvarsall = _find_vcvarsall()
 					if not vcvarsall:
 						print("jtalkSync: nmake not found and vcvarsall.bat not detected for dic build")

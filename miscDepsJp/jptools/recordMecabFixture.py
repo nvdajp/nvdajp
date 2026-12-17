@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # jptools/recordMecabFixture.py
 # A part of NonVisual Desktop Access (NVDA)
 # This file is covered by the GNU General Public License.
@@ -24,9 +23,9 @@ jtalk_dir = repo_root / "source" / "synthDrivers" / "jtalk"
 sys.path.insert(0, str(jtalk_dir))
 sys.path.insert(0, str(script_dir))
 
-import translator2  # noqa: E402
-from mecabAnalyzer import MecabAnalyzer  # noqa: E402
-import build_userdic  # noqa: E402
+import build_userdic
+import translator2
+from mecabAnalyzer import MecabAnalyzer
 
 
 class RecordingAnalyzer(MecabAnalyzer):
@@ -70,7 +69,10 @@ def main():
 		for use_foreign_quotes in (False, True):
 			try:
 				translator2.translateWithInPos2(
-					t["text"], logwrite=log, nabcc=nabcc, use_foreign_quotes=use_foreign_quotes,
+					t["text"],
+					logwrite=log,
+					nabcc=nabcc,
+					use_foreign_quotes=use_foreign_quotes,
 				)
 			except Exception as e:
 				errors += 1

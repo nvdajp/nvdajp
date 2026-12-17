@@ -7,11 +7,11 @@ import os
 import re
 import sys
 import threading
+from collections.abc import Callable
 from ctypes import (
 	POINTER,
 	Structure,
 	byref,
-	cast,
 	c_char,
 	c_char_p,
 	c_double,
@@ -24,6 +24,7 @@ from ctypes import (
 	c_ulonglong,
 	c_ushort,
 	c_void_p,
+	cast,
 	cdll,
 	create_string_buffer,
 	memmove,
@@ -32,7 +33,6 @@ from ctypes import (
 )
 from pathlib import Path
 from typing import Optional
-from collections.abc import Callable
 
 # Type alias for logging functions
 # Accepts both logHandler.log.debug (method) and custom print functions (callable)
@@ -42,14 +42,14 @@ LogWriteFunc = Optional[Callable[[str], None]]
 # Try to import Windows API for code page detection
 try:
 	_kernel32 = windll.kernel32
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 	_kernel32 = None
 
 try:
 	from ._nvdajp_spellchar import convert as convertSpellChar
 	from .roma2kana import getKanaFromRoma
 	from .text2mecab import text2mecab
-except (ImportError, ValueError):
+except ImportError, ValueError:
 	from _nvdajp_spellchar import convert as convertSpellChar  # type: ignore
 	from roma2kana import getKanaFromRoma  # type: ignore
 	from text2mecab import text2mecab  # type: ignore

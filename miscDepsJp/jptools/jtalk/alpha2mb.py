@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-
-
 def alpha2mb(s):
 	# 'abc' -> 'ａｂｃ'
 	from_table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"

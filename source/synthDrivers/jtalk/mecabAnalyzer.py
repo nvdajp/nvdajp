@@ -15,6 +15,7 @@ from ctypes import string_at
 
 try:
 	from . import mecab as _mecab_module
+	from .jtalkDir import dic_dir, jtalk_dir, user_dics
 	from .mecab import (
 		CODE,
 		Mecab_initialize,
@@ -22,9 +23,9 @@ try:
 		mecab_analyze_and_correct,
 	)
 	from .text2mecab import text2mecab
-	from .jtalkDir import jtalk_dir, dic_dir, user_dics
-except (ImportError, ValueError):
+except ImportError, ValueError:
 	import mecab as _mecab_module  # type: ignore
+	from jtalkDir import dic_dir, jtalk_dir, user_dics  # type: ignore
 	from mecab import (  # type: ignore
 		CODE,
 		Mecab_initialize,
@@ -32,7 +33,6 @@ except (ImportError, ValueError):
 		mecab_analyze_and_correct,
 	)
 	from text2mecab import text2mecab  # type: ignore
-	from jtalkDir import jtalk_dir, dic_dir, user_dics  # type: ignore
 
 
 class MecabAnalyzer:

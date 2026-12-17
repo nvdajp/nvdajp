@@ -23,7 +23,7 @@ except ImportError:
 
 try:
 	from .mecabAnalyzer import MecabAnalyzer
-except (ImportError, ValueError):
+except ImportError, ValueError:
 	from mecabAnalyzer import MecabAnalyzer  # type: ignore
 
 _logwrite = None

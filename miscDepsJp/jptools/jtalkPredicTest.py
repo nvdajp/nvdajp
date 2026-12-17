@@ -1,5 +1,4 @@
 # jtalkPredicTest.py
-# -*- coding: utf-8 -*-
 
 import sys
 from pathlib import Path

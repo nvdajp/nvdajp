@@ -11,7 +11,7 @@
 # fall back to NVDA core builtins when running as a built-in driver or standalone.
 try:
 	import addonHandler
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 	pass
 else:
 	try:
@@ -21,6 +21,7 @@ else:
 
 import bdDetect
 import braille
+
 try:
 	from braille.constants import (
 		AUTOMATIC_PORT,
@@ -34,25 +35,27 @@ except ImportError:
 try:
 	import braille.display.driver
 	import braille.display.gesture
+
 	_BrailleDisplayDriver = braille.display.driver.BrailleDisplayDriver
 	_BrailleDisplayGesture = braille.display.gesture.BrailleDisplayGesture
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 	_BrailleDisplayDriver = braille.BrailleDisplayDriver
 	_BrailleDisplayGesture = braille.BrailleDisplayGesture
-import inputCore
-import hwPortUtils
-import time
-import globalVars
-import config
-import tones
-from autoSettingsUtils.driverSetting import BooleanDriverSetting, NumericDriverSetting
 import os
+import sys
+import time
+import winreg
 from collections import OrderedDict
 from ctypes import *
 from ctypes.wintypes import *
+
+import config
+import globalVars
+import hwPortUtils
+import inputCore
+import tones
+from autoSettingsUtils.driverSetting import BooleanDriverSetting, NumericDriverSetting
 from logHandler import log
-import sys
-import winreg
 
 try:
 	from bdDetect import ProtocolType

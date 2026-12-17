@@ -3,18 +3,20 @@
 # speech engine nvdajp_jtalk
 # Copyright (C) 2010-2019 Takuya Nishimoto (nishimotz.com)
 
-from logHandler import log
-from typing import Any, cast
-from collections.abc import Callable
-
+import copy
 import queue as Queue
-
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any, cast
 
 import baseObject
-import copy
+import config
 import nvwave
-from pathlib import Path
+from logHandler import log
 
+from ..jtalk import _bgthread
+from ..jtalk._nvdajp_unicode import unicode_normalize
+from . import jtalkPrepare
 from .jtalkCore import (
 	libjt_initialize,
 	libjt_load,
@@ -25,20 +27,16 @@ from .jtalkCore import (
 	libjt_synthesis,
 	libjt_version,
 )
+from .jtalkDir import dic_dir, jtalk_dir, user_dics
 from .mecab import (
-	mecab,
 	Mecab_initialize,
 	Mecab_print,
 	Mecab_splitFeatures,
 	Mecab_utf8_to_cp932,
+	mecab,
 	mecab_analyze_and_correct,
 )
 from .text2mecab import text2mecab
-from . import jtalkPrepare
-from ..jtalk._nvdajp_unicode import unicode_normalize
-from ..jtalk import _bgthread
-import config
-from .jtalkDir import jtalk_dir, dic_dir, user_dics
 
 DEBUG = False
 

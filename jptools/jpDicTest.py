@@ -8,18 +8,17 @@
 # > cd jptools
 # > python jpDicTest.py
 
-import unittest
 import sys
+import unittest
 from pathlib import Path
 
 script_dir = Path(__file__).parent
 sys.path.append(str(script_dir.parent / "source"))
 sys.path.append(str(script_dir.parent / "miscdeps" / "python"))
 
-import languageHandler
-
 # Initialize globalVars before importing modules that depend on it.
 import globalVars
+import languageHandler
 
 appDir = str(Path(__file__).parent.parent.resolve())
 globalVars.appDir = appDir
@@ -54,29 +53,29 @@ class MockConfigModule:
 sys.modules["config"] = MockConfigModule()
 
 from jpDicUtils import (
-	isJa,
-	isZenkakuHiragana,
-	isZenkakuKatakana,
-	isHankakuKatakana,
-	isHalfShape,
-	isFullShapeAlphabet,
-	isHalfShapeAlphabet,
-	isFullShapeNumber,
-	isHalfShapeNumber,
-	isKanaCharacter,
-	isLatinCharacter,
-	isFullShapeSymbol,
-	isUpper,
-	getAttrDesc,
-	getJpAttr,
-	getPitchChangeForCharAttr,
-	code2hex,
-	useAttrDesc,
-	getOrd,
-	splitChars,
-	processKangxiRadicals,
 	CharAttr,
 	JpAttr,
+	code2hex,
+	getAttrDesc,
+	getJpAttr,
+	getOrd,
+	getPitchChangeForCharAttr,
+	isFullShapeAlphabet,
+	isFullShapeNumber,
+	isFullShapeSymbol,
+	isHalfShape,
+	isHalfShapeAlphabet,
+	isHalfShapeNumber,
+	isHankakuKatakana,
+	isJa,
+	isKanaCharacter,
+	isLatinCharacter,
+	isUpper,
+	isZenkakuHiragana,
+	isZenkakuKatakana,
+	processKangxiRadicals,
+	splitChars,
+	useAttrDesc,
 )
 
 languageHandler.setLanguage("ja")

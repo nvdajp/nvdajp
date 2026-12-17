@@ -8,14 +8,12 @@
 #
 # based on NVDA (synthDrivers/_espeak.py)
 
-from typing import Any
-from collections.abc import Callable
-from logHandler import log
-import threading
-
-
 import queue as Queue
+import threading
+from collections.abc import Callable
+from typing import Any
 
+from logHandler import log
 
 bgThread: threading.Thread | None = None
 bgQueue: (

@@ -6,8 +6,8 @@
 
 # workaround for msspeech Haruka with "Use spelling functionality"
 
-from typing import Any
 import re
+from typing import Any
 
 _dic: list[list[Any]] | None = None
 

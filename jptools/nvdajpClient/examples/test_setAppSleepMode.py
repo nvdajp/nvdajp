@@ -2,8 +2,8 @@
 # Usage: python test_setAppSleepMode.py  (NVDA 起動後、examples/ から実行)
 
 import ctypes
-import wx
 
+import wx
 from _dll_path import get_nvda_controller_client_dll_path
 
 clientLib = ctypes.windll.LoadLibrary(get_nvda_controller_client_dll_path())

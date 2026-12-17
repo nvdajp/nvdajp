@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # miscDepsJp/jptools/verify_dic.py
 # Verifies that the MeCab dictionary includes custom entries (e.g. 一人→ヒトリ).
 # Used by verifyJtalkDictionary.ps1 for CI and local validation.
@@ -62,8 +61,8 @@ def verify() -> int:
 		)
 		return 1
 
-	import jtalkDir  # noqa: E402
-	import translator2  # noqa: E402
+	import jtalkDir
+	import translator2
 
 	dll_handle = None
 	if hasattr(os, "add_dll_directory"):
@@ -78,7 +77,9 @@ def verify() -> int:
 		failed = 0
 		for text, expected in cases:
 			result, _, _, _ = translator2.translateWithInPos2(
-				text, logwrite=lambda s: None, nabcc=False,
+				text,
+				logwrite=lambda s: None,
+				nabcc=False,
 			)
 			if result != expected:
 				print(

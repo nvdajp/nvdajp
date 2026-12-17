@@ -2,8 +2,8 @@
 # A part of NonVisual Desktop Access (NVDA)
 # 2017-04-04 Takuya Nishimoto
 
-import appModuleHandler
 import api
+import appModuleHandler
 import ui
 from NVDAObjects.IAccessible import IAccessible
 

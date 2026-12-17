@@ -856,13 +856,7 @@ PR #730（nvaccess/beta マージ）のレビューで判明した残課題を `
 * `source/braille/regions/properties.py`: コメントアウトされた旧 `columnHeaderText` ブロック（デッドコード）を削除し、import ブロックの `# BEGIN/END JP PATCH` マーカーを対にした。
 
 ### 文字説明モードの caret 動作
-`source/speech/speech.py` の JP パッチ（CARET + `UNIT_CHARACTER` での `speakSpelling` 横流し）は `useCharacterDescriptions=True` を指定して文字説明を行う。文字種別接頭辞（「ひらがな」「半角英字」など）を付加する `useDetails=True` はキャレット移動（左右カーソル）では不要なため指定しない（レビューカーソルでの 2 回押し `repeatCount==1` でのみ使用）。
 
-### characterProcessing 辞書ローダーの統合
-
-`source/characterProcessing.py` のほぼ同一な 4 つのタブ区切り辞書ローダー（characters.dic / cldr.dic / users characterDescriptions / users characters）をモジュール関数 `_iterNvdajpTabDic` に統合。`code = temp.pop(0)  # noqa: F841` の未使用変数も解消。cldr.dic の「コメント飛ばしなし・警告なし」の差分は引数で明示し挙動は不変。
-
-### キー入力ホットパスの設定参照順序
 
 `source/keyboardHandler.py` `isNVDAModifierKey` の JP 拡張 3 選言を「vkCode 比較が先、設定参照が後」に変更。押してもいない NonConvert/Convert/Escape 判定のための 6 回の設定辞書参照が英字キー 1 打毎に走るのを回避。
 

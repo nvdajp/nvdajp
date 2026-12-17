@@ -1,8 +1,8 @@
 # @param fileHash: The SHA-1 hash of the file as a hex string.
 # @type fileHash: basestring
 
-import hashlib
 import argparse
+import hashlib
 
 ap = argparse.ArgumentParser()
 ap.add_argument("fileName")

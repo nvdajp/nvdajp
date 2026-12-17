@@ -111,7 +111,7 @@ def _decode_bytes(data: bytes, encodings: list[str] | None = None) -> tuple[str,
 		enc = candidates[0]
 		try:
 			return data.decode(enc), enc
-		except (LookupError, UnicodeDecodeError):
+		except LookupError, UnicodeDecodeError:
 			return data.decode("utf-8", errors="replace"), "utf-8(replace)"
 
 	best_text = ""
@@ -120,7 +120,7 @@ def _decode_bytes(data: bytes, encodings: list[str] | None = None) -> tuple[str,
 	for enc in candidates:
 		try:
 			text = data.decode(enc)
-		except (LookupError, UnicodeDecodeError):
+		except LookupError, UnicodeDecodeError:
 			continue
 		score = _json_caption_score(text)
 		if score > best_score:
@@ -138,7 +138,7 @@ def _out(text: str) -> None:
 	try:
 		sys.stdout.buffer.write(payload)
 		sys.stdout.buffer.flush()
-	except (AttributeError, OSError):
+	except AttributeError, OSError:
 		print(text)
 
 

@@ -7,13 +7,13 @@
 # Copyright (C) 2013 Masamitsu Misono
 # Copyright (C) 2011-2022 Takuya Nishimoto
 
-from .kgs import _beep, _connectionBeepsEnabled
+from .kgs import _beep
 
 # nvdajp (#783): use add-on translations when loaded as kgsbraille add-on;
 # fall back to NVDA core builtins when running as a built-in driver or standalone.
 try:
 	import addonHandler
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 	pass
 else:
 	try:
@@ -22,6 +22,7 @@ else:
 		pass
 
 import braille
+
 try:
 	from braille.constants import (
 		AUTOMATIC_PORT,
@@ -35,28 +36,31 @@ except ImportError:
 try:
 	import braille.display.driver
 	import braille.display.gesture
+
 	_BrailleDisplayDriver = braille.display.driver.BrailleDisplayDriver
 	_BrailleDisplayGesture = braille.display.gesture.BrailleDisplayGesture
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 	_BrailleDisplayDriver = braille.BrailleDisplayDriver
 	_BrailleDisplayGesture = braille.BrailleDisplayGesture
 try:
 	import braille.input.gesture
+
 	_BrailleInputGesture = braille.input.gesture.BrailleInputGesture
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 	import brailleInput
+
 	_BrailleInputGesture = brailleInput.BrailleInputGesture
-import inputCore
-import hwPortUtils
-import time
-import tones
 import os
+import sys
+import time
+import winreg
 from collections import OrderedDict
 from ctypes import *
 from ctypes.wintypes import *
+
+import hwPortUtils
+import inputCore
 from logHandler import log
-import sys
-import winreg
 
 byte = lambda x: x.to_bytes(1, "big")
 import itertools

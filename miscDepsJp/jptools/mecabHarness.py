@@ -1,5 +1,4 @@
 # mecabHarness.py
-# -*- coding: utf-8 -*-
 # Japanese text processor test module
 # by Takuya Nishimoto
 

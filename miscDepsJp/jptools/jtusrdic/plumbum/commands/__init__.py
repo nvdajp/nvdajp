@@ -1,4 +1,3 @@
-from plumbum.commands.base import shquote, shquote_list, BaseCommand, ERROUT, ConcreteCommand
-from plumbum.commands.modifiers import ExecutionModifier, Future, FG, BG
-from plumbum.commands.processes import run_proc
-from plumbum.commands.processes import ProcessExecutionError, ProcessTimedOut, CommandNotFound
+from plumbum.commands.base import ERROUT, BaseCommand, ConcreteCommand, shquote, shquote_list
+from plumbum.commands.modifiers import BG, FG, ExecutionModifier, Future
+from plumbum.commands.processes import CommandNotFound, ProcessExecutionError, ProcessTimedOut, run_proc

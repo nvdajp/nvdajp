@@ -1,8 +1,9 @@
 # characterDescriptions.dic 形式から characters.dic 書式にする
 
+import io
 import pathlib
 import sys
-import io
+
 from _jpchar import (
 	read_character_descriptions_dic,
 )

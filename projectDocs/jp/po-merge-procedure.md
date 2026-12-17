@@ -11,9 +11,9 @@
 
 ## 前提条件
 
-- `jptools/nvda-jp-patch.po` が存在すること
-- `source/locale/ja/LC_MESSAGES/nvda.po` が存在すること
-- PowerShell を利用できること
+* `jptools/nvda-jp-patch.po` が存在すること
+* `source/locale/ja/LC_MESSAGES/nvda.po` が存在すること
+* PowerShell を利用できること
 
 ## 標準フロー
 
@@ -32,25 +32,25 @@
 
 ## 追加ルール
 
-- `msgctxt` がある場合は `msgctxt|msgid` 単位で扱う
-- 競合時は JP 固有翻訳を優先する
-- `# nvdajp from here` と `# end of nvdajp` の範囲を維持する
-- `NumericDriverSetting` など NVDA 側が末尾 `:` を付与する設定ラベルでは、`msgid` に末尾コロンを含めない
+* `msgctxt` がある場合は `msgctxt|msgid` 単位で扱う
+* 競合時は JP 固有翻訳を優先する
+* `# nvdajp from here` と `# end of nvdajp` の範囲を維持する
+* `NumericDriverSetting` など NVDA 側が末尾 `:` を付与する設定ラベルでは、`msgid` に末尾コロンを含めない
 
 ## トラブルシューティング
 
 ### スクリプトが失敗する
 
-- PO フォーマットを確認する
-- 失敗・やり直し時は `git checkout -- source/locale/ja/LC_MESSAGES/nvda.po` で復元して再実行する
+* PO フォーマットを確認する
+* 失敗・やり直し時は `git checkout -- source/locale/ja/LC_MESSAGES/nvda.po` で復元して再実行する
 
 ### 翻訳が反映されない
 
-- `msgid` / `msgctxt` の一致を確認する
-- 実行ログと `msgfmt.exe -c` の出力を確認する
+* `msgid` / `msgctxt` の一致を確認する
+* 実行ログと `msgfmt.exe -c` の出力を確認する
 
 ## 参照
 
-- PO 状態: `projectDocs/jp/po-file-status.md`
-- KGS アドオン仕様: `projectDocs/jp/kgsbraille.md`
-- JP Docs Hub: `projectDocs/jp/README.md`
+* PO 状態: `projectDocs/jp/po-file-status.md`
+* KGS アドオン仕様: `projectDocs/jp/kgsbraille.md`
+* JP Docs Hub: `projectDocs/jp/README.md`

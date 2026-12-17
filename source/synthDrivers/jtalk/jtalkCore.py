@@ -2,13 +2,12 @@
 # Copyright (C) 2013-2019 Takuya Nishimoto
 
 import os
-from pathlib import Path
 from collections.abc import Callable
 from ctypes import (
+	CDLL,
 	POINTER,
 	Structure,
 	byref,
-	cast,
 	c_char,
 	c_char_p,
 	c_double,
@@ -16,26 +15,27 @@ from ctypes import (
 	c_short,
 	c_size_t,
 	c_void_p,
+	cast,
 	create_string_buffer,
 	sizeof,
 	string_at,
-	CDLL,
 )
+from pathlib import Path
 
 # Import mecab-specific types and functions
 try:
 	from .mecab import (
 		FEATURE_ptr_array_ptr,
-		Mecab_initialize,  # noqa: F401
 		Mecab_analysis,  # noqa: F401
-		Mecab_print,  # noqa: F401
 		Mecab_correctFeatures,  # noqa: F401
+		Mecab_initialize,  # noqa: F401
+		Mecab_print,  # noqa: F401
 		Mecab_utf8_to_cp932,  # noqa: F401
 		MecabFeatures,  # noqa: F401
 		NonblockingMecabFeatures,  # noqa: F401
 	)
 	from .text2mecab import text2mecab
-except (ImportError, ValueError):
+except ImportError, ValueError:
 	from mecab import (  # type: ignore
 		FEATURE_ptr_array_ptr,
 	)
@@ -334,8 +334,8 @@ def libjt_initialize(JT_DLL: str | Path) -> None:
 
 		# Use LoadLibraryExW with LOAD_WITH_ALTERED_SEARCH_PATH for better dependency resolution
 		try:
-			from ctypes import windll, CDLL, cdll
-			from ctypes.wintypes import HANDLE, DWORD, LPCWSTR
+			from ctypes import CDLL, cdll, windll
+			from ctypes.wintypes import DWORD, HANDLE, LPCWSTR
 
 			LOAD_WITH_ALTERED_SEARCH_PATH = 0x00000008
 			LoadLibraryExW = windll.kernel32.LoadLibraryExW
@@ -346,7 +346,7 @@ def libjt_initialize(JT_DLL: str | Path) -> None:
 			if not h:
 				raise OSError(f"LoadLibraryExW failed for {dll_path}")
 			libjt = CDLL("libopenjtalk", handle=h)
-		except (ImportError, AttributeError, OSError):
+		except ImportError, AttributeError, OSError:
 			# Fallback to standard LoadLibrary if LoadLibraryExW fails
 			from ctypes import cdll
 
@@ -563,7 +563,7 @@ def libjt_synthesis(
 		if feed_func_:
 			try:
 				feed_func_(buf)
-			except (OSError, RuntimeError):
+			except OSError, RuntimeError:
 				pass
 		if libjt_on_done:
 			libjt_on_done()

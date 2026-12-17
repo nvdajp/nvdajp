@@ -1,5 +1,3 @@
-# coding: utf-8
-
 import re
 
 RE_ALPHA = re.compile("^[Ａ-Ｚａ-ｚ]+$")
@@ -32,27 +30,30 @@ def filter_jdic(s):
 	elif a[0] == "聾" and a[11] == "ツンボ":
 		a[11], a[12], a[13] = "ロウ", "ロー", "1/2"
 		s = ",".join(a)
-	elif a[0] == "ｚ" and a[11] == "ズィー":
-		s = ""
-	elif a[0] in ("ＨＴＳ", "Ｈｔｓ", "ｈｔｓ"):
-		s = ""
-	elif a[0] == "規" and a[11] == "ブンマワシ":
-		s = ""
-	elif a[0] == "全" and a[11] == "チョン":
-		s = ""
-	elif a[0] == "行" and a[6] == "助数詞" and a[11] == "コウ":
-		s = ""
-	elif a[0] == "柵" and a[11] == "シガラミ":
-		s = ""
-	elif a[0] == "罰" and a[11] == "バッ":
-		s = ""
-	elif a[0] == "罰" and a[11] == "バチ":
-		s = ""
-	elif a[0] == "殺" and a[11] == "コロセ":
-		s = ""
-	elif a[0] == "殺" and a[11] == "ヤ":
-		s = ""
-	elif a[0] == "００７" and a[11] == "ゼロゼロセブン":
+	elif (
+		a[0] == "ｚ"
+		and a[11] == "ズィー"
+		or a[0] in ("ＨＴＳ", "Ｈｔｓ", "ｈｔｓ")
+		or a[0] == "規"
+		and a[11] == "ブンマワシ"
+		or a[0] == "全"
+		and a[11] == "チョン"
+		or a[0] == "行"
+		and a[6] == "助数詞"
+		and a[11] == "コウ"
+		or a[0] == "柵"
+		and a[11] == "シガラミ"
+		or a[0] == "罰"
+		and a[11] == "バッ"
+		or a[0] == "罰"
+		and a[11] == "バチ"
+		or a[0] == "殺"
+		and a[11] == "コロセ"
+		or a[0] == "殺"
+		and a[11] == "ヤ"
+		or a[0] == "００７"
+		and a[11] == "ゼロゼロセブン"
+	):
 		s = ""
 	elif a[0] == "未曾有" and a[12] == "ミゾー":
 		a[12] = "ミゾウ"
@@ -66,13 +67,17 @@ def filter_jdic(s):
 	elif a[0] == "ゆう" and a[12] == "ユウ":
 		a[12] = "ユー"
 		s = ",".join(a)
-	elif a[0] == "おおきい" and a[12] == "オーキイ" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0] == "おおまか" and a[12] == "オーマカ" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0][0] == "大" and a[12][0:2] == "オー" and len(a) == 15:
+	elif (
+		a[0] == "おおきい"
+		and a[12] == "オーキイ"
+		and len(a) == 15
+		or a[0] == "おおまか"
+		and a[12] == "オーマカ"
+		and len(a) == 15
+		or a[0][0] == "大"
+		and a[12][0:2] == "オー"
+		and len(a) == 15
+	):
 		a.append(a[11])
 		s = ",".join(a)
 	elif a[0] == "仰せ" and a[12] == "オーセ":
@@ -165,29 +170,39 @@ def filter_jdic(s):
 	elif a[0] == "スェーター" and a[12] == "スェーター":
 		a[11] = a[12] = "スエーター"
 		s = ",".join(a)
-	elif a[0] == "憤る" and a[12] in ("ムズカル", "ムツカル"):
+	elif (
+		a[0] == "憤る"
+		and a[12] in ("ムズカル", "ムツカル")
+		or a[0] == "いひ"
+		and a[12] in ("ユイ", "イイ")
+		or a[0] == "八幡平"
+		and a[12] == "ヤワタダイラ"
+		or a[0] == "好かん"
+		and a[12] == "コーカン"
+	):
 		s = ""
-	elif a[0] == "いひ" and a[12] in ("ユイ", "イイ"):
-		s = ""
-	elif a[0] == "八幡平" and a[12] == "ヤワタダイラ":
-		s = ""
-	elif a[0] == "好かん" and a[12] == "コーカン":
-		s = ""
-	elif a[0] == "おおきに" and a[12] == "オーキニ":
-		s = s + "," + a[11]
-	elif a[0] == "かほる" and a[11] == "カホル" and a[12] == "カオル":
+	elif (
+		a[0] == "おおきに"
+		and a[12] == "オーキニ"
+		or a[0] == "かほる"
+		and a[11] == "カホル"
+		and a[12] == "カオル"
+	):
 		s = s + "," + a[11]
 	elif a[0] == "かほる" and a[11] == "カホル" and a[12] == "カホル":
 		s = ""
-	elif a[0] == "さをり" and a[12] == "サオリ":
-		s = s + "," + a[11]
-	elif a[0] == "透" and a[12] == "トール":
-		s = s + "," + a[11]
-	elif a[0] == "大阪" and a[12] == "オーサカ":
-		s = s + "," + a[11]
-	elif a[0] == "遠野" and a[12] == "トーノ":
-		s = s + "," + a[11]
-	elif a[0] == "みさを" and a[12] == "ミサオ":
+	elif (
+		a[0] == "さをり"
+		and a[12] == "サオリ"
+		or a[0] == "透"
+		and a[12] == "トール"
+		or a[0] == "大阪"
+		and a[12] == "オーサカ"
+		or a[0] == "遠野"
+		and a[12] == "トーノ"
+		or a[0] == "みさを"
+		and a[12] == "ミサオ"
+	):
 		s = s + "," + a[11]
 	elif a[0] == "そういう" and a[12] == "ソーユウ":
 		s = s + ",ソー イウ"
@@ -213,25 +228,29 @@ def filter_jdic(s):
 		a.append("ニッポン テンジ トショカン")
 		a[11] = a[12] = a[15].replace(" ", "")
 		s = ",".join(a)
-	elif a[0] == "通り" and a[11] == "トオリ" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0] == "狼" and a[11] == "オオカミ" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0] == "多い" and a[11] == "オオイ" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0] == "多く" and a[11] == "オオク" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0] == "大晦日" and a[11] == "オオミソカ" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0] == "うるう年" and a[11] == "ウルウドシ" and len(a) == 15:
-		a.append(a[11])
-		s = ",".join(a)
-	elif a[0] == "手作り" and a[11] == "テヅクリ" and len(a) == 15:
+	elif (
+		a[0] == "通り"
+		and a[11] == "トオリ"
+		and len(a) == 15
+		or a[0] == "狼"
+		and a[11] == "オオカミ"
+		and len(a) == 15
+		or a[0] == "多い"
+		and a[11] == "オオイ"
+		and len(a) == 15
+		or a[0] == "多く"
+		and a[11] == "オオク"
+		and len(a) == 15
+		or a[0] == "大晦日"
+		and a[11] == "オオミソカ"
+		and len(a) == 15
+		or a[0] == "うるう年"
+		and a[11] == "ウルウドシ"
+		and len(a) == 15
+		or a[0] == "手作り"
+		and a[11] == "テヅクリ"
+		and len(a) == 15
+	):
 		a.append(a[11])
 		s = ",".join(a)
 	elif a[0] == "南半球" and len(a) == 15:
@@ -372,25 +391,29 @@ def filter_jdic(s):
 	elif a[0] == "ありがとうございます" and len(a) == 15:
 		a.append("アリガトー ゴザイマス")
 		s = ",".join(a)
-	elif a[0] == "金" and a[12] == "キム":
-		s = ""
-	elif a[0] == "湯川" and a[12] == "ユガワ":
-		s = ""
-	elif a[0] == "有難う" and a[12] == "アリガター":
-		s = ""
-	elif a[0] == "有り難う" and a[12] == "アリガター":
-		s = ""
-	elif a[0] == "難う" and a[12] == "ガター":
-		s = ""
-	elif a[0] == "山西" and a[12] == "サンセイ":
-		s = ""
-	elif a[0] == "梅木" and a[12] in ("ウメノキ", "ウメギ"):
-		s = ""
-	elif a[0] == "御園" and a[12] == "ミソ":
-		s = ""
-	elif a[0] == "新家" and a[11] in ("シンヤ", "ニイノミ"):
-		s = ""
-	elif a[0] == "新家" and a[6] != "人名" and a[11] == "シンケ":
+	elif (
+		a[0] == "金"
+		and a[12] == "キム"
+		or a[0] == "湯川"
+		and a[12] == "ユガワ"
+		or a[0] == "有難う"
+		and a[12] == "アリガター"
+		or a[0] == "有り難う"
+		and a[12] == "アリガター"
+		or a[0] == "難う"
+		and a[12] == "ガター"
+		or a[0] == "山西"
+		and a[12] == "サンセイ"
+		or a[0] == "梅木"
+		and a[12] in ("ウメノキ", "ウメギ")
+		or a[0] == "御園"
+		and a[12] == "ミソ"
+		or a[0] == "新家"
+		and a[11] in ("シンヤ", "ニイノミ")
+		or a[0] == "新家"
+		and a[6] != "人名"
+		and a[11] == "シンケ"
+	):
 		s = ""
 	elif a[0] == "正岡子規":
 		a.append("マサオカ シキ")
@@ -429,25 +452,38 @@ def filter_jdic(s):
 	elif a[0] == "Ｔシャツ":
 		a.append("Tシャツ")
 		s = ",".join(a)
-	elif a[0] == "正しく" and a[4] == "副詞" and a[12] == "マサシク":
-		s = ""
-	elif a[0] == "築" and a[4] == "動詞" and a[12] == "キズケ":
-		s = ""
-	elif a[0] == "今" and a[4] == "接頭詞" and a[12] == "コン":
-		s = ""
-	elif a[0] == "少し" and a[4] == "形容詞" and a[12] == "スクナシ":
-		s = ""
-	elif a[0] == "後" and a[4] == "接頭詞" and a[12] == "コー":
-		s = ""
-	elif a[0] == "居" and a[4] == "名詞" and a[12] == "キョ":
-		s = ""
-	elif a[0] == "いう" and a[4] == "形容詞" and a[12] == "イー":
-		s = ""
-	elif a[0] == "暇" and a[4] == "名詞" and a[12] == "イトマ":
-		s = ""
-	elif a[0] == "継子" and a[4] == "名詞" and a[12] == "ケイシ":
-		s = ""
-	elif a[0] == "無し" and a[12] == "ムシ" and len(a) == 15:
+	elif (
+		a[0] == "正しく"
+		and a[4] == "副詞"
+		and a[12] == "マサシク"
+		or a[0] == "築"
+		and a[4] == "動詞"
+		and a[12] == "キズケ"
+		or a[0] == "今"
+		and a[4] == "接頭詞"
+		and a[12] == "コン"
+		or a[0] == "少し"
+		and a[4] == "形容詞"
+		and a[12] == "スクナシ"
+		or a[0] == "後"
+		and a[4] == "接頭詞"
+		and a[12] == "コー"
+		or a[0] == "居"
+		and a[4] == "名詞"
+		and a[12] == "キョ"
+		or a[0] == "いう"
+		and a[4] == "形容詞"
+		and a[12] == "イー"
+		or a[0] == "暇"
+		and a[4] == "名詞"
+		and a[12] == "イトマ"
+		or a[0] == "継子"
+		and a[4] == "名詞"
+		and a[12] == "ケイシ"
+		or a[0] == "無し"
+		and a[12] == "ムシ"
+		and len(a) == 15
+	):
 		s = ""
 	elif a[0] == "一塊" and a[12] == "ヒトカタマリ" and len(a) == 15:
 		a[11] = a[12] = "イッカイ"
@@ -566,19 +602,33 @@ def filter_jdic(s):
 	elif a[0] == "太安万侶" and a[11] == "オオノヤスマロ" and len(a) == 15:
 		a.append("オオノ ヤスマロ")
 		s = ",".join(a)
-	elif a[0] == "上" and a[4] == "名詞" and a[5] == "接尾" and a[11] == "ジョウ" and len(a) == 15:
-		s = ""
-	elif a[0] == "上" and a[4] == "名詞" and a[5] == "非自立" and a[11] == "ジョウ" and len(a) == 15:
-		s = ""
-	elif a[0] == "傀儡" and a[12] == "クグツ" and len(a) == 15:
-		s = ""
-	elif a[0] == "鍛冶" and a[12] == "タンヤ" and len(a) == 15:
-		s = ""
-	elif a[0] == "自分勝手" and a[12] == "ジブンガッテ" and len(a) == 15:
-		s = ""
-	elif a[0] == "仮名" and a[12] == "カメイ" and len(a) == 15:
-		s = ""
-	elif a[0] == "仮名" and a[12] == "ガナ" and len(a) == 15:
+	elif (
+		a[0] == "上"
+		and a[4] == "名詞"
+		and a[5] == "接尾"
+		and a[11] == "ジョウ"
+		and len(a) == 15
+		or a[0] == "上"
+		and a[4] == "名詞"
+		and a[5] == "非自立"
+		and a[11] == "ジョウ"
+		and len(a) == 15
+		or a[0] == "傀儡"
+		and a[12] == "クグツ"
+		and len(a) == 15
+		or a[0] == "鍛冶"
+		and a[12] == "タンヤ"
+		and len(a) == 15
+		or a[0] == "自分勝手"
+		and a[12] == "ジブンガッテ"
+		and len(a) == 15
+		or a[0] == "仮名"
+		and a[12] == "カメイ"
+		and len(a) == 15
+		or a[0] == "仮名"
+		and a[12] == "ガナ"
+		and len(a) == 15
+	):
 		s = ""
 	elif a[0] == "桃栗三年柿八年" and a[12] == "モモクリサンネンカキハチネン" and len(a) == 15:
 		a.append("モモ クリ 3ネン カキ 8ネン")
@@ -879,11 +929,17 @@ def filter_jdic(s):
 	elif a[0] == "九族" and a[12] == "キューゾク" and len(a) == 15:
 		a.append("9ゾク")
 		s = ",".join(a)
-	elif a[0] == "聞き捨て" and a[12] == "キキステ" and len(a) == 15:
-		s = ""
-	elif a[0] == "米ドル" and a[12] == "アメリカドル" and len(a) == 15:
-		s = ""
-	elif a[0] == "米" and a[12] == "メートル" and len(a) == 15:
+	elif (
+		a[0] == "聞き捨て"
+		and a[12] == "キキステ"
+		and len(a) == 15
+		or a[0] == "米ドル"
+		and a[12] == "アメリカドル"
+		and len(a) == 15
+		or a[0] == "米"
+		and a[12] == "メートル"
+		and len(a) == 15
+	):
 		s = ""
 	elif a[0] == "っていう" and a[12] == "ッテユウ" and len(a) == 15:
 		a.append("ッテ イウ")
@@ -894,26 +950,35 @@ def filter_jdic(s):
 	elif a[0] == "とかいう" and a[12] == "トカユウ" and len(a) == 15:
 		a.append("トカ イウ")
 		s = ",".join(a)
-	elif a[0] == "ａ" and a[12] == "アール" and len(a) == 15:
+	elif (
+		a[0] == "ａ"
+		and a[12] == "アール"
+		and len(a) == 15
+		or a[0] == "通帳"
+		and a[12] == "カヨイチョー"
+		and len(a) == 15
+	):
 		s = ""
-	elif a[0] == "通帳" and a[12] == "カヨイチョー" and len(a) == 15:
-		s = ""
-	elif a[0] == "指原" and a[12] == "サスハラ" and len(a) == 15:
-		# https://github.com/nvdajp/nvdajpmiscdep/issues/64
-		s = ""
-	elif a[0] == "松坂" and a[12] == "マツサカ" and len(a) == 15:
-		# https://github.com/nvdajp/nvdajpmiscdep/issues/64
-		s = ""
-	elif a[0] == "菅田" and a[12] == "スゲタ" and len(a) == 15:
-		# https://github.com/nvdajp/nvdajpmiscdep/issues/64
-		s = ""
-	elif a[0] == "菅田" and a[12] == "スガタ" and len(a) == 15:
-		# https://github.com/nvdajp/nvdajpmiscdep/issues/64
-		s = ""
-	elif a[0] == "菅田" and a[12] == "スガダ" and len(a) == 15:
-		# https://github.com/nvdajp/nvdajpmiscdep/issues/64
-		s = ""
-	elif a[0] == "真麻" and a[12] == "マサ" and len(a) == 15:
+	elif (
+		a[0] == "指原"
+		and a[12] == "サスハラ"
+		and len(a) == 15
+		or a[0] == "松坂"
+		and a[12] == "マツサカ"
+		and len(a) == 15
+		or a[0] == "菅田"
+		and a[12] == "スゲタ"
+		and len(a) == 15
+		or a[0] == "菅田"
+		and a[12] == "スガタ"
+		and len(a) == 15
+		or a[0] == "菅田"
+		and a[12] == "スガダ"
+		and len(a) == 15
+		or a[0] == "真麻"
+		and a[12] == "マサ"
+		and len(a) == 15
+	):
 		# https://github.com/nvdajp/nvdajpmiscdep/issues/64
 		s = ""
 	elif a[0] == "点点" and a[12] == "チョボチョボ" and len(a) == 15:

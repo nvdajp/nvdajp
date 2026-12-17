@@ -1,7 +1,7 @@
 # python3
 # https://github.com/nvdajp/nvdajp/issues/207
-from xml.etree import ElementTree
 from collections import OrderedDict
+from xml.etree import ElementTree
 
 source = r"..\include\cldr\annotations\ja.xml"
 

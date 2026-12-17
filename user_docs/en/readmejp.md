@@ -19,9 +19,6 @@ NVDA Japanese is provided "as is", without warranty.
 
 * [NVDA Japanese www.nvda.jp/en](https://www.nvda.jp/en/)
 
-
-
-
 ### Contributors
 
 [Contributors for NVDA Japanese](https://github.com/nvdajp/nvdajp/wiki/contributors_ja)
@@ -30,7 +27,7 @@ NVDA Japanese is provided "as is", without warranty.
 
 NVDAJP requires 120MB storage space.
 
-Launcher package of stable version is available at http://i.nvda.jp
+Launcher package of stable version is available at <http://i.nvda.jp>
 
 Application icon is changed to the goldfish.
 
@@ -42,9 +39,6 @@ It may conflicts to other screen reader which is popular in Japan.
 
 This shortcut can be modified using the property (ALT+Enter) of NVDAJP icon of Windows desktop.
 
-
-
-
 ## Object Navigation
 
 ### Character description mode {#JpSettingsCharacterDescriptionMode}
@@ -53,22 +47,11 @@ Character description mode can be changed for caret moves by left arrow or right
 
 Pressing "Report current character in review" (numpad2 or NVDA+period) four-times can enable or disable the description mode.
 
-| Name |Desktop key |Laptop key |Touch |Description|
-|---|---|---|---|---|
-|Move to previous character in review |numpad1 |NVDA+left arrow |flick left (text mode) |Moves the review cursor to the previous character on the current line in the text. If description mode is enabled, the character is described.|
-|Report current character in review |numpad2 |NVDA+period |none |Announces the current character on the line of text where the review cursor is positioned. If description mode is enabled, the character is described. Pressing twice reports the character with its attributes and description. Pressing three times reports the numeric value of the character in decimal and hexadecimal. Pressing four-times toggles the description mode.|
-|Move to next character in review |numpad3 |NVDA+right arrow |flick right (text mode) |Move the review cursor to the next character on the current line of text. If description mode is enabled, the character is described.|
-
-
-
-
-
-
-
-
-
-
-
+| Name | Desktop key | Laptop key | Touch | Description |
+| --- | --- | --- | --- | --- |
+| Move to previous character in review | numpad1 | NVDA+left arrow | flick left (text mode) | Moves the review cursor to the previous character on the current line in the text. If description mode is enabled, the character is described. |
+| Report current character in review | numpad2 | NVDA+period | none | Announces the current character on the line of text where the review cursor is positioned. If description mode is enabled, the character is described. Pressing twice reports the character with its attributes and description. Pressing three times reports the numeric value of the character in decimal and hexadecimal. Pressing four-times toggles the description mode. |
+| Move to next character in review | numpad3 | NVDA+right arrow | flick right (text mode) | Move the review cursor to the next character on the current line of text. If description mode is enabled, the character is described. |
 
 ## Configuration
 
@@ -196,12 +179,6 @@ Cursor position mapping is implemented for Japanese output table.
 
 Experimental braille input tables of "Japanese 6 dot computer braille" and "Japanese 6 dot kanji braille" are available. Their usages are similar to English grade 2 input table. However, they cover very limited charactors so far.
 
-
-
-
-
-
-
 ### Keyboard settings
 
 Caps Lock key of Japanese keyboard array cannot be used as NVDA modifier key.
@@ -230,158 +207,9 @@ JTalk driver is the default synthesizer of NVDAJP, which supports Japanese langu
 
 ### eSpeak NG
 
-
-
 eSpeak NG of NVDA cannot handle Japanese language.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Braille display
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### KGS Braille Memo series
 
@@ -403,206 +231,159 @@ When braille display or port is set to "Automatic", NVDA may experience startup 
 To resolve or avoid this issue, you can use the following options:
 
 1. **Explicit port selection**:
-   - When using a USB connection, select **"USB"** (or the specific COM port) instead of "Automatic" in Braille settings. This skips scanning Bluetooth ports and eliminates timeout delays.
+   * When using a USB connection, select **"USB"** (or the specific COM port) instead of "Automatic" in Braille settings. This skips scanning Bluetooth ports and eliminates timeout delays.
 2. **Disable Bluetooth automatic detection**:
-   - Uncheck **"Include Bluetooth devices in automatic detection"** in the KGS driver settings within Braille settings. This prevents background Bluetooth scanning even when Braille display is set to "Automatic".
+   * Uncheck **"Include Bluetooth devices in automatic detection"** in the KGS driver settings within Braille settings. This prevents background Bluetooth scanning even when Braille display is set to "Automatic".
 3. **Connection tone volume adjustment / mute**:
-   - Use the **"Connection tone volume"** slider in the KGS driver settings to adjust the volume of connection and probe tones. Setting it to **0%** completely mutes the tones.
+   * Use the **"Connection tone volume"** slider in the KGS driver settings to adjust the volume of connection and probe tones. Setting it to **0%** completely mutes the tones.
 
 KGS Braille Memo driver supports following commands:
 
 Basic operations (1):
 
-| Name |Key |BM46|
-|---|---|---|
-|up |up |up|
-|down |down |down|
-|left |left |left|
-|right |right |right|
-|Shift + up |select+up |f2+up|
-|Shift + down |select+down |f2+down|
-|Shift + left |select+left |f2+left|
-|Shift + right |select+right |f2+right|
-|review previous line |bw |f3+up|
-|review next line |fw |f3+down|
-|review previous word |ls |f3+left|
-|review next word |rs |f3+right|
-|move to cell |tether |tether|
-|display previous |f1 |f1|
-|display forward |f4 |f4|
-|Enter |enter |left thumb|
-|Space |space |right thumb|
-|Control |ctrl |left little finger 1|
-|Alt |alt |left little finger 2|
-|Shift |select |right little finger 1|
-|Windows |read |right little finger 2|
+| Name | Key | BM46 |
+| --- | --- | --- |
+| up | up | up |
+| down | down | down |
+| left | left | left |
+| right | right | right |
+| Shift + up | select+up | f2+up |
+| Shift + down | select+down | f2+down |
+| Shift + left | select+left | f2+left |
+| Shift + right | select+right | f2+right |
+| review previous line | bw | f3+up |
+| review next line | fw | f3+down |
+| review previous word | ls | f3+left |
+| review next word | rs | f3+right |
+| move to cell | tether | tether |
+| display previous | f1 | f1 |
+| display forward | f4 | f4 |
+| Enter | enter | left thumb |
+| Space | space | right thumb |
+| Control | ctrl | left little finger 1 |
+| Alt | alt | left little finger 2 |
+| Shift | select | right little finger 1 |
+| Windows | read | right little finger 2 |
 
 Basic operations (2):
 
-| Name |Key |BM46(left hand mode) |BM46(right hand mode)|
-|---|---|---|---|
-|NVDA menu |ins |f1+up |f4+up|
-|Backspace |bs |f1+left |f4+left|
-|Delete |del |f1+right |f4+right|
-|Enter |ok |f4+up |f1+up|
-|Enter |set |f4+down |f1+down|
-|Tab |inf |f4+left |f1+left|
-|Esc |esc |f4+right |f1+right|
-|Alt+Tab |alt+inf |f4+left little finger 2+left |f1+left little finger 2+left|
-|Shift+Tab |select+inf |f4+right little finger 1+left |f1+right little finger 1+left|
+| Name | Key | BM46(left hand mode) | BM46(right hand mode) |
+| --- | --- | --- | --- |
+| NVDA menu | ins | f1+up | f4+up |
+| Backspace | bs | f1+left | f4+left |
+| Delete | del | f1+right | f4+right |
+| Enter | ok | f4+up | f1+up |
+| Enter | set | f4+down | f1+down |
+| Tab | inf | f4+left | f1+left |
+| Esc | esc | f4+right | f1+right |
+| Alt+Tab | alt+inf | f4+left little finger 2+left | f1+left little finger 2+left |
+| Shift+Tab | select+inf | f4+right little finger 1+left | f1+right little finger 1+left |
 
 Latin characters:
 
-| Name |Key|
-|---|---|
-|a |1|
-|b |12|
-|c |14|
-|d |145|
-|e |15|
-|f |124|
-|g |1245|
-|h |125|
-|i |24|
-|j |245|
-|k |13|
-|l |123|
-|m |134|
-|n |1345|
-|o |135|
-|p |1234|
-|q |12345|
-|r |1235|
-|s |234|
-|t |2345|
-|u |136|
-|v |1236|
-|w |2456|
-|x |1346|
-|y |13456|
-|z |1356|
+| Name | Key |
+| --- | --- |
+| a | 1 |
+| b | 12 |
+| c | 14 |
+| d | 145 |
+| e | 15 |
+| f | 124 |
+| g | 1245 |
+| h | 125 |
+| i | 24 |
+| j | 245 |
+| k | 13 |
+| l | 123 |
+| m | 134 |
+| n | 1345 |
+| o | 135 |
+| p | 1234 |
+| q | 12345 |
+| r | 1235 |
+| s | 234 |
+| t | 2345 |
+| u | 136 |
+| v | 1236 |
+| w | 2456 |
+| x | 1346 |
+| y | 13456 |
+| z | 1356 |
 
 Latin characters with control key:
 
-| Name |Key |BM46|
-|---|---|---|
-|Control+a |ctrl+1 |left little finger 1+1|
-|Control+b |ctrl+12 |left little finger 1+12|
-|Control+c |ctrl+14 |left little finger 1+14|
-|Control+d |ctrl+145 |left little finger 1+145|
-|Control+e |ctrl+15 |left little finger 1+15|
-|Control+f |ctrl+124 |left little finger 1+124|
-|Control+g |ctrl+1245 |left little finger 1+1245|
-|Control+h |ctrl+125 |left little finger 1+125|
-|Control+i |ctrl+24 |left little finger 1+24|
-|Control+j |ctrl+245 |left little finger 1+245|
-|Control+k |ctrl+13 |left little finger 1+13|
-|Control+l |ctrl+123 |left little finger 1+123|
-|Control+m |ctrl+134 |left little finger 1+134|
-|Control+n |ctrl+1345 |left little finger 1+1345|
-|Control+o |ctrl+135 |left little finger 1+135|
-|Control+p |ctrl+1234 |left little finger 1+1234|
-|Control+q |ctrl+12345 |left little finger 1+12345|
-|Control+r |ctrl+1235 |left little finger 1+1235|
-|Control+s |ctrl+234 |left little finger 1+234|
-|Control+t |ctrl+2345 |left little finger 1+2345|
-|Control+u |ctrl+136 |left little finger 1+136|
-|Control+v |ctrl+1236 |left little finger 1+1236|
-|Control+w |ctrl+2456 |left little finger 1+2456|
-|Control+x |ctrl+1346 |left little finger 1+1346|
-|Control+y |ctrl+13456 |left little finger 1+13456|
-|Control+z |ctrl+1356 |left little finger 1+1356|
+| Name | Key | BM46 |
+| --- | --- | --- |
+| Control+a | ctrl+1 | left little finger 1+1 |
+| Control+b | ctrl+12 | left little finger 1+12 |
+| Control+c | ctrl+14 | left little finger 1+14 |
+| Control+d | ctrl+145 | left little finger 1+145 |
+| Control+e | ctrl+15 | left little finger 1+15 |
+| Control+f | ctrl+124 | left little finger 1+124 |
+| Control+g | ctrl+1245 | left little finger 1+1245 |
+| Control+h | ctrl+125 | left little finger 1+125 |
+| Control+i | ctrl+24 | left little finger 1+24 |
+| Control+j | ctrl+245 | left little finger 1+245 |
+| Control+k | ctrl+13 | left little finger 1+13 |
+| Control+l | ctrl+123 | left little finger 1+123 |
+| Control+m | ctrl+134 | left little finger 1+134 |
+| Control+n | ctrl+1345 | left little finger 1+1345 |
+| Control+o | ctrl+135 | left little finger 1+135 |
+| Control+p | ctrl+1234 | left little finger 1+1234 |
+| Control+q | ctrl+12345 | left little finger 1+12345 |
+| Control+r | ctrl+1235 | left little finger 1+1235 |
+| Control+s | ctrl+234 | left little finger 1+234 |
+| Control+t | ctrl+2345 | left little finger 1+2345 |
+| Control+u | ctrl+136 | left little finger 1+136 |
+| Control+v | ctrl+1236 | left little finger 1+1236 |
+| Control+w | ctrl+2456 | left little finger 1+2456 |
+| Control+x | ctrl+1346 | left little finger 1+1346 |
+| Control+y | ctrl+13456 | left little finger 1+13456 |
+| Control+z | ctrl+1356 | left little finger 1+1356 |
 
 Latin characters with Alt key:
 
-| Name |Key |BM46|
-|---|---|---|
-|Alt+a |alt+1 |left little finger 2+1|
-|Alt+b |alt+12 |left little finger 2+12|
-|Alt+c |alt+14 |left little finger 2+41|
-|Alt+d |alt+145 |left little finger 2+145|
-|Alt+e |alt+15 |left little finger 2+15|
-|Alt+f |alt+124 |left little finger 2+124|
-|Alt+g |alt+1245 |left little finger 2+1245|
-|Alt+h |alt+125 |left little finger 2+125|
-|Alt+i |alt+24 |left little finger 2+24|
-|Alt+j |alt+245 |left little finger 2+245|
-|Alt+k |alt+13 |left little finger 2+13|
-|Alt+l |alt+123 |left little finger 2+123|
-|Alt+m |alt+134 |left little finger 2+134|
-|Alt+n |alt+1345 |left little finger 2+1345|
-|Alt+o |alt+135 |left little finger 2+135|
-|Alt+p |alt+1234 |left little finger 2+1234|
-|Alt+q |alt+12345 |left little finger 2+12345|
-|Alt+r |alt+1235 |left little finger 2+1235|
-|Alt+s |alt+234 |left little finger 2+234|
-|Alt+t |alt+2345 |left little finger 2+2345|
-|Alt+u |alt+136 |left little finger 2+136|
-|Alt+v |alt+1236 |left little finger 2+1236|
-|Alt+w |alt+2456 |left little finger 2+2456|
-|Alt+x |alt+1346 |left little finger 2+1346|
-|Alt+y |alt+13456 |left little finger 2+13456|
-|Alt+z |alt+1356 |left little finger 2+1356|
+| Name | Key | BM46 |
+| --- | --- | --- |
+| Alt+a | alt+1 | left little finger 2+1 |
+| Alt+b | alt+12 | left little finger 2+12 |
+| Alt+c | alt+14 | left little finger 2+41 |
+| Alt+d | alt+145 | left little finger 2+145 |
+| Alt+e | alt+15 | left little finger 2+15 |
+| Alt+f | alt+124 | left little finger 2+124 |
+| Alt+g | alt+1245 | left little finger 2+1245 |
+| Alt+h | alt+125 | left little finger 2+125 |
+| Alt+i | alt+24 | left little finger 2+24 |
+| Alt+j | alt+245 | left little finger 2+245 |
+| Alt+k | alt+13 | left little finger 2+13 |
+| Alt+l | alt+123 | left little finger 2+123 |
+| Alt+m | alt+134 | left little finger 2+134 |
+| Alt+n | alt+1345 | left little finger 2+1345 |
+| Alt+o | alt+135 | left little finger 2+135 |
+| Alt+p | alt+1234 | left little finger 2+1234 |
+| Alt+q | alt+12345 | left little finger 2+12345 |
+| Alt+r | alt+1235 | left little finger 2+1235 |
+| Alt+s | alt+234 | left little finger 2+234 |
+| Alt+t | alt+2345 | left little finger 2+2345 |
+| Alt+u | alt+136 | left little finger 2+136 |
+| Alt+v | alt+1236 | left little finger 2+1236 |
+| Alt+w | alt+2456 | left little finger 2+2456 |
+| Alt+x | alt+1346 | left little finger 2+1346 |
+| Alt+y | alt+13456 | left little finger 2+13456 |
+| Alt+z | alt+1356 | left little finger 2+1356 |
 
 Symbols:
 
-| Name |Key|
-|---|---|
-|. (period) |256|
-|: (colon) |25|
-|; (semicolon) |23|
-|, (comma) |2|
-|- (minus) |36|
-|? (question) |236|
-|! (exclamation) |235|
-|' (apostrophe) |3|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| Name | Key |
+| --- | --- |
+| . (period) | 256 |
+| : (colon) | 25 |
+| ; (semicolon) | 23 |
+| , (comma) | 2 |
+| - (minus) | 36 |
+| ? (question) | 236 |
+| ! (exclamation) | 235 |
+| ' (apostrophe) | 3 |
 
 ### KGS BrailleNote 46C/46D
 
@@ -618,20 +399,20 @@ The device should be configured to use 9600BPS connection speed for virtual seri
 
 BrailleNote 46C/46D driver supports following commands:
 
-| Name |Key|
-|---|---|
-|NVDA menu |f1|
-|move to cell |tether|
-|scroll back |sl|
-|scroll forward |sr|
-|review previous line |f2+bk|
-|review next line |f2+lf|
-|review previous word |f2+sl|
-|review next word |f2+sr|
-|up arrow |bk|
-|down arrow |lf|
-|left arrow |f3|
-|right arrow |f4|
+| Name | Key |
+| --- | --- |
+| NVDA menu | f1 |
+| move to cell | tether |
+| scroll back | sl |
+| scroll forward | sr |
+| review previous line | f2+bk |
+| review next line | f2+lf |
+| review previous word | f2+sl |
+| review next word | f2+sr |
+| up arrow | bk |
+| down arrow | lf |
+| left arrow | f3 |
+| right arrow | f4 |
 
 ### BrailleMemo experimental
 
@@ -655,62 +436,11 @@ It translates spoken words to Japanese braille pattens, so it is not exactly sam
 
 For Windows XP or Vista, DejaVu Sans font must be installed to display braille patterns. If you install LibreOffice, DejaVu Sans font will be installed as well.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Applications
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### Microsoft Word support
 
 Paragraph indent of Microsoft Word is now supported by NVDA. ([#4165](https://github.com/nvaccess/nvda/issues/4165))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Configurations
 
@@ -737,55 +467,21 @@ The file should be plain text with UTF-8 encoding. The lines should be tab-separ
 
 If the line starts with '#', it is ignored. If the line starts with '\#', the character is '#' itself.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Miscellaneous
 
 ### Source code and build server
 
 We use git hosting services as follows:
 
-* GitHub: https://github.com/nvdajp
+* GitHub: <https://github.com/nvdajp>
 
 We use AppVeyor as public build server:
 
 * [AppVeyor (public build server)](https://ci.appveyor.com/project/TakuyaNishimoto/nvdajp)
 
-
-
-
-
-
-
 ### Issues
 
-
 * [GitHub Issues (nvdajp)](https://github.com/nvdajp/nvdajp/issues)
-
-
-
-
-
-
 
 ### Controller Client API
 

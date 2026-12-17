@@ -1,7 +1,7 @@
 # Mock globalVars module for jpDicTest.py
 # This provides the minimal globalVars interface needed for testing
-import os
 import argparse
+import os
 
 
 class MockAppArgs(argparse.Namespace):

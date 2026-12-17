@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Probe JTalk pipeline outputs for regression investigation.
 
 Usage:
@@ -32,25 +31,24 @@ if str(JTALK_DIR) in sys.path:
 	sys.path.remove(str(JTALK_DIR))
 sys.path.insert(0, str(JTALK_DIR))
 
-import jtalkPrepare  # type: ignore
 import jtalkCore  # type: ignore
+import jtalkPrepare  # type: ignore
 from jtalkCore import (  # type: ignore
 	libjt_initialize,
 	libjt_load,
+	libjt_refresh,
 	libjt_set_alpha,
 	libjt_set_beta,
 	libjt_synthesis,
-	libjt_refresh,
 )
 from mecab import (  # type: ignore
-	Mecab_initialize,
 	Mecab_analysis,
 	Mecab_correctFeatures,
+	Mecab_initialize,
 	Mecab_utf8_to_cp932,
 	MecabFeatures,
 )
 from text2mecab import text2mecab  # type: ignore
-
 
 DEFAULT_TEXTS = [
 	"一人",
@@ -159,8 +157,7 @@ def probe_digit_compound(text: str = "12") -> dict:
 	label_count = libjt.JPCommon_get_label_size(jpcommon)
 	label_feature = libjt.JPCommon_get_label_feature(jpcommon)
 	labels = "".join(
-		string_at(label_feature[i]).decode("ascii", errors="replace")
-		for i in range(label_count)
+		string_at(label_feature[i]).decode("ascii", errors="replace") for i in range(label_count)
 	)
 	libjt_refresh()
 	labels_lower = labels.lower()

@@ -1,9 +1,9 @@
 # coding: UTF-8
 # text2mecab.py for python-jtalk
 
-from typing import Any
 import re
 import unicodedata
+from typing import Any
 
 CODE = "utf-8"
 

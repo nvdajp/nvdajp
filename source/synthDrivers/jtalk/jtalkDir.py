@@ -2,12 +2,11 @@
 # speech engine nvdajp_jtalk
 # Copyright (C) 2010-2014 Takuya Nishimoto (nishimotz.com)
 
-import sys
-from glob import glob
-import tempfile
 import shutil
+import sys
+import tempfile
+from glob import glob
 from pathlib import Path
-
 
 jtalk_dir = Path(__file__).parent
 if hasattr(sys, "frozen"):

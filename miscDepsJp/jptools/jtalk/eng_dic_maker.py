@@ -1,5 +1,4 @@
 # eng_dic_maker.py for nvdajp_jtalk
-# -*- coding: utf-8 -*-
 # since 2010-12-05 by Takuya Nishimoto
 # bep-eng.dic is available at:
 # http://cpansearch.perl.org/src/MASH/Lingua-JA-Yomi-0.01/lib/Lingua/JA/bep-eng.dic

@@ -7,9 +7,10 @@
 # output (tab separated):
 # 䪼	セツ		# 䪼 U+4abc
 
+import io
 import pathlib
 import sys
-import io
+
 from _jpchar import (
 	read_characters_dic,
 )

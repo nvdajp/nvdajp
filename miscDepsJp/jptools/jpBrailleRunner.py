@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # jptools/jpBrailleRunner.py
 # A part of NonVisual Desktop Access (NVDA)
 # This file is covered by the GNU General Public License.
@@ -15,9 +14,9 @@ import sys
 import timeit
 from pathlib import Path
 
+from eng2Harness import eng2_tests
 from harness import tests
 from nabccHarness import tests as nabcc_tests
-from eng2Harness import eng2_tests
 
 tests.extend(nabcc_tests)
 
@@ -40,11 +39,10 @@ jtalk_dir_str = str(jtalk_dir)
 if jtalk_dir_str in sys.path:
 	sys.path.remove(jtalk_dir_str)
 sys.path.insert(0, jtalk_dir_str)
+import build_userdic
+import mecab as mecab_module  # type: ignore
 import translator1  # type: ignore
 import translator2  # type: ignore
-import mecab as mecab_module  # type: ignore
-
-import build_userdic
 
 dic_dir = jtalk_dir / "dic"
 # Build jtusr.dic against the current sys.dic and load it, instead of the
@@ -97,7 +95,7 @@ def dot_numbers(s):
 		code = ord(c)
 		if code == 0x20 or code == 0x2800:
 			ret.append("0")
-		elif 0x2801 <= code and code <= 0x28FF:
+		elif 0x2801 <= code <= 0x28FF:
 			ar = []
 			if code & 0x01:
 				ar.append("1")
@@ -173,8 +171,8 @@ def run_translator2(verboseMode=False):
 		except Exception:
 			print("  Code page (GetACP): <unavailable>")
 		try:
-			import subprocess
 			import locale
+			import subprocess
 
 			# Get console code page (chcp output is in console encoding, not UTF-8)
 			# Use GetACP() result if available, otherwise try chcp with proper encoding
@@ -364,7 +362,7 @@ def run_translator2(verboseMode=False):
 					print(f"res_in1: {result_inpos1}")
 					print(f"res_in : {result_inpos}")
 					print(f"res_out: {result_outpos}")
-					if "comment" in t and t["comment"]:
+					if t.get("comment"):
 						if isinstance(t["comment"], str):
 							print(f"comment: {t['comment']}")
 						else:
@@ -389,7 +387,7 @@ def run_translator2(verboseMode=False):
 					f.write("res_in1: " + result_inpos1 + "\n")
 					f.write("res_in : " + result_inpos + "\n")
 					f.write("res_out: " + result_outpos + "\n")
-					if "comment" in t and t["comment"]:
+					if t.get("comment"):
 						if isinstance(t["comment"], str):
 							f.write("comment: " + t["comment"] + "\n")
 						else:
@@ -487,7 +485,10 @@ def run_eng2_grade1():
 			output = io.StringIO()
 			try:
 				result, pat, inpos1, inpos2 = translator2.translateWithInPos2(
-					t["text"], logwrite=__print, nabcc=False, use_foreign_quotes=True,
+					t["text"],
+					logwrite=__print,
+					nabcc=False,
+					use_foreign_quotes=True,
 				)
 			except Exception as e:
 				count += 1
@@ -528,7 +529,7 @@ def run_translator_louis():
 	louis が未ビルドの場合はスキップ（0 件で成功）。"""
 	outfile = "__translator_louis_output.txt"
 	try:
-		from translator_louis_runner import translate_english_ueb_g2, is_louis_available
+		from translator_louis_runner import is_louis_available, translate_english_ueb_g2
 	except ImportError:
 		with open_file(outfile, "w") as f:
 			f.write("translator_louis_runner not found\n")
@@ -659,13 +660,19 @@ def run_eng2_ueb_g2():
 				if result != t["ueb_g2"]:
 					f.write("correct: %s\n" % t["ueb_g2"])
 					f.write("result : %s\n" % result)
-				if "ueb_g2_inpos2" in t and ",".join("%d" % n for n in inpos2) != ",".join("%d" % n for n in t["ueb_g2_inpos2"]):
+				if "ueb_g2_inpos2" in t and ",".join("%d" % n for n in inpos2) != ",".join(
+					"%d" % n for n in t["ueb_g2_inpos2"]
+				):
 					f.write("correct_inpos2: %s\n" % ",".join("%d" % n for n in t["ueb_g2_inpos2"]))
 					f.write("result_inpos2: %s\n" % ",".join("%d" % n for n in inpos2))
-				if "ueb_g2_inpos" in t and ",".join("%d" % n for n in inpos) != ",".join("%d" % n for n in t["ueb_g2_inpos"]):
+				if "ueb_g2_inpos" in t and ",".join("%d" % n for n in inpos) != ",".join(
+					"%d" % n for n in t["ueb_g2_inpos"]
+				):
 					f.write("correct_inpos: %s\n" % ",".join("%d" % n for n in t["ueb_g2_inpos"]))
 					f.write("result_inpos: %s\n" % ",".join("%d" % n for n in inpos))
-				if "ueb_g2_outpos" in t and ",".join("%d" % n for n in outpos) != ",".join("%d" % n for n in t["ueb_g2_outpos"]):
+				if "ueb_g2_outpos" in t and ",".join("%d" % n for n in outpos) != ",".join(
+					"%d" % n for n in t["ueb_g2_outpos"]
+				):
 					f.write("correct_outpos: %s\n" % ",".join("%d" % n for n in t["ueb_g2_outpos"]))
 					f.write("result_outpos: %s\n" % ",".join("%d" % n for n in outpos))
 				if "comment" in t:
@@ -774,13 +781,19 @@ def run_eng2_us_g2():
 				if result != t["us_g2"]:
 					f.write("correct: %s\n" % t["us_g2"])
 					f.write("result : %s\n" % result)
-				if "us_g2_inpos2" in t and ",".join("%d" % n for n in inpos2) != ",".join("%d" % n for n in t["us_g2_inpos2"]):
+				if "us_g2_inpos2" in t and ",".join("%d" % n for n in inpos2) != ",".join(
+					"%d" % n for n in t["us_g2_inpos2"]
+				):
 					f.write("correct_inpos2: %s\n" % ",".join("%d" % n for n in t["us_g2_inpos2"]))
 					f.write("result_inpos2: %s\n" % ",".join("%d" % n for n in inpos2))
-				if "us_g2_inpos" in t and ",".join("%d" % n for n in inpos) != ",".join("%d" % n for n in t["us_g2_inpos"]):
+				if "us_g2_inpos" in t and ",".join("%d" % n for n in inpos) != ",".join(
+					"%d" % n for n in t["us_g2_inpos"]
+				):
 					f.write("correct_inpos: %s\n" % ",".join("%d" % n for n in t["us_g2_inpos"]))
 					f.write("result_inpos: %s\n" % ",".join("%d" % n for n in inpos))
-				if "us_g2_outpos" in t and ",".join("%d" % n for n in outpos) != ",".join("%d" % n for n in t["us_g2_outpos"]):
+				if "us_g2_outpos" in t and ",".join("%d" % n for n in outpos) != ",".join(
+					"%d" % n for n in t["us_g2_outpos"]
+				):
 					f.write("correct_outpos: %s\n" % ",".join("%d" % n for n in t["us_g2_outpos"]))
 					f.write("result_outpos: %s\n" % ",".join("%d" % n for n in outpos))
 				if "comment" in t:

@@ -8,23 +8,25 @@
 # Copyright (C) 2011-2019 Takuya Nishimoto
 
 import braille
+
 try:
 	import braille.display.driver
 	import braille.display.gesture
+
 	_BrailleDisplayDriver = braille.display.driver.BrailleDisplayDriver
 	_BrailleDisplayGesture = braille.display.gesture.BrailleDisplayGesture
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 	_BrailleDisplayDriver = braille.BrailleDisplayDriver
 	_BrailleDisplayGesture = braille.BrailleDisplayGesture
-import inputCore
-import time
-import tones
 import os
+import sys
+import time
 from collections import OrderedDict
 from ctypes import *
 from ctypes.wintypes import *
+
+import inputCore
 from logHandler import log
-import sys
 
 if sys.version_info.major >= 3:
 	xrange = range
@@ -33,16 +35,15 @@ else:
 	byte = chr
 
 from .kgs import (
-	_beep,
-	_connectionBeepsEnabled,
-	kgsListComPorts,
-	waitAfterDisconnect,
-	kgs_dir,
-	processEvents,
 	BMDRVS,
 	KGS_DISPMODE,
+	_beep,
+	kgs_dir,
+	kgsListComPorts,
 	lock,
+	processEvents,
 	unlock,
+	waitAfterDisconnect,
 )
 
 fConnection = False

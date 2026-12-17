@@ -1,11 +1,10 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2014 Takuya Nishimoto <nishimotz@gmail.com>
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
 import sys
-from glob import glob
 import tempfile
+from glob import glob
 from pathlib import Path
 
 jtalk_dir = (Path(__file__).parent / ".." / ".." / ".." / ".." / ".." / "synthDrivers" / "jtalk").resolve()
@@ -33,7 +32,6 @@ def user_dic_srcs():
 		d = tempDir / u.name
 		with open(str(u), "r", encoding="utf-8-sig") as file_reader:
 			with open(str(d), "w", encoding="utf-8") as file_writer:
-				for line in file_reader:
-					file_writer.write(line)
+				file_writer.writelines(file_reader)
 		user_dics.append(str(d))
 	return user_dics

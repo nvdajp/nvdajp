@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 # Convert Markdown to HTML
 
 import sys
+
 import markdown
 
 

@@ -3,8 +3,8 @@
 # A part of NonVisual Desktop Access (NVDA)
 # Copyright (C) 2012,2023 Takuya Nishimoto, NVDA Japanese Team, Shuaruta Inc.
 
-import re
 import codecs
+import re
 
 from getord import getOrd
 

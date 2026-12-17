@@ -85,7 +85,7 @@ def _parse_po_string(raw: str) -> str | None:
 	"""Decode one PO double-quoted string literal, returning None if malformed."""
 	try:
 		value = ast.literal_eval(raw.strip())
-	except (SyntaxError, ValueError):
+	except SyntaxError, ValueError:
 		return None
 	return value if isinstance(value, str) else None
 

@@ -5,13 +5,14 @@
 # > cd jpchar
 # > py -3 checkEnSymbolsAndCharacters.py
 
+import io
 import pathlib
 import sys
-import io
+
 from _jpchar import (
-	read_symbols_dic,
-	read_characters_dic,
 	read_character_descriptions_dic,
+	read_characters_dic,
+	read_symbols_dic,
 )
 
 # リダイレクトされた標準出力を文字コード UTF-8 で扱う

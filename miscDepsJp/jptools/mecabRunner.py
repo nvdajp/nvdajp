@@ -1,5 +1,4 @@
 # mecabRunner.py
-# -*- coding: utf-8 -*-
 # Japanese text processor test module
 # by Takuya Nishimoto
 
@@ -76,7 +75,7 @@ def __print_dummy(s):
 def Mecab_get_reading(mf, CODE_=CODE):  # type: ignore
 	reading = ""
 	braille = ""
-	for pos in range(0, mf.size):
+	for pos in range(mf.size):
 		ar = Mecab_getFeature(mf, pos, CODE_=CODE_).split(",")
 		rd = ""
 		if len(ar) > 9:

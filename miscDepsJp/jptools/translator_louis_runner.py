@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # jptools/translator_louis_runner.py
 # translator_louis 単体テスト用: liblouis を直接呼び出し、英語 UEB Grade 2 等で変換する。
 # 依存: scons で source をビルド済み（source/louis/tables, source/liblouis.dll）。
@@ -39,7 +38,8 @@ def _ensure_louis():
 	except OSError:
 		pass
 	try:
-		import louis as lou  # noqa: F401
+		import louis as lou
+
 		_louis_module = lou
 		return lou
 	except Exception:

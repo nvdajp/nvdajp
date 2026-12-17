@@ -1,5 +1,4 @@
 # custom_dic_maker.py for nvdajp_jtalk
-# -*- coding: utf-8 -*-
 # since 2011-01-19 by Takuya Nishimoto
 
 OUT_FILE = "nvdajp-custom-dic.csv"
@@ -10,7 +9,6 @@ open_file = lambda name, mode, encoding: open(name, mode, encoding=encoding)
 
 
 from pathlib import Path
-
 
 jdic = [
 	# first item should use fullshape(zenkaku) charactors
@@ -1460,8 +1458,8 @@ jdic = [
 ]
 
 
-class DicItem(object):
-	__slots__ = ("text", "speech", "accent", "cost", "pos", "braille")
+class DicItem:
+	__slots__ = ("accent", "braille", "cost", "pos", "speech", "text")
 
 	def __init__(self, a):
 		if isinstance(a, list):

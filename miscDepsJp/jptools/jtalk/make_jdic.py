@@ -1,4 +1,3 @@
-# coding: utf-8
 # make_jdic.py
 # Copyright (C) 2010-2013 Takuya Nishimoto (NVDA Japanese Team)
 
@@ -6,7 +5,7 @@ import os
 import shutil
 import subprocess
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import custom_dic_maker
@@ -103,18 +102,17 @@ def _validate_custom_pos(tempdir: Path, csv_names: list[str]) -> None:
 
 def convert_file(src_file, src_enc, dest_file, dest_enc, apply_filter=False):
 	print("converting %s to %s" % (src_file, dest_file))
-	with open(src_file, "r", encoding=src_enc) as sf:
-		with open(dest_file, "w", encoding=dest_enc) as df:
-			while 1:
-				s = sf.readline()
-				if not s:
-					break
-				if apply_filter:
-					s = s.rstrip()
-					s = filter_jdic(s)
-					if s:
-						s += "\n"  # do not use os.linesep here
-				df.write(s)
+	with open(src_file, "r", encoding=src_enc) as sf, open(dest_file, "w", encoding=dest_enc) as df:
+		while 1:
+			s = sf.readline()
+			if not s:
+				break
+			if apply_filter:
+				s = s.rstrip()
+				s = filter_jdic(s)
+				if s:
+					s += "\n"  # do not use os.linesep here
+			df.write(s)
 
 
 def _main():
@@ -209,9 +207,7 @@ def _main():
 			"format error",
 			"not a number",
 		]
-		fatal_lines = [
-			line for line in tool_output.splitlines() if any(m in line for m in fatal_markers)
-		]
+		fatal_lines = [line for line in tool_output.splitlines() if any(m in line for m in fatal_markers)]
 		if fatal_lines:
 			print(f"make_jdic: mecab-dict-index reported {len(fatal_lines)} fatal error line(s):")
 			for line in fatal_lines[:20]:
@@ -237,7 +233,7 @@ def _main():
 			print(f"WARNING: could not patch dicrc for UTF-8: {e}")
 		dic_version_file = outdir / "DIC_VERSION"
 		print(f"dic version file: {dic_version_file}")
-		version = f"nvdajp-jtalk-dic ({code}) {datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+		version = f"nvdajp-jtalk-dic ({code}) {datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
 		print(version)
 		dic_version_file.write_text(version + os.linesep, encoding="utf-8")
 

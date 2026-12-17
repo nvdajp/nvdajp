@@ -1,17 +1,17 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2014 Takuya Nishimoto <nishimotz@gmail.com>
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
-import globalPluginHandler
-import gui
-import wx
 import os
-import addonHandler
-import globalVars
-from logHandler import log
 import sys
 from pathlib import Path
+
+import addonHandler
+import globalPluginHandler
+import globalVars
+import gui
+import wx
+from logHandler import log
 
 # Use source/synthDrivers/jtalk directly (files moved from miscDepsJp in Phase 1)
 script_dir = Path(__file__).resolve().parent
@@ -96,7 +96,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	scriptCategory = _addonSummary
 
 	def __init__(self, *args, **kwargs):
-		super(GlobalPlugin, self).__init__(*args, **kwargs)
+		super().__init__(*args, **kwargs)
 		if globalVars.appArgs.secure:
 			return
 		self.createMenu()

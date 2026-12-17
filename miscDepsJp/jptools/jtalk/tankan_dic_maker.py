@@ -1,5 +1,4 @@
 # tankan_dic_maker.py for nvdajp_jtalk
-# -*- coding: utf-8 -*-
 # since 2010-12-20 by Takuya Nishimoto
 
 # IN_DIR : location of nvdajp_dic.py

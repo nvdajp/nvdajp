@@ -4,36 +4,36 @@
 
 ## この文書が決めること
 
-- ベンダーツリーの管理単位（submodule ではなく統合管理）
-- ベンダー更新時の差分最小化原則
-- SCons 中心で運用する方針
-- JTalk 拡張辞書のビルド時取得方針（2026-07-06 改定、2026-07-06 再改定で既定を prebuilt に変更。「辞書のビルド時取得（方針転換）」参照）
+* ベンダーツリーの管理単位（submodule ではなく統合管理）
+* ベンダー更新時の差分最小化原則
+* SCons 中心で運用する方針
+* JTalk 拡張辞書のビルド時取得方針（2026-07-06 改定、2026-07-06 再改定で既定を prebuilt に変更。「辞書のビルド時取得（方針転換）」参照）
 
 ## この文書が決めないこと
 
-- `BUILD_ARCH` / `TARGET_ARCH` の詳細仕様
-- 署名あり／なしビルドの依存関係
-- CI の個別ジョブ実装
+* `BUILD_ARCH` / `TARGET_ARCH` の詳細仕様
+* 署名あり／なしビルドの依存関係
+* CI の個別ジョブ実装
 
 上記は次の正本を参照すること。
 
-- `projectDocs/jp/build-architecture-environment-variables.md`
-- `projectDocs/jp/code-signing-dependencies.md`
-- `projectDocs/jp/README.md`
+* `projectDocs/jp/build-architecture-environment-variables.md`
+* `projectDocs/jp/code-signing-dependencies.md`
+* `projectDocs/jp/README.md`
 
 ## 基本方針
 
-- `miscDepsJp` 配下はサブモジュールではなく、メインリポジトリに統合して管理する。
-- ベンダー更新は通常の Git 操作で実施し、PR の差分は最小化する。
-- ビルド手順は SCons を正本とし、YAML への重複実装は避ける。
-- オーバーレイ処理は廃止済みであり、現在は `jtalkPrep -> jtalkSync -> source` を前提とする。
-- **例外（2026-07-06、2026-07-06 再改定）**: JTalk 拡張辞書のみ、ビルド時に外部リポジトリの成果物を取得する経路を持つ（「辞書のビルド時取得（方針転換）」参照）。上記「完全統合・ビルド時取得なし」の原則からの明示的な例外であり、**既定を `prebuilt`（外部取得）に変更済み**。ローカルビルドは辞書開発時の明示的なオプトイン（`jtalkDicSource=local`）として維持する。
+* `miscDepsJp` 配下はサブモジュールではなく、メインリポジトリに統合して管理する。
+* ベンダー更新は通常の Git 操作で実施し、PR の差分は最小化する。
+* ビルド手順は SCons を正本とし、YAML への重複実装は避ける。
+* オーバーレイ処理は廃止済みであり、現在は `jtalkPrep -> jtalkSync -> source` を前提とする。
+* **例外（2026-07-06、2026-07-06 再改定）**: JTalk 拡張辞書のみ、ビルド時に外部リポジトリの成果物を取得する経路を持つ（「辞書のビルド時取得（方針転換）」参照）。上記「完全統合・ビルド時取得なし」の原則からの明示的な例外であり、**既定を `prebuilt`（外部取得）に変更済み**。ローカルビルドは辞書開発時の明示的なオプトイン（`jtalkDicSource=local`）として維持する。
 
 ## python-jtalk 運用の要点
 
-- `jtalkPrep` で DLL を準備し、必要時のみ nmake を実行する。
-- `jtalkSync` で辞書を検査し、必要時のみ再生成する。
-- 成果物は `source/synthDrivers/jtalk` に配置する。
+* `jtalkPrep` で DLL を準備し、必要時のみ nmake を実行する。
+* `jtalkSync` で辞書を検査し、必要時のみ再生成する。
+* 成果物は `source/synthDrivers/jtalk` に配置する。
 
 文字コード変換（EUC-JP -> UTF-8）や辞書ディレクトリの役割など、背景説明の詳細は `projectDocs/jp/archive/vendor-submodules-dic-details.md` を参照すること。
 
@@ -43,12 +43,12 @@ JTalk 拡張辞書（NAIST-JDIC + nvdajp 独自拡張）は、点訳エンジン
 
 ### 方針転換の内容
 
-- **既定は `prebuilt`**: `nvdajp/nvdajp-jtalk-dic`（GPL-2.0）の CI がビルドした辞書一式（`sys.dic` / `matrix.bin` / `char.bin` / `unk.dic` / `dicrc` / `DIC_VERSION` の 6 ファイル）を、`miscDepsJp/jptools/jtalk-dic-version.txt` に pin されたリリースタグ＋SHA256 チェックサムで検証したうえで取得・展開する（`scons jtalkSync`、引数なしで有効）。署名ビルドを含む全てのビルドがこの経路を使う。
-  - **`bep-eng.dic` を同梱**: この prebuilt 辞書は `bep-eng.dic`（GPL）を含んでビルドされており、英語単語の読み（カタカナ発音）の退行なしに、ビルド時間短縮（ローカルでの `mecab-dict-index` コンパイル・辞書ビルドを省略）のメリットを享受できる。
-  - 点訳エンジン側の [nishimotz/libkuraji-jtalk-dic](https://github.com/nishimotz/libkuraji-jtalk-dic)（BSD 3-Clause）とは独立した、nvdajp 専用の JTalk 拡張辞書リリースである。
-- **`local`（ローカルビルド）は明示的なオプトインとして維持**: `scons jtalkSync jtalkDicSource=local` で、リポジトリ内の NAIST-JDIC ソース＋ nvdajp 拡張エントリを `mecab-dict-index` でビルドする経路を使う。辞書の内容（品詞 ID・カスタムエントリ等）を編集する開発（roadmap タスク 2.8 等）では、変更が `libkuraji-jtalk-dic` のリリースに反映される前にこちらで検証する必要がある。
-- **チェックサム不一致時はローカルビルドへの黙ったフォールバックをしない**: ビルドを失敗させる。取得内容の完全性検証は妥協しない。
-- **pin は明示的な PR で更新する**: `latest` を追わず、固定タグ＋ハッシュを記録するファイル（`miscDepsJp/jptools/jtalk-dic-version.txt`）を用意し、更新は通常の依存バージョン bump と同様にレビューを経る。
+* **既定は `prebuilt`**: `nvdajp/nvdajp-jtalk-dic`（GPL-2.0）の CI がビルドした辞書一式（`sys.dic` / `matrix.bin` / `char.bin` / `unk.dic` / `dicrc` / `DIC_VERSION` の 6 ファイル）を、`miscDepsJp/jptools/jtalk-dic-version.txt` に pin されたリリースタグ＋SHA256 チェックサムで検証したうえで取得・展開する（`scons jtalkSync`、引数なしで有効）。署名ビルドを含む全てのビルドがこの経路を使う。
+  * **`bep-eng.dic` を同梱**: この prebuilt 辞書は `bep-eng.dic`（GPL）を含んでビルドされており、英語単語の読み（カタカナ発音）の退行なしに、ビルド時間短縮（ローカルでの `mecab-dict-index` コンパイル・辞書ビルドを省略）のメリットを享受できる。
+  * 点訳エンジン側の [nishimotz/libkuraji-jtalk-dic](https://github.com/nishimotz/libkuraji-jtalk-dic)（BSD 3-Clause）とは独立した、nvdajp 専用の JTalk 拡張辞書リリースである。
+* **`local`（ローカルビルド）は明示的なオプトインとして維持**: `scons jtalkSync jtalkDicSource=local` で、リポジトリ内の NAIST-JDIC ソース＋ nvdajp 拡張エントリを `mecab-dict-index` でビルドする経路を使う。辞書の内容（品詞 ID・カスタムエントリ等）を編集する開発（roadmap タスク 2.8 等）では、変更が `libkuraji-jtalk-dic` のリリースに反映される前にこちらで検証する必要がある。
+* **チェックサム不一致時はローカルビルドへの黙ったフォールバックをしない**: ビルドを失敗させる。取得内容の完全性検証は妥協しない。
+* **pin は明示的な PR で更新する**: `latest` を追わず、固定タグ＋ハッシュを記録するファイル（`miscDepsJp/jptools/jtalk-dic-version.txt`）を用意し、更新は通常の依存バージョン bump と同様にレビューを経る。
 
 ### なぜこれが「例外」なのか
 
@@ -56,19 +56,19 @@ JTalk 拡張辞書（NAIST-JDIC + nvdajp 独自拡張）は、点訳エンジン
 
 ### 適用範囲外
 
-- ユーザー辞書（`jtusr.dic`）のビルドは対象外。`build_userdic.py`（nvdajp 版・`libkuraji-jtalk-dic` の汎用版とも）は既存のベース辞書ディレクトリに対してビルドするだけであり、そのベース辞書がローカルビルドかプリビルド取得かに関わらず同じように動作する。
+* ユーザー辞書（`jtusr.dic`）のビルドは対象外。`build_userdic.py`（nvdajp 版・`libkuraji-jtalk-dic` の汎用版とも）は既存のベース辞書ディレクトリに対してビルドするだけであり、そのベース辞書がローカルビルドかプリビルド取得かに関わらず同じように動作する。
 
 ## 更新時チェックリスト
 
-- [ ] 更新対象（ベンダー本体/ラッパ/辞書）を明示した
-- [ ] 差分が本当に必要最小限かを確認した
-- [ ] `scons.bat jtalkPrep jtalkSync` の実行結果を確認した
-- [ ] 影響範囲を `projectDocs/jp/roadmap.md` に反映した
+* [ ] 更新対象（ベンダー本体/ラッパ/辞書）を明示した
+* [ ] 差分が本当に必要最小限かを確認した
+* [ ] `scons.bat jtalkPrep jtalkSync` の実行結果を確認した
+* [ ] 影響範囲を `projectDocs/jp/roadmap.md` に反映した
 
 ## 参考
 
-- `AGENTS.md`
-- `projectDocs/jp/roadmap.md`
-- `projectDocs/jp/archive/README.md`
-- `projectDocs/jp/braille-engine-decoupling-plan.md`
-- [nishimotz/libkuraji-jtalk-dic](https://github.com/nishimotz/libkuraji-jtalk-dic)
+* `AGENTS.md`
+* `projectDocs/jp/roadmap.md`
+* `projectDocs/jp/archive/README.md`
+* `projectDocs/jp/braille-engine-decoupling-plan.md`
+* [nishimotz/libkuraji-jtalk-dic](https://github.com/nishimotz/libkuraji-jtalk-dic)

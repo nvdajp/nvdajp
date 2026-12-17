@@ -8,24 +8,25 @@
 # Copyright (C) 2010-2021 Takuya Nishimoto (nishimotz.com)
 # Released under GPL 2
 
-from synthDriverHandler import SynthDriver as BaseSynthDriver, VoiceInfo
 from collections import OrderedDict
-from logHandler import log
-from autoSettingsUtils.driverSetting import BooleanDriverSetting
 
+import languageHandler
+from autoSettingsUtils.driverSetting import BooleanDriverSetting
+from logHandler import log
 from speech.commands import (
 	BreakCommand,
-	IndexCommand,
 	CharacterModeCommand,
+	IndexCommand,
 	LangChangeCommand,
 	PitchCommand,
 	SpeechCommand,
 )
 from speech.types import SpeechSequence
-import languageHandler
+from synthDriverHandler import SynthDriver as BaseSynthDriver
+from synthDriverHandler import VoiceInfo, synthDoneSpeaking, synthIndexReached
+
 from .jtalk import jtalkDriver
 from .jtalk.jtalkDriver import VoiceProperty
-from synthDriverHandler import synthIndexReached, synthDoneSpeaking
 
 
 def isJapaneseLang(msg: str) -> bool:

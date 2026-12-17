@@ -1,6 +1,6 @@
 try:
 	from ._nvdajp_unicode import unicode_normalize
-except (ImportError, ValueError):
+except ImportError, ValueError:
 	from _nvdajp_unicode import unicode_normalize  # type: ignore
 import re
 

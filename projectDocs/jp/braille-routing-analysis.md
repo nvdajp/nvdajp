@@ -4,11 +4,11 @@
 
 **真の根本原因**: routing 実装のバグではなく、**点字テーブルの既定値の違い**でした。
 
-- nvdajp は `config` の既定点字テーブルを `en-ueb-g1.ctb` から `ja-jp-comp6.utb` に変更している（`source/config/configSpec.py`）
-- `ja-jp-comp6.utb` の場合、`louisHelper.translate()` は liblouis ではなく日本語点訳エンジン（`synthDrivers.jtalk.translator2`）を使う
-- 日本語点訳エンジンはラテン文字テキストに外字符などの追加セルを挿入するため、点字セル位置と文字位置が 1 対 1 に対応しなくなる
-- upstream のテストは「1 セル = 1 文字」のマッピングを前提としており（upstream の既定テーブル `en-ueb-g1.ctb` ではこれが成立）、既定テーブルのまま実行すると `routeTo(3)` が文字位置 2 に解決される等のズレが生じて失敗していた
-- `ReviewCursorManagerRegion` を空クラスに戻しても失敗が続いたのはこのため。routing ロジック自体は upstream と同一で正しい
+* nvdajp は `config` の既定点字テーブルを `en-ueb-g1.ctb` から `ja-jp-comp6.utb` に変更している（`source/config/configSpec.py`）
+* `ja-jp-comp6.utb` の場合、`louisHelper.translate()` は liblouis ではなく日本語点訳エンジン（`synthDrivers.jtalk.translator2`）を使う
+* 日本語点訳エンジンはラテン文字テキストに外字符などの追加セルを挿入するため、点字セル位置と文字位置が 1 対 1 に対応しなくなる
+* upstream のテストは「1 セル = 1 文字」のマッピングを前提としており（upstream の既定テーブル `en-ueb-g1.ctb` ではこれが成立）、既定テーブルのまま実行すると `routeTo(3)` が文字位置 2 に解決される等のズレが生じて失敗していた
+* `ReviewCursorManagerRegion` を空クラスに戻しても失敗が続いたのはこのため。routing ロジック自体は upstream と同一で正しい
 
 **修正内容**（ブランチ `betajp-braille-routing-fix`）:
 
@@ -34,9 +34,9 @@
 class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion): ...
 ```
 
-- 空クラス（`...`）で、MRO により `ReviewTextInfoRegion` のメソッドが使用される
-- `_getSelection()` → `ReviewTextInfoRegion._getSelection()` → `api.getReviewPosition().copy()`
-- `_routeToTextInfo()` → `ReviewTextInfoRegion._routeToTextInfo()` → `super()._routeToTextInfo(info)` → `TextInfoRegion._routeToTextInfo()` → `ReviewTextInfoRegion._setCursor()` → `api.setReviewPosition()`
+* 空クラス（`...`）で、MRO により `ReviewTextInfoRegion` のメソッドが使用される
+* `_getSelection()` → `ReviewTextInfoRegion._getSelection()` → `api.getReviewPosition().copy()`
+* `_routeToTextInfo()` → `ReviewTextInfoRegion._routeToTextInfo()` → `super()._routeToTextInfo(info)` → `TextInfoRegion._routeToTextInfo()` → `ReviewTextInfoRegion._setCursor()` → `api.setReviewPosition()`
 
 ### Nvdajp の現在の実装
 
@@ -55,33 +55,36 @@ class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion):
 ### 問題1: `activate()` が呼ばれない
 
 **現在の実装の問題:**
-```python
-def _routeToTextInfo(self, info: textInfos.TextInfo):
-    TextInfoRegion._routeToTextInfo(self, info)  # 直接呼び出し
+
 ```
 
 **問題点:**
-- `TextInfoRegion._routeToTextInfo()` を直接呼び出しているため、`ReviewTextInfoRegion._routeToTextInfo()` の処理がスキップされる
-- `ReviewTextInfoRegion._routeToTextInfo()` は `super()._routeToTextInfo(info)` を呼び、その後 `_setCursor()` を呼ぶ
-- この流れをスキップすることで、`brailleCursorPos` の設定や `activate()` の呼び出しが正しく行われない可能性がある
+
+
+
+
+* `TextInfoRegion._routeToTextInfo()` を直接呼び出しているため、`ReviewTextInfoRegion._routeToTextInfo()` の処理がスキップされる
+* `ReviewTextInfoRegion._routeToTextInfo()` は `super()._routeToTextInfo(info)` を呼び、その後 `_setCursor()` を呼ぶ
+* この流れをスキップすることで、`brailleCursorPos` の設定や `activate()` の呼び出しが正しく行われない可能性がある
 
 ### 問題2: レビュー位置が更新されない
 
-**現在の実装:**
-```python
 else:
     CursorManagerRegion._setCursor(self, info)  # CursorManagerRegion を直接呼び出し
 ```
 
+*
+
 **問題点:**
-- `ReviewTextInfoRegion._setCursor()` が呼ばれていない
-- `ReviewTextInfoRegion._setCursor()` は `api.setReviewPosition(info)` を呼ぶ
-- これが呼ばれないため、`api.getReviewPosition()` が更新されず、テストの期待値と不一致になる
+
+* `ReviewTextInfoRegion._setCursor()` が呼ばれていない
+* `ReviewTextInfoRegion._setCursor()` は `api.setReviewPosition(info)` を呼ぶ
+* これが呼ばれないため、`api.getReviewPosition()` が更新されず、テストの期待値と不一致になる
 
 ## 3つの選択肢の比較
 
 | 選択肢 | 説明 | メリット | デメリット | 推奨度 |
-|--------|------|----------|------------|--------|
+| -------- | ------ | ---------- | ------------ | -------- |
 | **A) 差分最小化** | upstream と同じ空クラスに戻す | - テストが通る<br>- 差分が最小化される | - 元々の JP 固有の問題が再発する可能性<br>- `_getSelection()` の問題が残る | ⚠️ 低 |
 | **B) テストをスキップ** | JP 独自コードとテストは相容れないと判断 | - 実装を変更する必要がない | - テストは汎用的な routing 動作を検証しており、JP 固有ではない<br>- 根拠が弱い | ❌ 非推奨 |
 | **C) バグ修正** | `super()._routeToTextInfo(info)` で upstream の流れを維持しつつ JP 拡張 | - upstream の動作を維持<br>- JP 固有の拡張も可能<br>- テストが通る | - 実装の修正が必要 | ✅ **推奨** |
@@ -100,9 +103,12 @@ class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion): ...
 
 **質問**: なぜ `_getSelection()` と `_routeToTextInfo()` をオーバーライドしたのか？
 
+*
+
 **仮説**:
-- `_getSelection()` のオーバーライドは、`CursorManager` の実際の選択範囲を取得するため（これは正しい）
-- `_routeToTextInfo()` のオーバーライドは、`activate()` を正しく呼ぶためだった可能性があるが、実装が不適切
+
+* `_getSelection()` のオーバーライドは、`CursorManager` の実際の選択範囲を取得するため（これは正しい）
+* `_routeToTextInfo()` のオーバーライドは、`activate()` を正しく呼ぶためだった可能性があるが、実装が不適切
 
 ### 3. 正しい実装（推奨）
 
@@ -126,28 +132,32 @@ class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion):
         from displayModel import DisplayModelTextInfo, EditableTextDisplayModelTextInfo
 
         if isinstance(info, DisplayModelTextInfo) and not isinstance(info, EditableTextDisplayModelTextInfo):
-            obj = info.NVDAObjectAtStart
             if not objectBelowLockScreenAndWindowsIsLocked(obj) and obj.isFocusable and not obj.hasFocus:
                 obj.setFocus()
-        else:
             # Update the physical caret using CursorManagerRegion's implementation
             # This ensures self.obj.selection is updated
-            CursorManagerRegion._setCursor(self, info)
 ```
 
 **重要なポイント:**
+
 1. `super()._routeToTextInfo(info)` を使用して upstream の動作を維持
+
 2. `ReviewTextInfoRegion._routeToTextInfo()` → `TextInfoRegion._routeToTextInfo()` → `ReviewTextInfoRegion._setCursor()` → `api.setReviewPosition()` の流れを維持
+
 3. 最後に `CursorManagerRegion._setCursor()` を呼んで `self.obj.selection` も更新
 
-## 結論
+*
 
-- **問題の種類**: 日本語版独自コードの実装バグ
-- **解決方法**: 選択肢 C（バグ修正）を推奨
-- **理由**:
-  - テストは汎用的な routing 動作を検証しており、JP 固有ではない
-  - upstream の動作を維持しつつ、JP 固有の拡張も可能
-  - `_getSelection()` のオーバーライドは正しいが、`_routeToTextInfo()` の実装が不適切
+*# 結論
+*
+
+* **問題の種類**: 日本語版独自コードの実装バグ
+* **解決方法**: 選択肢 C（バグ修正）を推奨
+* **理由**:
+
+  * テストは汎用的な routing 動作を検証しており、JP 固有ではない
+  * upstream の動作を維持しつつ、JP 固有の拡張も可能
+  * `_getSelection()` のオーバーライドは正しいが、`_routeToTextInfo()` の実装が不適切
 
 ## 決定事項
 
@@ -157,16 +167,20 @@ class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion):
 
 ### 理由
 
-調査の結果、`ReviewCursorManagerRegion` を upstream と同じ空クラスに戻しても、**nvdajp ブランチでは**該当する braille routing テストが依然として失敗することが分かりました。これは問題が日本語版独自の実装だけに起因するのではなく、テストの前提条件や環境差など、他の要因も関与している可能性を示しています。現時点ではこの挙動を十分に検証し切れていないため、これら 4 テストは一時的に skip とし、詳細を test-routing-failures.md に記録します。
+*査の結果、`ReviewCursorManagerRegion` を upstream と同じ空クラスに戻しても、**nvdajp ブランチでは**該当する braille routing テストが依然として失敗することが分かりました。これは問題が日本語版独自の実装だけに起因するのではなく、テストの前提条件や環境差など、他の要因も関与している可能性を示しています。現時点ではこの挙動を十分に検証し切れていないため、これら 4 テストは一時的に skip とし、詳細を test-routing-failures.md に記録します。
+
+*
 
 **注意点:**
-- これは nvdajp ブランチ内での調査結果であり、純粋な nvaccess/nvda リポジトリでテストしたわけではありません
-- nvdajp には `braille.py` や `cursorManager.py` など、他のファイルにも差分があり、それらが影響している可能性があります
 
-## 関連ドキュメント
+* これは nvdajp ブランチ内での調査結果であり、純粋な nvaccess/nvda リポジトリでテストしたわけではありません
+* nvdajp には `braille.py` や `cursorManager.py` など、他のファイルにも差分があり、それらが影響している可能性があります
+*
 
-- Braille Routing Unit Test Failures - テスト失敗の詳細と根本原因
-- テストスキップの妥当性説明 - テストをスキップする妥当性の詳細な説明
+*# 関連ドキュメント
+
+* Braille Routing Unit Test Failures - テスト失敗の詳細と根本原因
+* テストスキップの妥当性説明 - テストをスキップする妥当性の詳細な説明
 
 ## 次のステップ
 

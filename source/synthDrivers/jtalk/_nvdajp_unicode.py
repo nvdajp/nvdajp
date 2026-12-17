@@ -10,9 +10,9 @@ import sys
 from pathlib import Path
 
 try:
-	from libkuraji.unicodeutil import unicode_normalize, nfkc_normalize_with_map
+	from libkuraji.unicodeutil import nfkc_normalize_with_map, unicode_normalize
 except ImportError:
 	sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-	from libkuraji.unicodeutil import unicode_normalize, nfkc_normalize_with_map
+	from libkuraji.unicodeutil import nfkc_normalize_with_map, unicode_normalize
 
 __all__ = ["nfkc_normalize_with_map", "unicode_normalize"]

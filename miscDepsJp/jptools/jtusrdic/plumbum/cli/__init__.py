@@ -1,3 +1,14 @@
-from plumbum.cli.switches import SwitchError, switch, autoswitch, SwitchAttr, Flag, CountOf
-from plumbum.cli.switches import Range, Set, ExistingDirectory, ExistingFile, NonexistentPath
 from plumbum.cli.application import Application
+from plumbum.cli.switches import (
+	CountOf,
+	ExistingDirectory,
+	ExistingFile,
+	Flag,
+	NonexistentPath,
+	Range,
+	Set,
+	SwitchAttr,
+	SwitchError,
+	autoswitch,
+	switch,
+)
