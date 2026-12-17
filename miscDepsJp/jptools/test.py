@@ -191,7 +191,11 @@ class JpBrailleTests(unittest.TestCase):
 			mo.output = output
 			return mo
 
-		out, inpos2 = translator2._t2.morphs_to_string([_m("😀", ""), _m("あいう", "アイウ")], "😀あいう", lambda s: None)
+		out, inpos2 = translator2._t2.morphs_to_string(
+			[_m("😀", ""), _m("あいう", "アイウ")],
+			"😀あいう",
+			lambda s: None,
+		)
 		self.assertEqual(out, "アイウ")
 		self.assertEqual(inpos2, [1, 2, 3])
 

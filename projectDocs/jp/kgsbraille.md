@@ -165,11 +165,7 @@ KGS 系は **2011 年頃から**（著作権表記: Shinke / Misono / Nishimoto�
 
 ```python
 def _connectionBeepsEnabled():
-    return not (
-        globalVars.appArgs.install
-        or globalVars.appArgs.installSilent
-        or globalVars.appArgs.launcher
-    )
+	return not (globalVars.appArgs.install or globalVars.appArgs.installSilent or globalVars.appArgs.launcher)
 ```
 
 **抑制する音（3 ドライバ共通の接続試行まわり）**

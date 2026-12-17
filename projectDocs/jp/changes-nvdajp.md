@@ -471,12 +471,12 @@ NVDA 日本語版 2025.3jp は、本家版 2025.3 に対して以下の主要な
 
 ```python
 def buildConfigH(target, source, env):
-    """Build config.h file, ensuring the directory exists first."""
-    targetPath = str(target[0])
-    dirPath = os.path.dirname(targetPath)
-    os.makedirs(dirPath, exist_ok=True)
-    with open(targetPath, "w", encoding="utf-8") as f:
-        f.write(configHContent)
+	"""Build config.h file, ensuring the directory exists first."""
+	targetPath = str(target[0])
+	dirPath = os.path.dirname(targetPath)
+	os.makedirs(dirPath, exist_ok=True)
+	with open(targetPath, "w", encoding="utf-8") as f:
+		f.write(configHContent)
 ```
 
 ### 3. NVDAHelper の機能復元
@@ -708,7 +708,7 @@ def buildConfigH(target, source, env):
 
   ```python
   if hasattr(gesture, "vkCode") and gesture.vkCode == winUser.VK_RETURN:
-      _ = winUser.getAsyncKeyState(winUser.VK_BACK)  # noqa: F841
+  	_ = winUser.getAsyncKeyState(winUser.VK_BACK)  # noqa: F841
   ```
 
 * **移植しない理由**:
@@ -733,10 +733,11 @@ def buildConfigH(target, source, env):
   ```python
   from six import unichr, text_type
   import re
+
   try:
-      msg = re.sub(r"\\u([0-9a-f]{4})", lambda x: unichr(int("0x" + x.group(1), 16)), text_type(msg))
+  	msg = re.sub(r"\\u([0-9a-f]{4})", lambda x: unichr(int("0x" + x.group(1), 16)), text_type(msg))
   except:  # noqa: E722
-      pass
+  	pass
   ```
 
 * **移植しない理由**:
@@ -756,7 +757,7 @@ def buildConfigH(target, source, env):
 
   ```python
   if config.conf["language"]["alwaysSpeakMathInEnglish"]:
-      lang = "en"
+  	lang = "en"
   ```
 
 * **移植しない理由**:

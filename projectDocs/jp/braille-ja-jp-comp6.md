@@ -26,13 +26,13 @@
 
    ```python
    if jpTranslate and tableList[0].endswith("ja-jp-comp6.utb"):
-       nabcc = config.conf["braille"]["expandAtCursor"]
-       braille, brailleToRawPos, rawToBraillePos, brailleCursorPos = jpTranslate(
-           text, cursorPos=cursorPos or 0, nabcc=nabcc
-       )
+   	nabcc = config.conf["braille"]["expandAtCursor"]
+   	braille, brailleToRawPos, rawToBraillePos, brailleCursorPos = jpTranslate(
+   		text, cursorPos=cursorPos or 0, nabcc=nabcc
+   	)
    else:
-       # liblouis を使用
-       braille, brailleToRawPos, rawToBraillePos, brailleCursorPos = louis.translate(...)
+   	# liblouis を使用
+   	braille, brailleToRawPos, rawToBraillePos, brailleCursorPos = louis.translate(...)
    ```
 
 4. **日本語点字変換**: `source/synthDrivers/jtalk/translator2.py` の `translate()` 関数が実行される
@@ -419,8 +419,8 @@ nvdajp 独自の拡張として、16番目の CSV フィールドに点訳専用
 
 ```python
 if len(ar) > 12:
-    # Mecab辞書の拡張フィールドの点訳表記があれば使用する
-    mo.output = unicode_normalize(ar[12])
+	# Mecab辞書の拡張フィールドの点訳表記があれば使用する
+	mo.output = unicode_normalize(ar[12])
 ```
 
 この拡張フィールドは以下の用途で使用される：

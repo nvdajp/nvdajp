@@ -169,24 +169,24 @@ import ctypes
 
 client = ctypes.windll.LoadLibrary("nvdaControllerClient.dll")
 if client.nvdaController_testIfRunning() == 0:
-    client.nvdaController_speakText("こんにちは")
-    # 日本語版拡張: スペル読み上げ
-    client.nvdaController_speakSpelling("a")
-    # 音声制御 (2025.3.xjp 互換)
-    pitch = client.nvdaController_getPitch()
-    client.nvdaController_setPitch(min(100, pitch + 10))
-    rate = client.nvdaController_getRate()
-    client.nvdaController_setRate(max(0, rate - 5))
+	client.nvdaController_speakText("こんにちは")
+	# 日本語版拡張: スペル読み上げ
+	client.nvdaController_speakSpelling("a")
+	# 音声制御 (2025.3.xjp 互換)
+	pitch = client.nvdaController_getPitch()
+	client.nvdaController_setPitch(min(100, pitch + 10))
+	rate = client.nvdaController_getRate()
+	client.nvdaController_setRate(max(0, rate - 5))
 
-    # 音声出力中かどうかの確認
-    # 方式A（本家 2026.3+ API 3.0 標準、out パラメータ方式）:
-    speaking = ctypes.c_bool()
-    if client.nvdaController_isSpeaking(ctypes.byref(speaking)) == 0 and speaking.value:
-        print("発話中 (API 3.0)")
+	# 音声出力中かどうかの確認
+	# 方式A（本家 2026.3+ API 3.0 標準、out パラメータ方式）:
+	speaking = ctypes.c_bool()
+	if client.nvdaController_isSpeaking(ctypes.byref(speaking)) == 0 and speaking.value:
+		print("発話中 (API 3.0)")
 
-    # 方式B（日本語版 0引数互換方式、2025.3.xjp 互換）:
-    if client.nvdaController_isSpeakingJp():
-        print("発話中 (isSpeakingJp)")
+	# 方式B（日本語版 0引数互換方式、2025.3.xjp 互換）:
+	if client.nvdaController_isSpeakingJp():
+		print("発話中 (isSpeakingJp)")
 ```
 
 ## デモスクリプト

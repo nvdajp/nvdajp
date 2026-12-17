@@ -42,12 +42,12 @@ class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion): ...
 
 ```python
 class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion):
-    def _getSelection(self):
-        return CursorManagerRegion._getSelection(self)  # self.obj.selection を返す
+	def _getSelection(self):
+		return CursorManagerRegion._getSelection(self)  # self.obj.selection を返す
 
-    def _routeToTextInfo(self, info: textInfos.TextInfo):
-        TextInfoRegion._routeToTextInfo(self, info)  # 直接呼び出し
-        # ... ReviewTextInfoRegion の追加処理
+	def _routeToTextInfo(self, info: textInfos.TextInfo):
+		TextInfoRegion._routeToTextInfo(self, info)  # 直接呼び出し
+		# ... ReviewTextInfoRegion の追加処理
 ```
 
 ## テスト失敗の根本原因
@@ -114,28 +114,29 @@ class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion): ...
 
 ```python
 class ReviewCursorManagerRegion(ReviewTextInfoRegion, CursorManagerRegion):
-    """A region for a CursorManager when in review mode.
-    This combines ReviewTextInfoRegion and CursorManagerRegion behavior.
-    """
-    def _getSelection(self):
-        # Use CursorManagerRegion's implementation to get the actual CursorManager's selection
-        return CursorManagerRegion._getSelection(self)
+	"""A region for a CursorManager when in review mode.
+	This combines ReviewTextInfoRegion and CursorManagerRegion behavior.
+	"""
 
-    def _routeToTextInfo(self, info: textInfos.TextInfo):
-        # Call ReviewTextInfoRegion._routeToTextInfo to maintain upstream behavior
-        # This ensures ReviewTextInfoRegion._setCursor() is called, which updates api.setReviewPosition()
-        super()._routeToTextInfo(info)  # ReviewTextInfoRegion._routeToTextInfo() を呼ぶ
+	def _getSelection(self):
+		# Use CursorManagerRegion's implementation to get the actual CursorManager's selection
+		return CursorManagerRegion._getSelection(self)
 
-        # Then apply ReviewTextInfoRegion's additional behavior for system caret movement
-        if not _routingShouldMoveSystemCaret():
-            return
-        from displayModel import DisplayModelTextInfo, EditableTextDisplayModelTextInfo
+	def _routeToTextInfo(self, info: textInfos.TextInfo):
+		# Call ReviewTextInfoRegion._routeToTextInfo to maintain upstream behavior
+		# This ensures ReviewTextInfoRegion._setCursor() is called, which updates api.setReviewPosition()
+		super()._routeToTextInfo(info)  # ReviewTextInfoRegion._routeToTextInfo() を呼ぶ
 
-        if isinstance(info, DisplayModelTextInfo) and not isinstance(info, EditableTextDisplayModelTextInfo):
-            if not objectBelowLockScreenAndWindowsIsLocked(obj) and obj.isFocusable and not obj.hasFocus:
-                obj.setFocus()
-            # Update the physical caret using CursorManagerRegion's implementation
-            # This ensures self.obj.selection is updated
+		# Then apply ReviewTextInfoRegion's additional behavior for system caret movement
+		if not _routingShouldMoveSystemCaret():
+			return
+		from displayModel import DisplayModelTextInfo, EditableTextDisplayModelTextInfo
+
+		if isinstance(info, DisplayModelTextInfo) and not isinstance(info, EditableTextDisplayModelTextInfo):
+			if not objectBelowLockScreenAndWindowsIsLocked(obj) and obj.isFocusable and not obj.hasFocus:
+				obj.setFocus()
+			# Update the physical caret using CursorManagerRegion's implementation
+			# This ensures self.obj.selection is updated
 ```
 
 **重要なポイント:**
