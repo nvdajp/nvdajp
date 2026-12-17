@@ -175,7 +175,11 @@ class JpBrailleTests(unittest.TestCase):
 				b_b7, in_b7, _, _ = translator2.translate(sample, unicodeIO=True, nabcc=nabcc)
 				b_fb, in_fb, _, _ = translator2.translate(expected_src, unicodeIO=True, nabcc=nabcc)
 				self.assertEqual(b_b7, b_fb, f"U+00B7 mismatch for {sample!r} (nabcc={nabcc})")
-				self.assertEqual(list(in_b7), list(in_fb), f"U+00B7 inpos mismatch for {sample!r} (nabcc={nabcc})")
+				self.assertEqual(
+					list(in_b7),
+					list(in_fb),
+					f"U+00B7 inpos mismatch for {sample!r} (nabcc={nabcc})",
+				)
 
 
 class MecabTests(unittest.TestCase):
