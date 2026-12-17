@@ -26,7 +26,7 @@ def nfkc_normalize_with_map(s: str) -> tuple[str, list[int]]:
 		# separately would prevent composition and change the result.
 		while j < n and (unicodedata.combining(s[j]) or s[j] in "\uff9e\uff9f"):
 			j += 1
-		seg = unicodedata.normalize("NFKC", s[i:j])
+		seg = unicodedata.normalize("NFKC", s[i:j]).replace("\u00b7", "・")
 		out.append(seg)
 		nmap.extend([i] * len(seg))
 		i = j
@@ -36,7 +36,7 @@ def nfkc_normalize_with_map(s: str) -> tuple[str, list[int]]:
 		# Fall back to whole-string normalization and keep the legacy
 		# position behavior (positions in the normalized string, with the
 		# tail clamped to the last character of the original string).
-		result = unicodedata.normalize("NFKC", s)
+		result = unicodedata.normalize("NFKC", s).replace("\u00b7", "・")
 		nmap = [min(p, n - 1) for p in range(len(result))]
 	return (result, nmap)
 
@@ -60,6 +60,7 @@ _PRE_NFKC_MAP = str.maketrans(
 		"�": "",  # replacement character
 		# converted to fullwidth by Mecab_text2mecab(); NFKC cannot restore it
 		"．": ".",  # fullwidth full stop
+		"\u00b7": "・",  # middle dot (nvdajp#796)
 	},
 )
 
