@@ -180,12 +180,12 @@ class JpBrailleTests(unittest.TestCase):
 		import translator2
 
 		def _m(hyouki, output):
-			mo = translator2.MecabMorph()
+			mo = translator2._t2.MecabMorph()
 			mo.hyouki = hyouki
 			mo.output = output
 			return mo
 
-		out, inpos2 = translator2.morphs_to_string([_m("😀", ""), _m("あいう", "アイウ")], "😀あいう", lambda s: None)
+		out, inpos2 = translator2._t2.morphs_to_string([_m("😀", ""), _m("あいう", "アイウ")], "😀あいう", lambda s: None)
 		self.assertEqual(out, "アイウ")
 		self.assertEqual(inpos2, [1, 2, 3])
 
