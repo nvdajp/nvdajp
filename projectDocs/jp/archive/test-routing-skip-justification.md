@@ -76,9 +76,3 @@ def test_moveCaret_never_instantActivate(self):
 1# 決定事項
 2
 *
-
-
-
-*# 参考
-1 `source/api.py` - `api.getReviewPosition()` の実装
-2

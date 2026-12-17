@@ -112,38 +112,30 @@ actualSpeech, actualBraille = _NvdaLib.getSpeechAndBrailleAfterKey(READ_DETAILS_
 
 EXCLUDE_SYSTEM_TEST_TAGS: restarts_on_crash skip_in_ci
 
+*upShutdown
+*e_annotations
 
-
-
-**`skip_in_ci` を付けるべきケース**（網羅的）:
-
-| ケース | 理由 |
-## 4. テストスイート構成
-
-### 4.1 現在の betajp 構成
-
-```yaml
-  - installer
-  - startupShutdown
-  - chrome_annotations
-
-  - chrome_list
-  - chrome_table
-  - chrome_language
-  - chrome_roleDescription
-  - chrome_misc
-  - chrome_waic  # nvdajp: WAIC aria-describedby tests
+*e_list
+*e_table
+*e_language
+*e_roleDescription
+*e_misc
+*e_waic  # nvdajp: WAIC aria-describedby tests
 
 *``
 *
+
+
+
+
 * `chrome_waic` を JP 独自ジョブとして追加
 * `symbols` と `vscode` は除外（CI インフラ制約）
-
-## 5. 日本語環境テストの扱い
-
-
 *## 5.1 WAIC テスト
 *
+
+
+
+
 * **目的**: 日本語の aria-describedby 読み上げを検証
 * **分類**: **JP 追加テスト**（JTalk が日本語を読めればパス。OS ロケール不要）
 * **CI での扱い**: `chrome_waic` タグで独立ジョブとして実行。`skip_in_ci` は付けない
@@ -157,8 +149,12 @@ EXCLUDE_SYSTEM_TEST_TAGS: restarts_on_crash skip_in_ci
 * **CI での扱い**: upstream と同じ `chrome_link` タグで実行。`skip_in_ci` は付けない
 * **参照**: `projectDocs/jp/chrome-system-test-japanese-environment.md`
 
+
+
 *## 5.3 記号発音テスト（symbols）
+
 *
+
 * **分類**: **フレーキー**（CI の音声デバイス不在で `Speech did not finish before timeout`）
 * **CI での扱い**: 現在除外中
 * **対応方針**: タイムアウト延長で解決するか調査。解決しない場合は `skip_in_ci` 維持（CI インフラ制約のため）
@@ -173,38 +169,61 @@ EXCLUDE_SYSTEM_TEST_TAGS: restarts_on_crash skip_in_ci
 4. CI インフラ制約でどうしても通過できない（音声デバイス不在等）
 
 **WAIC テストも chrome_link テストも、上記のいずれにも該当しない。**
+
 したがって、これらの `skip_in_ci` は**暫定措置**であり、根本原因を修正して CI で通すのが目標である。
+
 
 ## 6. 既知の問題と対応状況
 
+
+
 *## 6.1 `cmd /c` ラッパーによるタグ引数破壊 ✅ 解決済み
 *
+
+
 * **問題**: PR #713 の `cmd /c` ラッパーが `@includeTags` / `@excludeTags` の展開を阻害
+
 * **影響**: Chrome テストが 0 件実行（`fakeTagToEnforceUsageOfInclude` のみ有効）
 * **対応**: `cmd /c` を削除し、upstream と同じ直接呼び出し方式に戻した
 
+
+
+
 *## 6.2 テストスイート統合による upstream との乖離 ✅ 解決済み
 *
+
 * **問題**: upstream の 8 分割を `chrome` 1 つに統合していた
+
+
 * **対応**: upstream の 8 分割を復元。JP 独自テストは `chrome_waic` として追加
+
 
 *## 6.3 `Force Tags` からの `NVDA` タグ削除 ✅ 解決済み
 *
+
+
 * **問題**: `chromeTests.robot` の `Force Tags` から `NVDA` が削除されていた
+
 * **対応**: upstream の `Force Tags` を復元
 
 *## 6.4 WAIC テストの `skip_in_ci` ✅ 解決済み
+
 *
+
 * **問題**: WAIC テストに `skip_in_ci` が付与され、CI で実行されなかった
+
 * **対応**: `should_contain` によるロケール非依存の検証に変更。`chrome_waic` タグで独立ジョブ化
 
 ## 7. 変更時のチェックリスト
 
+
 *ステムテスト・CI 関連ファイルを変更する場合、以下を確認する:
 *
+
 * [ ] `# BEGIN JP PATCH` / `# END JP PATCH` が正しく記述されている
 * [ ] upstream の構造（タグ・テスト分割）を破壊していない
 * [ ] `--include chrome` でテストが 1 件以上実行されることを確認した
+
 * [ ] `EXCLUDE_SYSTEM_TEST_TAGS` が正しく設定されている
 * [ ] 新規追加テストに適切なタグ（`skip_in_ci` 等）が付与されている
 * [ ] 本ドキュメントの関連セクションを更新した
@@ -212,6 +231,7 @@ EXCLUDE_SYSTEM_TEST_TAGS: restarts_on_crash skip_in_ci
 
 *# 8. 参照文書
 *
+
 * `projectDocs/jp/chrome-system-test-japanese-environment.md` — Chrome テストの日本語環境差分
 * `projectDocs/jp/waic-tests.md` — WAIC テストの詳細
 * `projectDocs/jp/system-tests-ci-restoration-plan.md` — CI 復帰計画

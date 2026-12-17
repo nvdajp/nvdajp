@@ -36,47 +36,13 @@
 
     .\jptools\runSystemTests.ps1 `
 
-
-   --exclude restarts_on_crash
-
-1``
-
-## リスク管理
-
-
 *
-1. **CI フラットフォームの増加**
-
+策：並列実行の検討（将来）
 *
 
-   * 許容範囲内と判断
-
-   * 対策：並列実行の検討（将来）
-
-*
-
-* フラットフォーム率を追跡
-
-*# 成功基準
-*
-* [ ] `chrome` タグのテストが CI で安定して実行される
 * [ ] 偽陽性（フラットフォーム）率が 10% 未満
 * [ ] CI 実行時間が許容範囲内（+15 分以内）
-
-
-
-## 次のステップ
-
-1. [x] システムテスト調査の実施
-2. [ ] 本 PR の作成とレビュー
-3. [ ] `betajp` へのマージ
-4. [ ] 2 週間のモニタリング
-
-5. [ ] Phase 2 の検討開始
-
-*# 参考資料
 *
 
 * 調査結果サマリー: `testOutput\test_survey_results.csv`
-* 詳細結果: `testOutput\test_survey_detailed.csv`
-* 個別テストログ: `testOutput\survey_<tag>\`
+1 個別テストログ: `testOutput\survey_<tag>\`

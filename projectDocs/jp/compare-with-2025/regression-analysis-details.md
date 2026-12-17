@@ -32,9 +32,9 @@ elif isinstance(item, CharacterModeCommand):
 
 *
 
-   * `source/synthDrivers/nvdajp_jtalk.py` の `CharacterModeCommand` 処理を確認
+/synthDrivers/nvdajp_jtalk.py` の `CharacterModeCommand` 処理を確認
 
-2. **中優先度ファイルの確認**
+1. **中優先度ファイルの確認**
 
    * JP smoke tests で動作確認
    * スペルモードのテストを追加

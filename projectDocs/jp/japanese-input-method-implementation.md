@@ -100,18 +100,6 @@ HRESULT getDispAttrFromRange(ITfContext *pContext,
 **フォールバック**: `getDispAttrFromRange()` が失敗した場合は、表示属性なしで通知
 
 これらのファイルは、本家版のマージ時に上書きされる可能性があります。マージ後は、以下の点を確認してください：
-* `getDispAttrFromRange()` 関数が存在するか
-
-
-
-f not (
-		):
-		time.sleep(0.2)
-		speech.speakMessage(self.name)
-
-		x = left + (width // 2)
-		winUser.setCursorPos(x, y)
-
 
 		mouseHandler.executeMouseMoveEvent(x, y)
 
