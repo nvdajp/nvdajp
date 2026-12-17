@@ -1323,6 +1323,7 @@ def morphs_to_string(li, inbuf, logwrite):
 	p = 0
 	for i in range(len(li)):
 		if not li[i].output:
+			p += len(li[i].hyouki)
 			continue
 		out = li[i].output
 		outlen = len(out)
