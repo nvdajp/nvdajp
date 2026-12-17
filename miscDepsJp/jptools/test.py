@@ -183,7 +183,7 @@ class JpBrailleTests(unittest.TestCase):
 
 	def test_morphs_to_string_empty_output_advances_inpos(self):
 		"""Empty-output morphemes must advance the input position offset in morphs_to_string() (libkuraji#24)."""
-		import translator2
+		import translator2  # ty: ignore[import-not-found]
 
 		def _m(hyouki, output):
 			mo = translator2._t2.MecabMorph()
