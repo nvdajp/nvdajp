@@ -170,22 +170,22 @@
     "miscDepsJp/include/python-jtalk/jtalkPrepare.py": [
       {
         "rule": "not-iterable",
-        "startColumn": 13,
-        "endColumn": 19,
+        "startColumn": 10,
+        "endColumn": 16,
         "lineCount": 1
       }
     ],
     "miscDepsJp/include/python-jtalk/jtalkRunner.py": [
       {
         "rule": "import-not-found",
-        "startColumn": 11,
-        "endColumn": 18,
+        "startColumn": 8,
+        "endColumn": 15,
         "lineCount": 1
       },
       {
         "rule": "unused-type-ignore-comment",
-        "startColumn": 20,
-        "endColumn": 34,
+        "startColumn": 17,
+        "endColumn": 31,
         "lineCount": 1
       },
       {
@@ -196,74 +196,74 @@
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 15,
-        "endColumn": 30,
+        "startColumn": 9,
+        "endColumn": 24,
         "lineCount": 1
       },
       {
         "rule": "invalid-argument-type",
-        "startColumn": 20,
-        "endColumn": 21,
+        "startColumn": 5,
+        "endColumn": 6,
         "lineCount": 8
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 8,
-        "endColumn": 21,
+        "startColumn": 2,
+        "endColumn": 15,
         "lineCount": 1
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 10,
-        "endColumn": 13,
+        "startColumn": 7,
+        "endColumn": 10,
         "lineCount": 1
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 15,
-        "endColumn": 23,
-        "lineCount": 1
-      },
-      {
-        "rule": "unresolved-reference",
-        "startColumn": 13,
-        "endColumn": 23,
-        "lineCount": 1
-      },
-      {
-        "rule": "unresolved-reference",
-        "startColumn": 4,
+        "startColumn": 12,
         "endColumn": 20,
         "lineCount": 1
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 4,
-        "endColumn": 14,
+        "startColumn": 10,
+        "endColumn": 20,
         "lineCount": 1
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 4,
-        "endColumn": 19,
+        "startColumn": 1,
+        "endColumn": 17,
         "lineCount": 1
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 4,
-        "endColumn": 18,
+        "startColumn": 1,
+        "endColumn": 11,
         "lineCount": 1
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 32,
-        "endColumn": 47,
+        "startColumn": 1,
+        "endColumn": 16,
         "lineCount": 1
       },
       {
         "rule": "unresolved-reference",
-        "startColumn": 51,
-        "endColumn": 65,
+        "startColumn": 1,
+        "endColumn": 15,
+        "lineCount": 1
+      },
+      {
+        "rule": "unresolved-reference",
+        "startColumn": 29,
+        "endColumn": 44,
+        "lineCount": 1
+      },
+      {
+        "rule": "unresolved-reference",
+        "startColumn": 48,
+        "endColumn": 62,
         "lineCount": 1
       }
     ],
@@ -550,8 +550,8 @@
     "miscDepsJp/jptools/jtusrdic/plumbum/__init__.py": [
       {
         "rule": "incompatible-attribute-override",
-        "startColumn": 4,
-        "endColumn": 15,
+        "startColumn": 1,
+        "endColumn": 12,
         "lineCount": 1
       }
     ],
@@ -564,122 +564,122 @@
       },
       {
         "rule": "import-not-found",
-        "startColumn": 15,
-        "endColumn": 21,
+        "startColumn": 9,
+        "endColumn": 15,
         "lineCount": 1
       },
       {
         "rule": "import-not-found",
-        "startColumn": 13,
-        "endColumn": 22,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 32,
-        "endColumn": 39,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 12,
-        "endColumn": 23,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 32,
-        "endColumn": 45,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 68,
-        "endColumn": 81,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 16,
-        "endColumn": 27,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 36,
-        "endColumn": 49,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 12,
-        "endColumn": 23,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 32,
-        "endColumn": 45,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 68,
-        "endColumn": 81,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 16,
-        "endColumn": 27,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 36,
-        "endColumn": 49,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 29,
-        "endColumn": 49,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 8,
-        "endColumn": 26,
+        "startColumn": 7,
+        "endColumn": 16,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
         "startColumn": 18,
+        "endColumn": 25,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 3,
+        "endColumn": 14,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 23,
         "endColumn": 36,
         "lineCount": 1
       },
       {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 30,
+        "rule": "missing-attribute",
+        "startColumn": 59,
+        "endColumn": 72,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 4,
+        "endColumn": 15,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 24,
+        "endColumn": 37,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 3,
+        "endColumn": 14,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 23,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 59,
+        "endColumn": 72,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 4,
+        "endColumn": 15,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 24,
+        "endColumn": 37,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 16,
-        "endColumn": 35,
+        "startColumn": 34,
+        "endColumn": 54,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 31,
+        "startColumn": 2,
+        "endColumn": 20,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 34,
+        "startColumn": 9,
+        "endColumn": 27,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 3,
+        "endColumn": 21,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 4,
+        "endColumn": 23,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 3,
+        "endColumn": 22,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 3,
+        "endColumn": 25,
         "lineCount": 1
       }
     ],
@@ -692,20 +692,20 @@
       },
       {
         "rule": "unsupported-operator",
-        "startColumn": 62,
-        "endColumn": 81,
+        "startColumn": 50,
+        "endColumn": 69,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 43,
-        "endColumn": 61,
+        "startColumn": 37,
+        "endColumn": 55,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 43,
-        "endColumn": 61,
+        "startColumn": 37,
+        "endColumn": 55,
         "lineCount": 1
       }
     ],
@@ -718,26 +718,26 @@
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 22,
-        "endColumn": 40,
+        "startColumn": 13,
+        "endColumn": 31,
         "lineCount": 1
       },
       {
         "rule": "incompatible-method-override",
-        "startColumn": 8,
-        "endColumn": 25,
+        "startColumn": 5,
+        "endColumn": 22,
         "lineCount": 1
       },
       {
         "rule": "lost-keyword-for-regular-parameter",
-        "startColumn": 8,
-        "endColumn": 28,
+        "startColumn": 5,
+        "endColumn": 25,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 15,
-        "endColumn": 22,
+        "startColumn": 9,
+        "endColumn": 16,
         "lineCount": 1
       },
       {
@@ -748,8 +748,8 @@
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 15,
-        "endColumn": 23,
+        "startColumn": 9,
+        "endColumn": 17,
         "lineCount": 1
       },
       {
@@ -768,20 +768,20 @@
     "miscDepsJp/jptools/jtusrdic/plumbum/cli/terminal.py": [
       {
         "rule": "missing-attribute",
-        "startColumn": 25,
-        "endColumn": 36,
+        "startColumn": 19,
+        "endColumn": 30,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 41,
-        "endColumn": 59,
+        "startColumn": 35,
+        "endColumn": 53,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 25,
-        "endColumn": 35,
+        "startColumn": 16,
+        "endColumn": 26,
         "lineCount": 1
       }
     ],
@@ -800,26 +800,26 @@
       },
       {
         "rule": "invalid-assignment",
-        "startColumn": 16,
-        "endColumn": 68,
+        "startColumn": 7,
+        "endColumn": 59,
         "lineCount": 1
       },
       {
         "rule": "no-matching-overload",
-        "startColumn": 37,
-        "endColumn": 68,
+        "startColumn": 28,
+        "endColumn": 59,
         "lineCount": 1
       },
       {
         "rule": "no-matching-overload",
-        "startColumn": 37,
-        "endColumn": 68,
+        "startColumn": 28,
+        "endColumn": 59,
         "lineCount": 1
       },
       {
         "rule": "invalid-assignment",
-        "startColumn": 12,
-        "endColumn": 42,
+        "startColumn": 3,
+        "endColumn": 33,
         "lineCount": 1
       },
       {
@@ -830,70 +830,70 @@
       },
       {
         "rule": "unsupported-operator",
-        "startColumn": 19,
-        "endColumn": 44,
+        "startColumn": 7,
+        "endColumn": 32,
         "lineCount": 1
       },
       {
         "rule": "unsupported-operator",
-        "startColumn": 19,
-        "endColumn": 44,
+        "startColumn": 7,
+        "endColumn": 32,
         "lineCount": 1
       }
     ],
     "miscDepsJp/jptools/jtusrdic/plumbum/commands/daemons.py": [
       {
         "rule": "missing-attribute",
-        "startColumn": 15,
-        "endColumn": 22,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
         "startColumn": 12,
-        "endColumn": 21,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 26,
-        "endColumn": 39,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 8,
-        "endColumn": 27,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 8,
         "endColumn": 19,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 8,
-        "endColumn": 35,
+        "startColumn": 3,
+        "endColumn": 12,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 17,
+        "endColumn": 30,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 2,
+        "endColumn": 21,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 2,
+        "endColumn": 13,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 2,
+        "endColumn": 29,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 2,
+        "endColumn": 11,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
         "startColumn": 8,
-        "endColumn": 17,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 23,
-        "endColumn": 31,
+        "endColumn": 16,
         "lineCount": 1
       },
       {
         "rule": "invalid-assignment",
-        "startColumn": 8,
-        "endColumn": 17,
+        "startColumn": 2,
+        "endColumn": 11,
         "lineCount": 1
       }
     ],
@@ -920,32 +920,38 @@
       },
       {
         "rule": "missing-module-member",
-        "startColumn": 24,
-        "endColumn": 29,
+        "startColumn": 34,
+        "endColumn": 39,
         "lineCount": 1
       },
       {
         "rule": "missing-module-member",
-        "startColumn": 31,
-        "endColumn": 36,
+        "startColumn": 41,
+        "endColumn": 46,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 6,
+        "endColumn": 11,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 6,
+        "endColumn": 11,
         "lineCount": 1
       },
       {
         "rule": "import-not-found",
         "startColumn": 9,
-        "endColumn": 14,
-        "lineCount": 1
-      },
-      {
-        "rule": "import-not-found",
-        "startColumn": 15,
-        "endColumn": 26,
+        "endColumn": 20,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 19,
-        "endColumn": 30,
+        "startColumn": 7,
+        "endColumn": 18,
         "lineCount": 1
       },
       {
@@ -958,20 +964,20 @@
     "miscDepsJp/jptools/jtusrdic/plumbum/machines/env.py": [
       {
         "rule": "incompatible-method-override",
-        "startColumn": 8,
-        "endColumn": 25,
+        "startColumn": 5,
+        "endColumn": 22,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 19,
-        "endColumn": 31,
+        "startColumn": 10,
+        "endColumn": 22,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 32,
-        "endColumn": 41,
+        "startColumn": 23,
+        "endColumn": 32,
         "lineCount": 1
       }
     ],
@@ -984,50 +990,50 @@
       },
       {
         "rule": "missing-argument",
-        "startColumn": 8,
-        "endColumn": 58,
+        "startColumn": 2,
+        "endColumn": 52,
         "lineCount": 1
       },
       {
         "rule": "invalid-assignment",
-        "startColumn": 8,
-        "endColumn": 18,
+        "startColumn": 2,
+        "endColumn": 12,
         "lineCount": 1
       },
       {
         "rule": "invalid-assignment",
-        "startColumn": 8,
+        "startColumn": 2,
+        "endColumn": 12,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 5,
+        "endColumn": 25,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 2,
         "endColumn": 18,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 11,
-        "endColumn": 31,
+        "startColumn": 2,
+        "endColumn": 15,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 8,
-        "endColumn": 24,
+        "startColumn": 2,
+        "endColumn": 11,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 8,
+        "startColumn": 12,
         "endColumn": 21,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 8,
-        "endColumn": 17,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 21,
-        "endColumn": 30,
         "lineCount": 1
       }
     ],
@@ -1052,64 +1058,64 @@
       },
       {
         "rule": "import-not-found",
-        "startColumn": 11,
-        "endColumn": 19,
+        "startColumn": 8,
+        "endColumn": 16,
         "lineCount": 1
       },
       {
         "rule": "invalid-assignment",
-        "startColumn": 15,
-        "endColumn": 25,
+        "startColumn": 12,
+        "endColumn": 22,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 23,
-        "endColumn": 41,
+        "startColumn": 17,
+        "endColumn": 35,
         "lineCount": 1
       },
       {
         "rule": "invalid-argument-type",
-        "startColumn": 28,
-        "endColumn": 32,
+        "startColumn": 22,
+        "endColumn": 26,
         "lineCount": 1
       }
     ],
     "miscDepsJp/jptools/jtusrdic/plumbum/machines/remote.py": [
       {
         "rule": "missing-module-member",
-        "startColumn": 24,
-        "endColumn": 31,
+        "startColumn": 34,
+        "endColumn": 41,
         "lineCount": 1
       },
       {
         "rule": "missing-module-member",
-        "startColumn": 33,
-        "endColumn": 38,
+        "startColumn": 43,
+        "endColumn": 48,
         "lineCount": 1
       },
       {
         "rule": "missing-argument",
-        "startColumn": 8,
-        "endColumn": 53,
+        "startColumn": 2,
+        "endColumn": 47,
         "lineCount": 1
       },
       {
         "rule": "invalid-argument-type",
-        "startColumn": 33,
-        "endColumn": 37,
+        "startColumn": 27,
+        "endColumn": 31,
         "lineCount": 1
       },
       {
         "rule": "invalid-argument-type",
-        "startColumn": 26,
-        "endColumn": 30,
+        "startColumn": 20,
+        "endColumn": 24,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 8,
-        "endColumn": 21,
+        "startColumn": 2,
+        "endColumn": 15,
         "lineCount": 1
       }
     ],
@@ -1122,8 +1128,14 @@
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 27,
+        "startColumn": 3,
+        "endColumn": 18,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 3,
+        "endColumn": 18,
         "lineCount": 1
       },
       {
@@ -1134,146 +1146,140 @@
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 18,
-        "endColumn": 33,
+        "startColumn": 29,
+        "endColumn": 45,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 35,
-        "endColumn": 51,
+        "startColumn": 47,
+        "endColumn": 63,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 53,
-        "endColumn": 69,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
-        "endColumn": 26,
+        "startColumn": 3,
+        "endColumn": 17,
         "lineCount": 1
       }
     ],
     "miscDepsJp/jptools/jtusrdic/plumbum/machines/ssh_machine.py": [
       {
         "rule": "missing-module-member",
-        "startColumn": 24,
-        "endColumn": 31,
+        "startColumn": 34,
+        "endColumn": 41,
         "lineCount": 1
       }
     ],
     "miscDepsJp/jptools/jtusrdic/plumbum/path/base.py": [
       {
         "rule": "missing-attribute",
-        "startColumn": 8,
-        "endColumn": 17,
+        "startColumn": 2,
+        "endColumn": 11,
         "lineCount": 1
       },
       {
         "rule": "unsupported-operator",
-        "startColumn": 15,
-        "endColumn": 37,
+        "startColumn": 9,
+        "endColumn": 31,
         "lineCount": 1
       },
       {
         "rule": "unsupported-operator",
-        "startColumn": 15,
-        "endColumn": 38,
+        "startColumn": 9,
+        "endColumn": 32,
         "lineCount": 1
       },
       {
         "rule": "unsupported-operator",
-        "startColumn": 15,
-        "endColumn": 37,
+        "startColumn": 9,
+        "endColumn": 31,
         "lineCount": 1
       },
       {
         "rule": "unsupported-operator",
-        "startColumn": 15,
-        "endColumn": 38,
+        "startColumn": 9,
+        "endColumn": 32,
         "lineCount": 1
       }
     ],
     "miscDepsJp/jptools/jtusrdic/plumbum/path/local.py": [
       {
         "rule": "missing-module-member",
-        "startColumn": 24,
-        "endColumn": 31,
+        "startColumn": 34,
+        "endColumn": 41,
         "lineCount": 1
       },
       {
         "rule": "missing-module-member",
-        "startColumn": 20,
-        "endColumn": 28,
+        "startColumn": 17,
+        "endColumn": 25,
         "lineCount": 1
       },
       {
         "rule": "missing-module-member",
-        "startColumn": 30,
-        "endColumn": 38,
+        "startColumn": 27,
+        "endColumn": 35,
         "lineCount": 1
       },
       {
         "rule": "missing-module-member",
-        "startColumn": 20,
-        "endColumn": 28,
+        "startColumn": 17,
+        "endColumn": 25,
         "lineCount": 1
       },
       {
         "rule": "missing-module-member",
-        "startColumn": 30,
-        "endColumn": 38,
+        "startColumn": 27,
+        "endColumn": 35,
         "lineCount": 1
       },
       {
         "rule": "abstract-class-instantiation",
-        "startColumn": 15,
-        "endColumn": 52,
+        "startColumn": 9,
+        "endColumn": 46,
         "lineCount": 1
       },
       {
         "rule": "abstract-class-instantiation",
-        "startColumn": 15,
-        "endColumn": 61,
+        "startColumn": 9,
+        "endColumn": 55,
         "lineCount": 1
       },
       {
         "rule": "abstract-class-instantiation",
-        "startColumn": 16,
-        "endColumn": 29,
+        "startColumn": 10,
+        "endColumn": 23,
         "lineCount": 1
       },
       {
         "rule": "abstract-class-instantiation",
-        "startColumn": 15,
-        "endColumn": 29,
+        "startColumn": 9,
+        "endColumn": 23,
         "lineCount": 1
       },
       {
         "rule": "abstract-class-instantiation",
-        "startColumn": 14,
-        "endColumn": 28,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-attribute",
-        "startColumn": 12,
+        "startColumn": 8,
         "endColumn": 22,
         "lineCount": 1
       },
       {
         "rule": "missing-attribute",
-        "startColumn": 19,
-        "endColumn": 27,
+        "startColumn": 3,
+        "endColumn": 13,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 7,
+        "endColumn": 15,
         "lineCount": 1
       },
       {
         "rule": "abstract-class-instantiation",
-        "startColumn": 15,
-        "endColumn": 36,
+        "startColumn": 9,
+        "endColumn": 30,
         "lineCount": 1
       }
     ],
@@ -1292,38 +1298,38 @@
       },
       {
         "rule": "missing-slot",
-        "startColumn": 12,
-        "endColumn": 31,
-        "lineCount": 1
-      },
-      {
-        "rule": "abstract-class-instantiation",
-        "startColumn": 15,
-        "endColumn": 52,
-        "lineCount": 1
-      },
-      {
-        "rule": "abstract-class-instantiation",
-        "startColumn": 16,
-        "endColumn": 42,
-        "lineCount": 1
-      },
-      {
-        "rule": "abstract-class-instantiation",
-        "startColumn": 22,
-        "endColumn": 50,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 12,
+        "startColumn": 3,
         "endColumn": 22,
         "lineCount": 1
       },
       {
         "rule": "abstract-class-instantiation",
-        "startColumn": 15,
-        "endColumn": 44,
+        "startColumn": 9,
+        "endColumn": 46,
+        "lineCount": 1
+      },
+      {
+        "rule": "abstract-class-instantiation",
+        "startColumn": 10,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "abstract-class-instantiation",
+        "startColumn": 10,
+        "endColumn": 38,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 3,
+        "endColumn": 13,
+        "lineCount": 1
+      },
+      {
+        "rule": "abstract-class-instantiation",
+        "startColumn": 9,
+        "endColumn": 38,
         "lineCount": 1
       }
     ],
@@ -1336,22 +1342,22 @@
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 17,
-        "endColumn": 26,
+        "startColumn": 11,
+        "endColumn": 20,
         "lineCount": 1
       },
       {
         "rule": "missing-union-attribute",
-        "startColumn": 17,
-        "endColumn": 26,
+        "startColumn": 11,
+        "endColumn": 20,
         "lineCount": 1
       }
     ],
     "miscDepsJp/jptools/jtusrdic/six.py": [
       {
         "rule": "missing-attribute",
-        "startColumn": 17,
-        "endColumn": 30,
+        "startColumn": 11,
+        "endColumn": 24,
         "lineCount": 1
       }
     ],
@@ -35050,16 +35056,16 @@
     "source/libkuraji/cli.py": [
       {
         "rule": "import-not-found",
-        "startColumn": 19,
-        "endColumn": 26,
+        "startColumn": 10,
+        "endColumn": 17,
         "lineCount": 1
       }
     ],
     "source/libkuraji/jtalk_dic.py": [
       {
         "rule": "not-callable",
-        "startColumn": 20,
-        "endColumn": 38,
+        "startColumn": 14,
+        "endColumn": 32,
         "lineCount": 1
       }
     ],
@@ -35072,8 +35078,8 @@
       },
       {
         "rule": "invalid-type-form",
-        "startColumn": 19,
-        "endColumn": 27,
+        "startColumn": 10,
+        "endColumn": 18,
         "lineCount": 1
       }
     ],
