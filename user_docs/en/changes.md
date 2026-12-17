@@ -29,6 +29,7 @@ The dialog is still shown when using the Find dialog (`NVDA+control+f`). (#7422,
 
 ### Bug Fixes
 
+* NVDA and add-on windows now restore correctly after pressing `windows+d` followed by `alt+tab`. (#21230, @cary-rowen)
 * When upgrading NVDA, old library directories whose contents were locked are now also queued for deletion on reboot, keeping the `lib` folder clean after restart. (#19778, @kefaslungu)
 * NVDA can now start in Windows PE when optional Windows APIs are unavailable.
   Depending on the image contents, affected features can include the Magnifier, Screen Curtain, Bluetooth device identification, and the HIMS WinUSB fallback. (#19537, @akash07k)
@@ -74,9 +75,12 @@ Please refer to [the developer guide](https://download.nvaccess.org/documentatio
   `SoundSplitState` remains available from `audio` without Sound Split dependencies. (#19537)
 * The WTS API binding exposes `WTSAPI32_AVAILABLE`; its function bindings remain callable and raise `OSError` when the API is unavailable. (#19537)
 * Updated components:
+  * prek to 0.6.3. (#21302)
+  * Ruff to 0.17.7. (#21302)
   * ty to 1.4.0. (#19393, @LeonarddeR)
     * NVDA no longer disables any ty rules.
       Existing diagnostics are recorded in `ty-baseline.json`, so only new diagnostics fail the check.
+  * uv to 0.13.15. (#21302)
 * pyright is no longer used for static type checking. (#19393, @LeonarddeR)
 
 #### Deprecations
