@@ -163,6 +163,25 @@ class JpBrailleTests(unittest.TestCase):
 				f"Word separation failed for {text!r}: expected {expected!r}, got {braille!r}",
 			)
 
+	def test_u00b7_middle_dot_braille(self):
+		"""U+00B7 MIDDLE DOT should translate identically to U+30FB (・) (#796)."""
+		import translator2
+
+		for sample in ("二・二六事件", "Ｐ・Ｔ・Ａ", "松・杉・檜は、針葉樹です。"):
+			sample_b7 = sample.replace("・", "\u00b7")
+			for nabcc in (False, True):
+				braille_b7, _inpos_b7, _outpos_b7, _cursor_b7 = translator2.translate(
+					sample_b7, unicodeIO=True, nabcc=nabcc
+				)
+				braille_fb, _inpos_fb, _outpos_fb, _cursor_fb = translator2.translate(
+					sample, unicodeIO=True, nabcc=nabcc
+				)
+				self.assertEqual(
+					braille_b7,
+					braille_fb,
+					f"U+00B7 mismatch for {sample!r} (nabcc={nabcc}): {braille_b7!r} != {braille_fb!r}",
+				)
+
 
 class MecabTests(unittest.TestCase):
 	def test_all(self):
