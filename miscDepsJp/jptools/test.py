@@ -163,24 +163,17 @@ class JpBrailleTests(unittest.TestCase):
 				f"Word separation failed for {text!r}: expected {expected!r}, got {braille!r}",
 			)
 
-	def test_u00b7_middle_dot_braille(self):
+	def test_u00b7_middle_dot(self):
 		"""U+00B7 MIDDLE DOT should translate identically to U+30FB (・) (#796)."""
 		import translator2
 
-		for sample in ("二・二六事件", "Ｐ・Ｔ・Ａ", "松・杉・檜は、針葉樹です。"):
-			sample_b7 = sample.replace("・", "\u00b7")
+		for sample in ("·", "A·B", "東京·大阪", "1·2"):
+			expected_src = sample.replace("\u00b7", "・")
 			for nabcc in (False, True):
-				braille_b7, _inpos_b7, _outpos_b7, _cursor_b7 = translator2.translate(
-					sample_b7, unicodeIO=True, nabcc=nabcc,
-				)
-				braille_fb, _inpos_fb, _outpos_fb, _cursor_fb = translator2.translate(
-					sample, unicodeIO=True, nabcc=nabcc,
-				)
-				self.assertEqual(
-					braille_b7,
-					braille_fb,
-					f"U+00B7 mismatch for {sample!r} (nabcc={nabcc}): {braille_b7!r} != {braille_fb!r}",
-				)
+				b_b7, in_b7, _, _ = translator2.translate(sample, unicodeIO=True, nabcc=nabcc)
+				b_fb, in_fb, _, _ = translator2.translate(expected_src, unicodeIO=True, nabcc=nabcc)
+				self.assertEqual(b_b7, b_fb, f"U+00B7 mismatch for {sample!r} (nabcc={nabcc})")
+				self.assertEqual(list(in_b7), list(in_fb), f"U+00B7 inpos mismatch for {sample!r} (nabcc={nabcc})")
 
 
 class MecabTests(unittest.TestCase):
