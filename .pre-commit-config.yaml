@@ -9,9 +9,9 @@ ci:
   # https://stackoverflow.com/questions/70778806/pre-commit-not-using-virtual-environment .
   # Can't run licenseCheck as it relies on telemetry,
   # which CI blocks.
-  # Pyright and ty do not seem to work in pre-commit CI,
-  # as they need our python environment ([tool.ty.environment] points at .venv).
-  skip: [checkPo, scons-source, checkPot, unitTest, licenseCheck, pyright, ty]
+  # ty does not seem to work in pre-commit CI,
+  # as it needs our python environment ([tool.ty.environment] points at .venv).
+  skip: [checkPo, scons-source, checkPot, unitTest, licenseCheck, ty]
   autofix_prs: false
   autoupdate_schedule: quarterly
   autoupdate_commit_msg: "Pre-commit auto-update"
@@ -43,9 +43,11 @@ repos:
     # Checks that large files have not been added. Default cut-off for "large" files is 500kb.
     - id: check-added-large-files
       # POFiles and TTF fonts can't be made smaller
+      # XLIFF files can be moved here from exclude when pre-commit/identify#558 is released.
       exclude_types: ["pofile", "ttf"]
-      # Same applies for NVDA dictionary (.dic) files and Spline Font Database (.SFD) files, but these aren't recognised by the Identify library.
-      exclude: "\\.(dic|sfd)$"
+      # Same applies for XLIFF, NVDA dictionary (.dic) files and Spline Font Database (.SFD) files, but these aren't recognised by the Identify library.
+      # The generated ty baseline is excluded as well.
+      exclude: "(\\.(dic|sfd|xliff)|^ty-baseline\\.json)$"
     # Checks python syntax
     - id: check-ast
     # Checks for filenames that will conflict on case insensitive filesystems (the majority of Windows filesystems, most of the time)
@@ -84,18 +86,15 @@ repos:
       # This is a Python verbose regular expression.
       # See https://docs.python.org/3/library/re.html#re.VERBOSE
       exclude: |
-        (?x)^(
-          ci/scripts/tests/ |
-          tests/(
-            checkPot.py |  # Doesn't use unittest
-            system |  # Uses robot
-            unit/ (
-              # Test helpers
-              textProvider.py |
-              extensionPointTestHelpers.py |
-              objectProvider.py |
-              test_speechManager/speechManagerTestHarness.py
-            )
+        (?x)^tests/(
+          checkPot.py |  # Doesn't use unittest
+          system |  # Uses robot
+          unit/ (
+            # Test helpers
+            textProvider.py |
+            extensionPointTestHelpers.py |
+            objectProvider.py |
+            test_speechManager/speechManagerTestHarness.py
           )
         )
 
@@ -122,43 +121,9 @@ repos:
       name: lint with ruff
       groups: [autofix]
       args: [ --fix ]
-      # nvdajp: Exclude Japanese documentation and third-party libraries
-      exclude: |
-        (?x)^(
-          miscDepsJp/ |
-          jpchar/ |
-          jptools/ |
-          source/libkuraji/ |
-          source/synthDrivers/jtalk/ |
-          source/synthDrivers/nvdajp_jtalk\.py |
-          source/brailleDisplayDrivers/brailleMemo\.py |
-          source/brailleDisplayDrivers/kgs\.py |
-          source/brailleDisplayDrivers/kgsbn46\.py |
-          source/appModules/netradiorecorder4\.py |
-          projectDocs/jp/ |
-          readme-nvdajp\.md |
-          AGENTS\.md
-        )
     - id: ruff-format
       name: format with ruff
       groups: [autofix]
-      # nvdajp: Exclude Japanese documentation and third-party libraries
-      exclude: |
-        (?x)^(
-          miscDepsJp/ |
-          jpchar/ |
-          jptools/ |
-          source/libkuraji/ |
-          source/synthDrivers/jtalk/ |
-          source/synthDrivers/nvdajp_jtalk\.py |
-          source/brailleDisplayDrivers/brailleMemo\.py |
-          source/brailleDisplayDrivers/kgs\.py |
-          source/brailleDisplayDrivers/kgsbn46\.py |
-          source/appModules/netradiorecorder4\.py |
-          projectDocs/jp/ |
-          readme-nvdajp\.md |
-          AGENTS\.md
-        )
 
 - repo: https://github.com/astral-sh/uv-pre-commit
   rev: 0.13.5
@@ -174,30 +139,24 @@ repos:
       files: ^runtime-builders/synthDriverHost32/
       args: ["--project", "runtime-builders/synthDriverHost32", "-p3.15"]
 
-# BEGIN JP PATCH (temporarily disabled, to be fixed in a separate branch)
-# - repo: https://github.com/DavidAnson/markdownlint-cli2
-#   rev: v0.23.2
-#   hooks:
-#   - id: markdownlint-cli2
-#     name: Lint markdown files
-#     groups: [autofix]
-#     args: ["--fix"]
-# END JP PATCH (temporarily disabled, to be fixed in a separate branch)
-
-- repo: https://github.com/astral-sh/ty-pre-commit
-  # Matches ty version in pyproject.
-  rev: v0.0.73
+- repo: https://github.com/DavidAnson/markdownlint-cli2
+  rev: v0.23.2
   hooks:
-    - id: ty
-      name: type check with ty
-      # The upstream hook sets always_run, making every commit
-      # (even ones without python changes) pay for a full ty check.
-      always_run: false
-      types: [python]
-      exclude: "(sconscript|sconstruct)$"
+  - id: markdownlint-cli2
+    name: Lint markdown files
+    groups: [autofix]
+    args: ["--fix"]
 
 - repo: local
   hooks:
+    - id: ty
+      name: type check with ty
+      # The baseline update only runs after a clean check, so it can only remove entries.
+      entry: cmd.exe /c "uv run ty check --fix && uv run ty check --update-baseline"
+      language: system
+      pass_filenames: false
+      types: [python]
+      exclude: "(sconscript|sconstruct)$"
     - id: checkPo
       name: Check po files
       entry: miscDeps/tools/l10nUtil.exe checkPo
@@ -229,9 +188,3 @@ repos:
       entry: ./runlicensecheck.bat
       language: script
       pass_filenames: false
-    - id: pyright
-      name: type check with pyright
-      entry: uv run pyright
-      language: system
-      types: [python]
-      exclude: "(sconscript|sconstruct)$"
