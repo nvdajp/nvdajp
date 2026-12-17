@@ -171,10 +171,10 @@ class JpBrailleTests(unittest.TestCase):
 			sample_b7 = sample.replace("・", "\u00b7")
 			for nabcc in (False, True):
 				braille_b7, _inpos_b7, _outpos_b7, _cursor_b7 = translator2.translate(
-					sample_b7, unicodeIO=True, nabcc=nabcc
+					sample_b7, unicodeIO=True, nabcc=nabcc,
 				)
 				braille_fb, _inpos_fb, _outpos_fb, _cursor_fb = translator2.translate(
-					sample, unicodeIO=True, nabcc=nabcc
+					sample, unicodeIO=True, nabcc=nabcc,
 				)
 				self.assertEqual(
 					braille_b7,
