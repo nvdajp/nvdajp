@@ -21,23 +21,3 @@
 ---
 
 2 nvdajp 組み込み時は、JTalk 側の `mecab.py` ＋ JTalk 辞書をアダプター経由で注入する（辞書・DLL の二重持ちなし、読み・マスあけの挙動も現行と一致）。
-
-
-
-
-
-## 5. 関連ドキュメントと参照
-
-| kana.py（translator1 相当のクリーンルーム書き直し） | 完了（全 515 テストパス） |
-| translator2 の BSD 移管 | 完了（著作権者許諾済み） |
-
-| nvdajp のベンダー切替え（`source/libkuraji/`） | 完了 |
-
-| MeCab フィクスチャ再生方式（`mecabFixture.json`） | 完了 |
-| README（使い方・解析器契約・辞書契約） | 完了 |
-| NABCC モード | 完了 |
-| `libkuraji-jtalk-dic`: ビルドレシピ抽出・ユーザー辞書汎用化 | 完了（フェーズ 4.1〜4.2） |
-| nvdajp `jtalkSync` のプリビルド依存化 | 完了（フェーズ 4.5、`jtalkDicSource=prebuilt`） |
-
-* **`kuraji` CLI のスタンドアロン化**: フェーズ 4 全体（4.1〜4.5）が完了したことで `kuraji` CLI は nvdajp 抜きでも `libkuraji-jtalk-dic` のビルド済み辞書があれば実際の日本語文（漢字かな交じり文）を点訳できる状態になった。CLI 側に辞書取得の便宜（`--dic-dir` 指定の簡易化やダウンロード補助等）を足すかは今後の任意課題。
-* roadmap.md のタスク 2.9b を完了として更新する。
