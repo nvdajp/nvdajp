@@ -1515,6 +1515,12 @@
         "startColumn": 9,
         "endColumn": 20,
         "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 20,
+        "lineCount": 1
       }
     ],
     "miscDepsJp/jptools/verify_dic.py": [
