@@ -20,6 +20,7 @@ Currently this setting is only supported in Microsoft Word. (#20922, @burrm)
 
 ### Changes
 
+* NVDA now speaks the hammer and sickle symbol (☭). (#11015, @BelGuan)
 * Help menu documents, including the User Guide, Commands Quick Reference and What's New, now follow the system's dark color scheme. (#14555)
 * While installing or updating NVDA, the progress dialog now reports the actual progress, the current step and the estimated remaining time, following the progress bar output settings. (#2313, @LeonarddeR)
 * The "Maximum number of characters on one line" browse mode setting can now be set from 0 to 1000 characters, instead of 10 to 250. (#20478, @think-tank0)
@@ -29,6 +30,7 @@ The dialog is still shown when using the Find dialog (`NVDA+control+f`). (#7422,
 
 ### Bug Fixes
 
+* NVDA no longer announces "out of link" when navigating by line in some documents or edit fields, such as in Microsoft Word, Microsoft PowerPoint, and LibreOffice. (#21182, @daarshnicsanjeev)
 * NVDA and add-on windows now restore correctly after pressing `windows+d` followed by `alt+tab`. (#21230, @cary-rowen)
 * When upgrading NVDA, old library directories whose contents were locked are now also queued for deletion on reboot, keeping the `lib` folder clean after restart. (#19778, @kefaslungu)
 * NVDA can now start in Windows PE when optional Windows APIs are unavailable.
@@ -46,6 +48,8 @@ The dialog is still shown when using the Find dialog (`NVDA+control+f`). (#7422,
 * Fixed an issue where updates were blocked when launching the speech viewer without moving the mouse. (#21265, @hwf1324)
 * When running NVDA from the launcher, a configuration that can't be loaded, such as one saved by a newer version of NVDA, is no longer reset.
 NVDA uses factory defaults instead, and warns that installing that version will reset the configuration. (#18905, @akj)
+* NVDA now announces the newly focused window after switching windows with `alt+tab` or `windows+tab`, such as from Windows Terminal to Firefox, or after hiding or closing a window.
+Previously, NVDA could stay silent and keep reporting the old window until focus moved again. (#20822, @nibarAhmed)
 
 #### Braille
 
