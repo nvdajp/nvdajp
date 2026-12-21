@@ -842,6 +842,7 @@ NVDA 日本語チームに対するアプリ開発者様からのご相談は、
 
 ### 2026.3.3jp の変更点
 
+* 本家版 2026.3.3 の変更を取り込みました（AVX 非対応環境で起動できなくなる問題の修正 [nvaccess/nvda#21255](https://github.com/nvaccess/nvda/issues/21255)、アドオンが不正なカスタム設定を登録した際に無限再起動となる問題およびアドオン無効時にカスタム設定を読み込まない修正 [nvaccess/nvda#21231](https://github.com/nvaccess/nvda/issues/21231)）。
 * 本家版 2026.3.2 の変更を取り込みました（拡大鏡の色フィルター変更直後にスクリーンカーテンを有効にした際の一時的な表示漏れ修正 [nvaccess/nvda#21109](https://github.com/nvaccess/nvda/issues/21109)、Windows Smart App Control 有効環境での利用対応 [nvaccess/nvda#21124](https://github.com/nvaccess/nvda/issues/21124) / [nvaccess/nvda#21172](https://github.com/nvaccess/nvda/pull/21172) など）。
 * 点訳エンジン（libkuraji）で漢数字の中黒小数点が点字の小数点として正しく変換されない問題を修正しました（[nvdajp#778](https://github.com/nvdajp/nvdajp/issues/778) / [nvdajp#779](https://github.com/nvdajp/nvdajp/pull/779)）。
 * JTalk 音声エンジンで未知語の直後に長音「ー」が続く場合に直前の形態素が壊れる問題を修正しました（[nvdajp#782](https://github.com/nvdajp/nvdajp/pull/782)）。
