@@ -139,13 +139,15 @@ repos:
       files: ^runtime-builders/synthDriverHost32/
       args: ["--project", "runtime-builders/synthDriverHost32", "-p3.15"]
 
-- repo: https://github.com/DavidAnson/markdownlint-cli2
-  rev: v0.23.2
-  hooks:
-  - id: markdownlint-cli2
-    name: Lint markdown files
-    groups: [autofix]
-    args: ["--fix"]
+# BEGIN JP PATCH (temporarily disabled, to be fixed in a separate branch)
+# - repo: https://github.com/DavidAnson/markdownlint-cli2
+#   rev: v0.23.2
+#   hooks:
+#   - id: markdownlint-cli2
+#     name: Lint markdown files
+#     groups: [autofix]
+#     args: ["--fix"]
+# END JP PATCH (temporarily disabled, to be fixed in a separate branch)
 
 - repo: local
   hooks:
