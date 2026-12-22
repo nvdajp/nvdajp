@@ -11517,6 +11517,12 @@
         "lineCount": 1
       },
       {
+        "rule": "invalid-assignment",
+        "startColumn": 4,
+        "endColumn": 57,
+        "lineCount": 1
+      },
+      {
         "rule": "missing-attribute",
         "startColumn": 48,
         "endColumn": 81,
