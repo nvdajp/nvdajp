@@ -840,12 +840,32 @@ NVDA 日本語チームに対するアプリ開発者様からのご相談は、
 
 ## バージョンごとの変更点
 
+### 2026.3.3jp の変更点
+
+* 本家版 2026.3.3 の変更を取り込みました（AVX 非対応環境で起動できなくなる問題の修正 [nvaccess/nvda#21255](https://github.com/nvaccess/nvda/issues/21255)、アドオンが不正なカスタム設定を登録した際に無限再起動となる問題およびアドオン無効時にカスタム設定を読み込まない修正 [nvaccess/nvda#21231](https://github.com/nvaccess/nvda/issues/21231)）。
+* 本家版 2026.3.2 の変更を取り込みました（拡大鏡の色フィルター変更直後にスクリーンカーテンを有効にした際の一時的な表示漏れ修正 [nvaccess/nvda#21109](https://github.com/nvaccess/nvda/issues/21109)、Windows Smart App Control 有効環境での利用対応 [nvaccess/nvda#21124](https://github.com/nvaccess/nvda/issues/21124) / [nvaccess/nvda#21172](https://github.com/nvaccess/nvda/pull/21172) など）。
+* 点訳エンジン（libkuraji）で漢数字の中黒小数点が点字の小数点として正しく変換されない問題を修正しました（[nvdajp#778](https://github.com/nvdajp/nvdajp/issues/778) / [nvdajp#779](https://github.com/nvdajp/nvdajp/pull/779)）。
+* JTalk 音声エンジンで未知語の直後に長音「ー」が続く場合に直前の形態素が壊れる問題を修正しました（[nvdajp#782](https://github.com/nvdajp/nvdajp/pull/782)）。
+* KGS 点字ディスプレイドライバー（`kgs`）の自動検出において、USB 接続を Bluetooth 接続より優先するよう修正しました（[nvdajp#784](https://github.com/nvdajp/nvdajp/issues/784) / [nvdajp#785](https://github.com/nvdajp/nvdajp/pull/785)）。
+* KGS 点字ディスプレイドライバー固有の設定文言（「接続音の音量」「Bluetooth 機器を自動検出の対象に含める」）を日本語化し、アドオン版（`kgsbraille`）にも翻訳と日本語マニフェストを同梱するようにしました（[nvdajp#783](https://github.com/nvdajp/nvdajp/issues/783) / [nvdajp#786](https://github.com/nvdajp/nvdajp/pull/786)）。
+* Notepad++ で日本語 IME 変換候補が読み上げられずエラーになる問題を修正しました（[nvdajp#792](https://github.com/nvdajp/nvdajp/issues/792) / [nvdajp#793](https://github.com/nvdajp/nvdajp/pull/793)）。
+* [2026.3.3jp の変更点](https://github.com/nvdajp/nvdajp/milestone/86?closed=1)
+
+### 2026.3.1jp の変更点
+
+* 本家版 2026.3.1 の変更を取り込みました（Remote Access のセキュリティ修正、Windows 10 タスクスイッチャーの読み上げ復元、eSpeak-NG のブラジルポルトガル語変更の差し戻しなど）。
+* Web 閲覧可能なメッセージ（`browseableMessage`）ダイアログやキーボード入力処理で発生することがあったエラーおよびアクセス違反を修正しました（[nvdajp#775](https://github.com/nvdajp/nvdajp/issues/775) / [nvdajp#776](https://github.com/nvdajp/nvdajp/pull/776)）。
+* [2026.3.1jp の変更点](https://github.com/nvdajp/nvdajp/milestone/85?closed=1)
+* [本家版 2026.3.1 の翻訳・関連作業](https://github.com/nvdajp/nvdajp/milestone/84?closed=1)
+
 ### 2026.3jp の変更点
 
 * 本家版 2026.3 で NVDA コントローラークライアントに読み上げ中かどうかを確認する関数 `nvdaController_isSpeaking(boolean* speaking)` が正式に追加されました。
   * これに伴い、従来の日本語版拡張にあった同名のゼロ引数関数（読み上げ中であれば 1、停止中であれば 0 を直接返す仕様）とのシンボル衝突を回避するため、日本語版独自関数を `nvdaController_isSpeakingJp()` として改名・提供します。
   * 従来の旧バージョン `nvdaControllerClient.dll` を同梱した既存の外部アプリケーションとの互換性も RPC レベルで維持されており、既存のバイナリを変更せずにそのまま動作します。
   * 新規開発または本家版と共通で動作させたいアプリケーションでは、本家版標準の `nvdaController_isSpeaking` を使用してください。
+* [2026.3jp の変更点](https://github.com/nvdajp/nvdajp/milestone/81?closed=1)
+* [本家版 2026.3 の翻訳](https://github.com/nvdajp/nvdajp/milestone/80?closed=1)
 
 ### 2026.2jp の変更点
 
