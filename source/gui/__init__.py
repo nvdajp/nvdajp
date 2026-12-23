@@ -556,7 +556,7 @@ class MainFrame(wx.Frame):
 	)
 	def onCreatePortableCopyCommand(self, evt):
 		self.prePopup()
-		from . import installerGui
+		from . import _installerGui as installerGui
 
 		d = installerGui.PortableCreaterDialog(mainFrame)
 		d.Show()
@@ -567,7 +567,7 @@ class MainFrame(wx.Frame):
 		blockAction.Context.MODAL_DIALOG_OPEN,
 	)
 	def onInstallCommand(self, evt):
-		from . import installerGui
+		from . import _installerGui as installerGui
 
 		installerGui.showInstallGui()
 
