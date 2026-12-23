@@ -780,6 +780,7 @@ jobs:
           - chrome_misc
           - chrome_link
           - chrome_waic  # nvdajp: WAIC aria-describedby tests (dual English/Japanese support)
+          # - chrome_dpub_roles
           - l10n
         # END JP PATCH
         runner: ${{ fromJson(needs.matrix.outputs.supportedRunners) }}
