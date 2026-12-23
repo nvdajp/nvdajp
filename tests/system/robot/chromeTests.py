@@ -14,6 +14,9 @@ from AssertsLib import AssertsLib as _AssertsLib
 
 # Imported for type information
 from ChromeLib import ChromeLib as _ChromeLib
+
+# Imported for type information
+from jpRobotUtil import press_numpad2_4_times
 from robot.libraries.BuiltIn import BuiltIn
 
 # imported methods start with underscore (_) so they don't get imported into robot files as keywords
@@ -21,11 +24,6 @@ from SystemTestSpy import (
 	_getLib,
 )
 
-# Imported for type information
-from ChromeLib import ChromeLib as _ChromeLib
-from AssertsLib import AssertsLib as _AssertsLib
-import NvdaLib as _NvdaLib
-from jpRobotUtil import press_numpad2_4_times
 _builtIn: BuiltIn = BuiltIn()
 _chrome: _ChromeLib = _getLib("ChromeLib")
 _asserts: _AssertsLib = _getLib("AssertsLib")
