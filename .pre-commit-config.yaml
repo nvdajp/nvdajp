@@ -86,16 +86,21 @@ repos:
       # This is a Python verbose regular expression.
       # See https://docs.python.org/3/library/re.html#re.VERBOSE
       exclude: |
-        (?x)^tests/(
-          checkPot.py |  # Doesn't use unittest
-          system |  # Uses robot
-          unit/ (
-            # Test helpers
-            textProvider.py |
-            extensionPointTestHelpers.py |
-            objectProvider.py |
-            test_speechManager/speechManagerTestHarness.py
-          )
+        (?x)^(
+          tests/(
+            checkPot.py |  # Doesn't use unittest
+            system |  # Uses robot
+            unit/ (
+              # Test helpers
+              textProvider.py |
+              extensionPointTestHelpers.py |
+              objectProvider.py |
+              test_speechManager/speechManagerTestHarness.py
+            )
+          ) |
+          # BEGIN JP PATCH
+          ci/scripts/tests/diagBrailleEnv\.py  # JP diagnostic script, not a unittest
+          # END JP PATCH
         )
 
 - repo: https://github.com/kjanat/actionlint
