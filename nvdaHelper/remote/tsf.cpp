@@ -54,10 +54,13 @@ bool getDispAttrFromRangeWithShift(
 	TF_DISPLAYATTRIBUTE *pDispAttr
 	) {
 	HRESULT hr;
-	bool success = true;
+	bool success = false;
 
 	ITfRange *pRangeNew = NULL;
-	pRange->Clone(&pRangeNew);
+	hr = pRange->Clone(&pRangeNew);
+	if (FAILED(hr) || !pRangeNew) {
+		return false;
+	}
 	LONG cch1 = 0;
 	HRESULT hr1 = pRangeNew->ShiftStart(ec, shiftStart, &cch1, NULL);
 	LONG cch2 = 0;
@@ -89,6 +92,7 @@ bool getDispAttrFromRangeWithShift(
 				if(SUCCEEDED(hr)){
 					hr = pDispInfo->GetAttributeInfo(pDispAttr);
 					if(SUCCEEDED(hr)){
+						success = true;
 #if 0
 						TF_DA_ATTR_INFO attr = pDispAttr->bAttr;
 
@@ -133,6 +137,9 @@ HRESULT getDispAttrFromRange(ITfContext *pContext,
 	// TF_ATTR_INPUT_ERROR          = 4
 	// TF_ATTR_FIXEDCONVERTED       = 5
 
+    if (!jpAttrBuf || jpAttrLen <= 0) {
+        return E_INVALIDARG;
+    }
     HRESULT hr;
     ITfCategoryMgr *pCategoryMgr;
     hr = CoCreateInstance(CLSID_TF_CategoryMgr,
@@ -153,9 +160,9 @@ HRESULT getDispAttrFromRange(ITfContext *pContext,
         pCategoryMgr->Release();
         return hr;
     }
-    ITfProperty *pProp;
+    ITfProperty *pProp = NULL;
     hr = pContext->GetProperty(GUID_PROP_ATTRIBUTE, &pProp);
-    if(SUCCEEDED(hr)){
+    if(SUCCEEDED(hr) && pProp){
 		long start1;
 		ULONG length1;
 		if (!fetchRangeExtent(pRange,&start1,&length1)) {
@@ -166,34 +173,37 @@ HRESULT getDispAttrFromRange(ITfContext *pContext,
 		wsprintf(buf_, L"pRange st:%d len:%d", start1, length1);
 		OutputDebugString(buf_);
 #endif
-		for (long pos = 0; pos < (long)length1; pos++) {
-			TF_DISPLAYATTRIBUTE dispAttr;
-			long shiftStart = pos;
-			long shiftEnd = -((long)length1 - pos - 1);
-			getDispAttrFromRangeWithShift(
-				pProp,
-				pCategoryMgr,
-				pDispMgr,
-				pRange,
-				ec,
-				shiftStart,
-				shiftEnd,
-				&dispAttr
-				);
-			if (pos < jpAttrLen) {
-				wchar_t a = L'0';
-				if (dispAttr.bAttr > 0) {
-					a = L'0' + dispAttr.bAttr;
-				}
-				jpAttrBuf[pos] = a;
+		const ULONG maxAttrLen = static_cast<ULONG>(jpAttrLen - 1);
+		const ULONG writeLen = std::min(length1, maxAttrLen);
+		for (ULONG pos = 0; pos < writeLen; pos++) {
+			TF_DISPLAYATTRIBUTE dispAttr{};
+			long shiftStart = static_cast<long>(pos);
+			long shiftEnd = -(static_cast<long>(length1) - static_cast<long>(pos) - 1);
+			wchar_t a = L'0';
+			if (
+				getDispAttrFromRangeWithShift(
+					pProp,
+					pCategoryMgr,
+					pDispMgr,
+					pRange,
+					ec,
+					shiftStart,
+					shiftEnd,
+					&dispAttr
+				)
+				&& dispAttr.bAttr > 0
+				&& dispAttr.bAttr <= 9
+			) {
+				a = static_cast<wchar_t>(L'0' + dispAttr.bAttr);
 			}
+			jpAttrBuf[pos] = a;
 		}
-		jpAttrBuf[length1] = L'\0';
+		jpAttrBuf[writeLen] = L'\0';
 #if 0
 		OutputDebugString(jpAttrBuf);
 #endif
+		pProp->Release();
 	}
-	pProp->Release();
     pCategoryMgr->Release();
     pDispMgr->Release();
     return hr;
@@ -684,13 +694,15 @@ STDMETHODIMP TsfSink::OnEndEdit(
 	wchar_t jpAttrBuf[jpAttrLen];
 	HRESULT hr = getDispAttrFromRange(pCtx, pRange, cookie, jpAttrBuf, jpAttrLen);
 	if (hr == S_OK) {
-		wchar_t jpBuf[513];
-		wcscpy(jpBuf, buf);
-		wcscat(jpBuf, L"\t");
-		wcscat(jpBuf, jpAttrBuf);
-		nvdaControllerInternal_inputCompositionUpdate(jpBuf,selStart,selEnd,0);
+		constexpr size_t jpBufSize = BUF_SIZE + jpAttrLen + 1;
+		wchar_t jpBuf[jpBufSize];
+		if (swprintf_s(jpBuf, ARRAYSIZE(jpBuf), L"%s\t%s", buf, jpAttrBuf) >= 0) {
+			nvdaControllerInternal_inputCompositionUpdate(jpBuf, selStart, selEnd, 0);
+		} else {
+			nvdaControllerInternal_inputCompositionUpdate(buf, selStart, selEnd, 0);
+		}
 	} else {
-		nvdaControllerInternal_inputCompositionUpdate(buf,selStart,selEnd,0);
+		nvdaControllerInternal_inputCompositionUpdate(buf, selStart, selEnd, 0);
 	}
 	// END JP PATCH
 	return S_OK;

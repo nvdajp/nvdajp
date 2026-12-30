@@ -18,6 +18,7 @@ from documentBase import TextContainerObject
 import braille
 import speech
 import config
+from config.configFlags import TypingEcho
 import eventHandler
 from scriptHandler import isScriptWaiting, willSayAllResume
 import textInfos
@@ -220,12 +221,14 @@ class EditableText(TextContainerObject, ScriptableObject):
 
 		# Suppress new-line report shortly after composition end to avoid false report
 		# when composition end is processed before Enter key (race with IME).
-		recentCompositionEnd = (time.time() - lastCompositionEndTime) < 0.15
+		recentCompositionEnd = (
+			lastCompositionEndTime is not None and (time.monotonic() - lastCompositionEndTime) < 0.15
+		)
 		if (
 			caretMoved
 			and (not lastCompAttr)
 			and not recentCompositionEnd
-			and config.conf["keyboard"]["speakTypedCharacters"]
+			and config.conf["keyboard"]["speakTypedCharacters"] != TypingEcho.OFF.value
 			and config.conf["language"]["jpAnnounceNewLine"]
 		):
 			import queueHandler

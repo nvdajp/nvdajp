@@ -78,10 +78,10 @@ lastSelectionEnd = None
 # contained the '\t' separator). Used to avoid treating IME commit (Enter) as cancel on
 # IMEs that send (empty, -1, -1) for both.
 lastHadCompAttr = False
-# Time of last composition end. Set only when (empty, -1, -1) is treated as commit (not
-# cancel). Used by editableText to avoid false new-line report when composition end is
-# processed before Enter key (race).
-lastCompositionEndTime = 0.0
+# Time of last composition end (time.monotonic()). Set only when a composition ends as
+# commit (not cancel). Used by editableText to avoid false new-line report when composition
+# end is processed before Enter key (race).
+lastCompositionEndTime: float | None = None
 # END JP PATCH
 
 
@@ -491,7 +491,7 @@ def _handleCompAttrCompositionEnd(lastString: str) -> None:
 	from NVDAObjects import inputComposition as ic
 
 	if ic.isCompositionCommitFromEnter():
-		lastCompositionEndTime = time.time()
+		lastCompositionEndTime = time.monotonic()
 		resetInputCompositionVariables()
 		handleInputCompositionEnd("", cancelled=False)
 	else:
@@ -623,66 +623,61 @@ def nvdaControllerInternal_inputCompositionUpdate(compositionString, selectionSt
 	# nvdajp begin
 	compAttr = ""
 	if "\t" in compositionString:
-		compositionString, compAttr = compositionString.split("\t")
-		if (
-			lastCompString == compositionString
-			and lastCompAttr == compAttr
-			and lastSelectionStart == selectionStart
-			and lastSelectionEnd == selectionEnd
-			and not (
-				compositionString in (" ", "\u3000")
-				and compAttr == ""
-				and selectionStart == -1
-				and selectionEnd == -1
-			)
-		):
-			log.debug(
-				f"ignored ({compositionString=}) ({compAttr=}) ({selectionStart=}) ({selectionEnd=}) ({lastCompString=}) ({lastCompAttr=}) ({lastSelectionStart=}) ({lastSelectionEnd=})",
-			)
-			return 0
-		log.debug(f"({lastCompString=}) ({compositionString=})")
-		if compositionString and not lastCompString:
-			from NVDAObjects import inputComposition as ic
-
-			ic.beginCompositionSessionIfNeeded()
-		deletedString = ""
-		if (
-			lastCompString
-			and compositionString
-			and len(lastCompString) > len(compositionString)
-			and lastCompString.startswith(compositionString)
-		):
-			deletedString = lastCompString[len(compositionString) :]
-		_lastCompAttr = lastCompAttr
-		lastCompAttr = compAttr
-		lastCompString = compositionString
-		lastSelectionStart = selectionStart
-		lastSelectionEnd = selectionEnd
-		lastHadCompAttr = True
-		if config.conf["keyboard"]["nvdajpEnableKeyEvents"]:
-			if badCompositionUpdate(compositionString, compAttr):
+		compositionString, compAttr = compositionString.rsplit("\t", 1)
+		if selectionStart != -1:
+			if (
+				lastCompString == compositionString
+				and lastCompAttr == compAttr
+				and lastSelectionStart == selectionStart
+				and lastSelectionEnd == selectionEnd
+			):
+				log.debug(
+					f"ignored ({compositionString=}) ({compAttr=}) ({selectionStart=}) ({selectionEnd=}) ({lastCompString=}) ({lastCompAttr=}) ({lastSelectionStart=}) ({lastSelectionEnd=})",
+				)
 				return 0
-			log.debug(f"({compositionString=}) ({compAttr=}) ({selectionStart=}) ({selectionEnd=})")
-			extractedString, endIndex = extractCompositionString(
-				compAttr,
-				compositionString,
-				selectionStart,
-				selectionEnd,
-				_lastCompAttr,
-			)
-			log.debug(f"({extractedString=}) ({endIndex=}) ({deletedString=})")
-			if extractedString:
-				focus = api.getFocusObject()
-				if isinstance(focus, InputComposition):
-					focus.compositionUpdate(extractedString, 0, endIndex, 0, forceNewText=True)
-				return 0
-			elif deletedString:
-				focus = api.getFocusObject()
-				if focus and hasattr(focus, "windowClassName") and focus.windowClassName == "Scintilla":
-					import ui
+			log.debug(f"({lastCompString=}) ({compositionString=})")
+			if compositionString and not lastCompString:
+				from NVDAObjects import inputComposition as ic
 
-					ui.message(deletedString)
+				ic.beginCompositionSessionIfNeeded()
+			deletedString = ""
+			if (
+				lastCompString
+				and compositionString
+				and len(lastCompString) > len(compositionString)
+				and lastCompString.startswith(compositionString)
+			):
+				deletedString = lastCompString[len(compositionString) :]
+			_lastCompAttr = lastCompAttr
+			lastCompAttr = compAttr
+			lastCompString = compositionString
+			lastSelectionStart = selectionStart
+			lastSelectionEnd = selectionEnd
+			lastHadCompAttr = True
+			if config.conf["keyboard"]["nvdajpEnableKeyEvents"]:
+				if badCompositionUpdate(compositionString, compAttr):
 					return 0
+				log.debug(f"({compositionString=}) ({compAttr=}) ({selectionStart=}) ({selectionEnd=})")
+				extractedString, endIndex = extractCompositionString(
+					compAttr,
+					compositionString,
+					selectionStart,
+					selectionEnd,
+					_lastCompAttr,
+				)
+				log.debug(f"({extractedString=}) ({endIndex=}) ({deletedString=})")
+				if extractedString:
+					focus = api.getFocusObject()
+					if isinstance(focus, InputComposition):
+						focus.compositionUpdate(extractedString, 0, endIndex, 0, forceNewText=True)
+					return 0
+				elif deletedString:
+					focus = api.getFocusObject()
+					if focus and hasattr(focus, "windowClassName") and focus.windowClassName == "Scintilla":
+						import ui
+
+						ui.message(deletedString)
+						return 0
 	else:
 		log.debug(
 			f"{compositionString=} {selectionStart=} {selectionEnd=} {isReading=} {lastCompString=} {lastHadCompAttr=}",
@@ -699,10 +694,12 @@ def nvdaControllerInternal_inputCompositionUpdate(compositionString, selectionSt
 		if is_cancelled:
 			if not lastHadCompAttr:
 				# No compAttr: treat as cancel (Esc / Backspace all-delete).
+				cancelledString = lastCompString
+				resetInputCompositionVariables()
 				queueHandler.queueFunction(
 					queueHandler.eventQueue,
 					handleInputCompositionEnd,
-					lastCompString,
+					cancelledString,
 					True,
 				)
 				return 0
@@ -711,10 +708,12 @@ def nvdaControllerInternal_inputCompositionUpdate(compositionString, selectionSt
 			# so Enter can set compositionCommitFromEnter before we decide (Google IME). MS-IME /
 			# ATOK send non-empty results on Enter, so (empty, -1, -1) without Enter is cancel.
 			if not config.conf["keyboard"]["nvdajpEnableKeyEvents"]:
+				cancelledString = lastCompString
+				resetInputCompositionVariables()
 				queueHandler.queueFunction(
 					queueHandler.eventQueue,
 					handleInputCompositionEnd,
-					lastCompString,
+					cancelledString,
 					True,
 				)
 				return 0
@@ -730,8 +729,8 @@ def nvdaControllerInternal_inputCompositionUpdate(compositionString, selectionSt
 		# 0.15s new-line suppression window. (If we came from the compAttr commit path above,
 		# resetInputCompositionVariables() was already called, so lastCompString is None and we
 		# skip the time update here—no double update.)
-		if lastCompString is not None:
-			lastCompositionEndTime = time.time()
+		if lastCompString:
+			lastCompositionEndTime = time.monotonic()
 		resetInputCompositionVariables()
 		# nvdajp end
 		queueHandler.queueFunction(queueHandler.eventQueue, handleInputCompositionEnd, compositionString)
