@@ -161,3 +161,30 @@ class TestJpImeAndNewLineState(unittest.TestCase):
 		self.assertEqual(runCase("0", None, 10.0), 0)
 		self.assertEqual(runCase(None, 10.0, 10.10), 0)
 		self.assertEqual(runCase(None, 10.0, 10.15), 1)
+
+	def test_compAttrEndWithSelectionMinusOneAndNoPriorStateRecordsEndTime(self):
+		"""A tab-suffixed composition end with text must open the 0.15s window even without prior state."""
+		with (
+			patch.object(NVDAHelper.time, "monotonic", return_value=55.5),
+			patch.object(NVDAHelper.queueHandler, "queueFunction") as mockQueue,
+		):
+			rc = NVDAHelper.nvdaControllerInternal_inputCompositionUpdate("日本\t00", -1, -1, 0)
+		self.assertEqual(rc, 0)
+		self.assertEqual(NVDAHelper.lastCompositionEndTime, 55.5)
+		self.assertIsNone(NVDAHelper.lastCompString)
+		mockQueue.assert_called_once_with(
+			NVDAHelper.queueHandler.eventQueue,
+			NVDAHelper.handleInputCompositionEnd,
+			"日本",
+		)
+
+	def test_compAttrEndWithEmptyTextAndSelectionMinusOneDoesNotRecordEndTime(self):
+		"""A tab-suffixed composition end with no text must not open the 0.15s window."""
+		with (
+			patch.object(NVDAHelper.time, "monotonic", return_value=66.0),
+			patch.object(NVDAHelper.queueHandler, "queueFunction"),
+		):
+			rc = NVDAHelper.nvdaControllerInternal_inputCompositionUpdate("\t00", -1, -1, 0)
+		self.assertEqual(rc, 0)
+		self.assertIsNone(NVDAHelper.lastCompositionEndTime)
+		self.assertIsNone(NVDAHelper.lastCompString)
