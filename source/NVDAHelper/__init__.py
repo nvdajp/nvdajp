@@ -679,6 +679,10 @@ def nvdaControllerInternal_inputCompositionUpdate(compositionString, selectionSt
 
 						ui.message(deletedString)
 						return 0
+		else:
+			# A tab-suffixed composition-end message can arrive without prior state.
+			# Use the text carried by this message itself for the end-time check.
+			tabEndHadText = bool(compositionString)
 	else:
 		log.debug(
 			f"{compositionString=} {selectionStart=} {selectionEnd=} {isReading=} {lastCompString=} {lastHadCompAttr=}",
@@ -720,10 +724,6 @@ def nvdaControllerInternal_inputCompositionUpdate(compositionString, selectionSt
 				return 0
 			queueHandler.queueFunction(queueHandler.eventQueue, _handleCompAttrCompositionEnd, lastCompString)
 			return 0
-		else:
-			# A tab-suffixed composition-end message can arrive without prior state.
-			# Use the text carried by this message itself for the end-time check.
-			tabEndHadText = bool(compositionString)
 	# nvdajp end
 	# END JP PATCH
 	from NVDAObjects.IAccessible.mscandui import ModernCandidateUICandidateItem
