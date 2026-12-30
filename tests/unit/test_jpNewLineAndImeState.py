@@ -6,6 +6,7 @@
 """Unit tests for Japanese IME composition state cleanup and new-line reporting."""
 
 import unittest
+from contextlib import contextmanager
 from unittest.mock import MagicMock, patch
 
 import config
@@ -13,6 +14,16 @@ import editableText
 from config.configFlags import TypingEcho
 
 import NVDAHelper
+
+
+@contextmanager
+def _overrideConfig(section: str, key: str, value):
+	prev = config.conf[section][key]
+	config.conf[section][key] = value
+	try:
+		yield
+	finally:
+		config.conf[section][key] = prev
 
 
 class _DummyEditable(editableText.EditableText):
@@ -37,7 +48,7 @@ class TestJpImeAndNewLineState(unittest.TestCase):
 		with (
 			patch.object(NVDAHelper.api, "getFocusObject", return_value=MagicMock()),
 			patch.object(NVDAHelper.queueHandler, "queueFunction"),
-			patch.dict(config.conf["keyboard"], {"nvdajpEnableKeyEvents": False}),
+			_overrideConfig("keyboard", "nvdajpEnableKeyEvents", False),
 		):
 			rc = NVDAHelper.nvdaControllerInternal_inputCompositionUpdate("a\tb\t001", 3, 3, 0)
 		self.assertEqual(rc, 0)
@@ -52,7 +63,7 @@ class TestJpImeAndNewLineState(unittest.TestCase):
 		NVDAHelper.lastHadCompAttr = True
 		with (
 			patch.object(NVDAHelper.queueHandler, "queueFunction") as mockQueue,
-			patch.dict(config.conf["keyboard"], {"nvdajpEnableKeyEvents": False}),
+			_overrideConfig("keyboard", "nvdajpEnableKeyEvents", False),
 		):
 			rc = NVDAHelper.nvdaControllerInternal_inputCompositionUpdate("", -1, -1, 0)
 		self.assertEqual(rc, 0)
@@ -139,8 +150,8 @@ class TestJpImeAndNewLineState(unittest.TestCase):
 				patch.object(editableText.time, "monotonic", return_value=now),
 				patch.object(editableText.speech, "speakTextInfo"),
 				patch("queueHandler.queueFunction") as mockQueue,
-				patch.dict(config.conf["keyboard"], {"speakTypedCharacters": typingEcho}),
-				patch.dict(config.conf["language"], {"jpAnnounceNewLine": jpAnnounce}),
+				_overrideConfig("keyboard", "speakTypedCharacters", typingEcho),
+				_overrideConfig("language", "jpAnnounceNewLine", jpAnnounce),
 			):
 				obj.script_caret_newLine(gesture)
 				return mockQueue.call_count
