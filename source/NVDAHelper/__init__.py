@@ -655,7 +655,7 @@ def nvdaControllerInternal_inputCompositionUpdate(compositionString, selectionSt
 			lastSelectionStart = selectionStart
 			lastSelectionEnd = selectionEnd
 			lastHadCompAttr = True
-			if config.conf["keyboard"]["nvdajpEnableKeyEvents"]:
+			if config.conf is not None and config.conf["keyboard"]["nvdajpEnableKeyEvents"]:
 				if badCompositionUpdate(compositionString, compAttr):
 					return 0
 				log.debug(f"({compositionString=}) ({compAttr=}) ({selectionStart=}) ({selectionEnd=})")
@@ -1194,7 +1194,7 @@ def extractCompositionString(
 	compositionString: str,
 	selectionStart: int,
 	selectionEnd: int,
-	lastCompAttr: str,
+	lastCompAttr: str | None,
 ) -> tuple[str, int]:
 	"""
 	This function extracts a part of the composition string based on the attribute values.

@@ -20,8 +20,7 @@ class _TestMagnifier(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls):
 		"""Setup that runs once for all tests."""
-		if not wx.GetApp():
-			cls.app = wx.App(False)
+		cls.app = wx.GetApp() or wx.App(False)
 
 	def setUp(self):
 		"""Setup before each test - mock magnification API to prevent actual screen magnification."""

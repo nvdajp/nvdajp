@@ -18,12 +18,14 @@ import NVDAHelper
 
 @contextmanager
 def _overrideConfig(section: str, key: str, value):
-	prev = config.conf[section][key]
-	config.conf[section][key] = value
+	conf = config.conf
+	assert conf is not None
+	prev = conf[section][key]
+	conf[section][key] = value
 	try:
 		yield
 	finally:
-		config.conf[section][key] = prev
+		conf[section][key] = prev
 
 
 class _DummyEditable(editableText.EditableText):
