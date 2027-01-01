@@ -278,6 +278,27 @@ _LATIN_DOTS = {
 }
 LATIN = {ch: _cell(*dots) for ch, dots in _LATIN_DOTS.items()}
 
+# Japanese romaji long vowels (Kunrei circumflex & Hepburn macron):
+# dot 4 accent sign before the base vowel (EBAE / Japanese Braille rule, nvdajp#806).
+# Kept separate from LATIN so single-cell NABCC generation is unaffected.
+_ACCENT_SIGN = _cell(4)
+_ROMAJI_LONG_VOWEL_BASE = {
+	"â": "a",
+	"î": "i",
+	"û": "u",
+	"ê": "e",
+	"ô": "o",
+	"ā": "a",
+	"ī": "i",
+	"ū": "u",
+	"ē": "e",
+	"ō": "o",
+}
+_ROMAJI_LONG_VOWEL_CELLS = {
+	ch: _ACCENT_SIGN + LATIN[base] for ch, base in _ROMAJI_LONG_VOWEL_BASE.items()
+}
+_ROMAJI_LONG_VOWELS = frozenset(ch for low in _ROMAJI_LONG_VOWEL_BASE for ch in (low, low.upper()))
+
 # ASCII symbols inside a computer braille context (opened with dot-6
 # quote mark, i.e. the two-cell sign U+2820 U+2826)
 _COMPUTER_SYMBOL = {
@@ -482,7 +503,14 @@ def _is_braille(ch: str) -> bool:
 
 
 def _is_latin(ch: str) -> bool:
-	return ("a" <= ch <= "z") or ("A" <= ch <= "Z")
+	return ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ch in _ROMAJI_LONG_VOWELS
+
+
+def _latin_cells(ch: str) -> str:
+	low = ch.lower()
+	if low in _ROMAJI_LONG_VOWEL_CELLS:
+		return _ROMAJI_LONG_VOWEL_CELLS[low]
+	return LATIN[low]
 
 
 def _is_digit(ch: str) -> bool:
@@ -585,6 +613,14 @@ def translate_with_pos(text: str, nabcc: bool = False) -> tuple[str, list[int]]:
 			i += 1
 			continue
 
+		if nabcc and ch in _ROMAJI_LONG_VOWELS:
+			base_cell = LATIN[_ROMAJI_LONG_VOWEL_BASE[ch.lower()]]
+			if ch.isupper():
+				base_cell = chr(ord(base_cell) | 0x40)
+			emit(_ACCENT_SIGN + base_cell, i)
+			i += 1
+			continue
+
 		if _is_digit(ch) or (ch == "'" and context is None and i + 1 < n and _is_digit(norm[i + 1])):
 			latin_active = False
 			# numeric sign, unless a literal numeric sign cell precedes
@@ -642,12 +678,12 @@ def translate_with_pos(text: str, nabcc: bool = False) -> tuple[str, list[int]]:
 			if len(run) > 1 and run.isupper():
 				emit(_CAPITAL_SIGN * 2, start)
 				for k, c in enumerate(run):
-					emit(LATIN[c.lower()], start + k)
+					emit(_latin_cells(c), start + k)
 			else:
 				for k, c in enumerate(run):
 					if c.isupper():
 						emit(_CAPITAL_SIGN, start + k)
-					emit(LATIN[c.lower()], start + k)
+					emit(_latin_cells(c), start + k)
 			i = j
 			continue
 
