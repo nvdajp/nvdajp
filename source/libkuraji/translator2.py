@@ -445,7 +445,9 @@ def replace_digit_morphs(li: list[MecabMorph]) -> list[MecabMorph]:
 	return new_li
 
 
-RE_ALPHA_OR_SINGLE = re.compile("^[A-Za-z']+$")
+# Include Japanese romaji long vowels (Kunrei circumflex & Hepburn macron, nvdajp#806).
+_LATIN_CHARS = "A-Za-zÂÎÛÊÔâîûêôĀĪŪĒŌāīūēō"
+RE_ALPHA_OR_SINGLE = re.compile(f"^[{_LATIN_CHARS}']+$")
 
 
 def is_alpha_or_single(s: str) -> bool:
@@ -1363,11 +1365,11 @@ RE_MB_ALPHA_NUM_SPACE = re.compile(r"^[0-9A-Za-z\- ０-９Ａ-Ｚａ-ｚ　]+$")
 # Greek (U+0370-U+03FF) and Cyrillic (U+0400-U+04FF) letters
 RE_GREEK_CYRILLIC = re.compile(r"^[\u0370-\u04FF]+$")
 RE_ASCII_CHARS = re.compile(r"^[A-Za-z0-9\.\,\-\+\:\/\~\?\&\%\#\*\$\; ]+$")
-RE_ASCII_AND_SYMBOLS = re.compile(r"^[A-Za-z0-9\.\,\-\+\:\/\~\?\&\%\#\*\$\; \u00d7]+$")
+RE_ASCII_AND_SYMBOLS = re.compile(rf"^[{_LATIN_CHARS}0-9\.\,\-\+\:\/\~\?\&\%\#\*\$\; \u00d7]+$")
 RE_INFORMATION = re.compile(r"^[A-Za-z0-9\+\@\/\#\$\%\&\*\;\.\<\>\-\_\{\}\[\] ]+$")
-RE_GAIJI = re.compile(r"^[A-Za-z][A-Za-z0-9\,\.\+\-'\!\? ]+$")
-RE_GAIJI_WITH_PARENS = re.compile(r"^[A-Za-z][A-Za-z0-9\,\.\+\-'\!\? ]*\([A-Za-z0-9\,\.\+\-'\!\? ]+\)$")
-RE_PAREN_ASCII_BODY = re.compile(r"^[A-Za-z0-9\,\.\+\-'\!\? ]+$")
+RE_GAIJI = re.compile(rf"^[{_LATIN_CHARS}][{_LATIN_CHARS}0-9\,\.\+\-'\!\? ]+$")
+RE_GAIJI_WITH_PARENS = re.compile(rf"^[{_LATIN_CHARS}][{_LATIN_CHARS}0-9\,\.\+\-'\!\? ]*\([{_LATIN_CHARS}0-9\,\.\+\-'\!\? ]+\)$")
+RE_PAREN_ASCII_BODY = re.compile(rf"^[{_LATIN_CHARS}0-9\,\.\+\-'\!\? ]+$")
 # US 2級で前置符・インジケータが入りやすい「ドット区切り英数字トークン」
 # 例: www.example.com, example.co.jp, v1.4, 1.0, Dr.Smith, 192.168.0.1
 # - 空白を含まない

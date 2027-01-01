@@ -189,6 +189,27 @@ class JpBrailleTests(unittest.TestCase):
 		self.assertEqual(out, "アイウ")
 		self.assertEqual(inpos2, [1, 2, 3])
 
+	def test_romaji_long_vowels(self):
+		"""Kunrei circumflex and Hepburn macron romaji long vowels emit dot 4 prefix (#806)."""
+		import translator2
+
+		for text, expected in [
+			("Tôkyô", "⠰⠠⠞⠈⠕⠅⠽⠈⠕"),
+			("Tōkyō", "⠰⠠⠞⠈⠕⠅⠽⠈⠕"),
+			("To\u0302kyo\u0302", "⠰⠠⠞⠈⠕⠅⠽⠈⠕"),
+			("To\u0304kyo\u0304", "⠰⠠⠞⠈⠕⠅⠽⠈⠕"),
+			("Ōsaka", "⠰⠠⠈⠕⠎⠁⠅⠁"),
+			("Tōkyōノ", "⠰⠠⠞⠈⠕⠅⠽⠈⠕⠤⠎"),
+			("私はTōkyōに住む", "⠄⠕⠳⠄ ⠰⠠⠞⠈⠕⠅⠽⠈⠕ ⠇ ⠹⠽"),
+		]:
+			braille, _inpos, _outpos, _cursor = translator2.translate(text, unicodeIO=True, nabcc=False)
+			self.assertEqual(braille, expected, f"Romaji long vowel mismatch for {text!r}: got {braille!r}")
+
+		b_nabcc, _, _, _ = translator2.translate("Tōkyō", unicodeIO=True, nabcc=True)
+		self.assertEqual(b_nabcc, "⡞⠈⠕⠅⠽⠈⠕")
+		b_osaka_nabcc, _, _, _ = translator2.translate("Ōsaka", unicodeIO=True, nabcc=True)
+		self.assertEqual(b_osaka_nabcc, "⠈⡕⠎⠁⠅⠁")
+
 
 class MecabTests(unittest.TestCase):
 	def test_all(self):
